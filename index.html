@@ -13,8 +13,8 @@
 <link rel="icon" href="simge-192.png">
 <link rel="apple-touch-icon" href="simge-180.png">
 <style>
-:root{color-scheme:light dark;--zemin:#f3f3f5;--kart:#fff;--yazi:#17171a;--soluk:#66666e;--kirmizi:#d8111f;--ustu:#fff;--alan:#ededf0;--cizgi:#e2e2e7;--uyari:#7d4a00;--uyariz:#ffefd2}
-@media (prefers-color-scheme:dark){:root{--zemin:#101012;--kart:#1b1b1e;--yazi:#f3f3f5;--soluk:#a3a3ad;--kirmizi:#e0202d;--alan:#2a2a2f;--cizgi:#2d2d33;--uyari:#ffcf8a;--uyariz:#3b2b12}}
+:root{color-scheme:light dark;--zemin:#f3f3f5;--kart:#fff;--yazi:#17171a;--soluk:#66666e;--kirmizi:#d8111f;--ustu:#fff;--alan:#ededf0;--cizgi:#e2e2e7;--uyari:#7d4a00;--uyariz:#ffefd2;--sali:#0b4a9e;--saliz:#d3e5ff;--cuma:#0d5a2b;--cumaz:#cdf2d8;--pazar:#8a3d00;--pazarz:#ffe0c2}
+@media (prefers-color-scheme:dark){:root{--zemin:#101012;--kart:#1b1b1e;--yazi:#f3f3f5;--soluk:#a3a3ad;--kirmizi:#e0202d;--alan:#2a2a2f;--cizgi:#2d2d33;--uyari:#ffcf8a;--uyariz:#3b2b12;--sali:#b5d4ff;--saliz:#173a6b;--cuma:#aaf0c0;--cumaz:#14492a;--pazar:#ffd0a3;--pazarz:#663005}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--zemin);color:var(--yazi);font:16px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;overscroll-behavior-y:none}
@@ -81,6 +81,10 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
 .gun{background:var(--alan);border-radius:12px;padding:8px 2px 9px;text-align:center}
 .gun b{display:block;font-size:21px;line-height:1.15;font-variant-numeric:tabular-nums}
 .gun small{display:block;font-size:12px;color:var(--soluk)}
+.g2{background:var(--saliz);color:var(--sali)}
+.g5{background:var(--cumaz);color:var(--cuma)}
+.g0{background:var(--pazarz);color:var(--pazar)}
+.g2 small,.g5 small,.g0 small{color:inherit}
 .gun[aria-pressed=true]{background:var(--kirmizi);color:var(--ustu)}
 .gun[aria-pressed=true] small{color:var(--ustu)}
 #urun .kod{font-size:46px}
@@ -174,7 +178,7 @@ function tarihAc(){
   T.forEach((t,i)=>{
     const[y,a,g]=par(t);
     if(ay!==y+'-'+a){ay=y+'-'+a;k=el('div','tk');c.append(el('h3','ay',AY[a-1]+' '+y),k)}
-    const b=el('button','gun');b.append(el('small','',haftagun(t)),el('b','',g),el('small','',say[i]+' ürün'));
+    const b=el('button','gun g'+new Date(y,a-1,g).getDay());b.append(el('small','',haftagun(t)),el('b','',g),el('small','',say[i]+' ürün'));
     b.setAttribute('aria-pressed',t===secili);b.onclick=()=>{kapat();sec(t)};k.append(b);
   });
   ac($('tarihler'));
