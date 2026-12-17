@@ -159,6 +159,7 @@ def coz(veri, sozluk=None, resim=None):
                 g["f"], ed = f, d
         g["fd"] = ed / max(1, g["h"] / 11)
         g["ad"] = adi_yaz(o)
+        g["net"] = sum(p.g * len(p.t) for p in o) / sum(len(p.t) for p in o)  # adın ne kadar net okunduğu
         gr.append(g)
     # Bir fiyata birden çok öbek düşerse en yakın ve en bilinen olan asıl addır
     asil = {}
@@ -198,10 +199,10 @@ def coz(veri, sozluk=None, resim=None):
             en[1]["grup"] = n
     for k in ks:
         l, u, r, b = k["yer"]
-        k["ad"], k["kutu"], k["uzak"] = "", [l, u, r, b], 999
+        k["ad"], k["net"], k["kutu"], k["uzak"] = "", 0, [l, u, r, b], 999
         if k["grup"] is not None:
             g = ana[k["grup"]]; f = g["f"]
-            k["ad"] = g["ad"]
+            k["ad"], k["net"] = g["ad"], g["net"]
             k["uzak"] = round(next(d for d, m in k["aday"] if m == k["grup"]))
             k["kutu"] = [min(l, g["l"], f.l), min(u, g["u"], f.u), max(r, g["r"], f.r), max(b, g["b"], f.b)]
     return ks, ana

@@ -66,8 +66,11 @@ def kirp(resim, k, yol):
     i.save(yol, "WEBP", quality=62, method=6)
 
 
+NET = .77  # bundan düşük güvenle okunan adlar sayfada "net okunamadı" diye işaretlenir
+
+
 def puan(k):
-    return (k["oy"] >= 2) * 2 + min(k["guven"], 2) + (2 if k["ad"] else 0) - k["uzak"] / 100 - (1 if k["celiski"] else 0) - (1.5 if k["supheli"] else 0)
+    return (k["oy"] >= 2) * 2 + min(k["guven"], 2) + (2 if k["ad"] else 0) - k["uzak"] / 100 - (1 if k["celiski"] else 0) - (1.5 if k["supheli"] else 0) - (2 if k["net"] < NET else 0)
 
 
 def isle(resim, ham, gun, urunler, duz):
@@ -84,13 +87,16 @@ def isle(resim, ham, gun, urunler, duz):
             continue
         eski = urunler.get(k["kod"])
         p = puan(k)
+        gunler = sorted({gun, *(eski.get("g", [eski["t"]]) if eski else [])}, reverse=True)  # ürünün çıktığı bütün afişler
+        if eski:
+            eski["g"] = gunler
         if eski and (eski["p"] > p + 1 or (eski["t"] > gun and eski["p"] >= p - 1)):
             eski["t"] = max(eski["t"], gun)
             continue
         kirp(resim, k, KOK / "resim" / (k["kod"] + ".webp"))
-        urunler[k["kod"]] = {"a": ad, "t": max(gun, eski["t"]) if eski else gun, "p": round(p, 2),
-                             "s": int(k["oy"] == 1 and k["guven"] < .8 or k["celiski"] or k["supheli"]
-                                      or (p < 5 and not re.match("1(50|6[0-4]|7[01])", k["kod"])))}
+        urunler[k["kod"]] = {"a": ad, "t": gunler[0], "g": gunler, "p": round(p, 2),
+                             "s": int(bool(k["oy"] == 1 and k["guven"] < .8 or k["celiski"] or k["supheli"]
+                                      or (p < 5 and not re.match("1(50|6[0-4]|7[01])", k["kod"])))) + 2 * (k["net"] < NET)}
         n += 1
     return n
 
@@ -99,9 +105,9 @@ def ayikla(urunler):
     """Aynı ürünün bir rakamı yanlış okunmuş şüpheli kopyalarını siler (son rakam farkı gerçek çeşit olabilir)."""
     iyi = {}
     for k, v in urunler.items():
-        if not v["s"]:
+        if not v["s"] & 1:
             iyi.setdefault((sade(v["a"]), v["t"]), []).append(k)
-    for k in [k for k, v in urunler.items() if v["s"]]:
+    for k in [k for k, v in urunler.items() if v["s"] & 1]:
         for i in iyi.get((sade(urunler[k]["a"]), urunler[k]["t"]), ()):
             if k[-1] == i[-1] and sum(a != b for a, b in zip(k, i)) == 1:
                 del urunler[k]
@@ -112,12 +118,14 @@ def ayikla(urunler):
 def yaz(urunler):
     ayikla(urunler)
     sabit = json.load(open(KOK / "veri/sabit.json", encoding="utf8"))
-    liste = [[k, v["a"], v["t"], 1, v["s"]] for k, v in urunler.items()]
-    liste += [[k, a, "", 0, 0] for k, a in sabit if k not in urunler]
-    liste.sort(key=lambda x: (x[2], x[0]), reverse=True)
+    tarihler = sorted({g for v in urunler.values() for g in v["g"]}, reverse=True)
+    sira = {g: i for i, g in enumerate(tarihler)}
+    liste = [[k, v["a"], v["t"], 1, v["s"], [sira[g] for g in v["g"]]] for k, v in urunler.items()]
+    liste += [[k, a, "", 0, 0, []] for k, a in sabit if k not in urunler]
+    liste.sort(key=lambda x: (x[2], x[4] < 2, x[0]), reverse=True)  # yeni afiş önce, adı net olmayanlar o afişin sonunda
     bugun = (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=3)).date().isoformat()
     son = max((v["t"] for v in urunler.values()), default="")
-    json.dump({"kontrol": bugun, "sonAfis": son, "urunler": liste}, open(KOK / "kodlar.json", "w", encoding="utf8"),
+    json.dump({"kontrol": bugun, "sonAfis": son, "tarihler": tarihler, "urunler": liste}, open(KOK / "kodlar.json", "w", encoding="utf8"),
               ensure_ascii=False, separators=(",", ":"))
     json.dump(urunler, open(KOK / "veri/urunler.json", "w", encoding="utf8"), ensure_ascii=False, indent=0)
 
