@@ -1,0 +1,28 @@
+name: Kodları güncelle
+on:
+  schedule:
+    - cron: "17 3,7,11,15,19 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: guncelle
+jobs:
+  guncelle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: arac/gerekli.txt
+      - run: pip install -r arac/gerekli.txt
+      - run: python arac/guncelle.py
+      - name: Kaydet
+        run: |
+          git config user.name "kod-bul"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A kodlar.json veri resim
+          git diff --cached --quiet || (git commit -qm "Kodlar güncellendi" && git push)

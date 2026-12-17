@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#14324a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kod Bul">
+<title>Kod Bul</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="simge-192.png">
+<link rel="apple-touch-icon" href="simge-180.png">
+<style>
+:root{--zemin:#eef2f5;--kart:#fff;--yazi:#14212b;--soluk:#586a78;--ana:#14324a;--cizgi:#d5dee5;--uyari:#8a4b00;--uyariz:#fff1dc}
+@media (prefers-color-scheme:dark){:root{--zemin:#0e161d;--kart:#18232d;--yazi:#eaf1f6;--soluk:#9db0be;--ana:#0b1d2b;--cizgi:#2a3946;--uyari:#ffc985;--uyariz:#3a2a14}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--zemin);color:var(--yazi);font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+header{position:sticky;top:0;z-index:2;background:var(--ana);color:#fff;padding:calc(env(safe-area-inset-top) + 12px) 14px 12px}
+.ic{max-width:640px;margin:0 auto}
+h1{font-size:17px;margin:0 0 8px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+h1 small{font-weight:400;font-size:13px;color:#c3d3df}
+#ara{width:100%;font-size:18px;padding:13px 14px;border:0;border-radius:10px;background:#fff;color:#14212b;-webkit-appearance:none;appearance:none}
+#ara:focus{outline:3px solid #6db6ea}
+main{max-width:640px;margin:0 auto;padding:12px 12px calc(env(safe-area-inset-bottom) + 30px)}
+#bilgi{color:var(--soluk);font-size:14px;margin:2px 2px 10px}
+.k{display:flex;gap:12px;background:var(--kart);border:1px solid var(--cizgi);border-radius:12px;padding:10px;margin-bottom:10px;align-items:center}
+.k button{flex:0 0 104px;height:92px;padding:0;border:0;border-radius:8px;overflow:hidden;background:#fff;cursor:pointer}
+.k img{width:100%;height:100%;object-fit:contain;display:block}
+.k .y{min-width:0;flex:1}
+.ad{font-weight:600;overflow-wrap:anywhere}
+.kod{font-size:29px;font-weight:700;letter-spacing:.03em;font-variant-numeric:tabular-nums;line-height:1.2}
+.t{font-size:13px;color:var(--soluk)}
+.s{display:inline-block;font-size:13px;color:var(--uyari);background:var(--uyariz);border-radius:6px;padding:2px 7px;margin-top:3px}
+dialog{border:0;border-radius:14px;padding:12px;max-width:min(96vw,620px);width:100%;background:var(--kart);color:var(--yazi);text-align:center}
+dialog::backdrop{background:rgba(0,0,0,.7)}
+dialog img{max-width:100%;max-height:66vh;width:100%;object-fit:contain;background:#fff;border-radius:8px}
+dialog button{margin-top:10px;width:100%;padding:13px;font-size:17px;border:0;border-radius:10px;background:var(--ana);color:#fff}
+</style>
+</head>
+<body>
+<header><div class="ic">
+<h1>Kod Bul <small id="tarih"></small></h1>
+<input id="ara" type="search" placeholder="Ürün adını yaz" aria-label="Ürün adını yaz" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search">
+</div></header>
+<main><div id="bilgi" role="status">Kodlar yükleniyor…</div><div id="liste"></div></main>
+<dialog id="buyuk"><div class="kod" id="bk"></div><div class="ad" id="ba"></div><img id="bi" alt=""><button type="button">Kapat</button></dialog>
+<script>
+const $=i=>document.getElementById(i), H={'ı':'i','İ':'i','ğ':'g','Ğ':'g','ü':'u','Ü':'u','ş':'s','Ş':'s','ö':'o','Ö':'o','ç':'c','Ç':'c','â':'a','Â':'a','î':'i','û':'u'};
+const sade=s=>s.replace(/[^\x00-\x7f]/g,c=>H[c]||c).toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+const AY=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+const gun=t=>{const[y,a,g]=t.split('-');return `${+g} ${AY[a-1]} ${y}`};
+let U=[],veri=null,bek;
+function uzak(a,b,s){ // harf hatasına dayanıklı karşılaştırma
+  if(Math.abs(a.length-b.length)>s) return 9;
+  let o=[...Array(b.length+1).keys()];
+  for(let i=1;i<=a.length;i++){const y=[i];for(let j=1;j<=b.length;j++)y[j]=Math.min(o[j]+1,y[j-1]+1,o[j-1]+(a[i-1]!==b[j-1]));o=y}
+  return o[b.length];
+}
+function kelimePuani(q,ks){
+  let en=0;
+  for(const k of ks){
+    if(k===q) return 10;
+    if(k.startsWith(q)) en=Math.max(en,8);
+    else if(q.length>2&&k.includes(q)) en=Math.max(en,5);
+    else if(q.length>3){const s=q.length>6?2:1,d=Math.min(uzak(q,k,s),k.length>q.length?uzak(q,k.slice(0,q.length),s):9);if(d<=s) en=Math.max(en,4-d)}
+  }
+  return en;
+}
+function bul(m){
+  const q=sade(m); if(!q) return [];
+  if(/^\d{2,}$/.test(q)){const k=U.filter(u=>u.kod.startsWith(q)); if(k.length) return k}
+  const qs=q.split(' '), r=[];
+  for(const u of U){let p=0,ok=true;for(const a of qs){const x=kelimePuani(a,u.ks);if(!x){ok=false;break}p+=x}
+    if(ok) r.push([p/qs.length+(u.ks[0]&&u.ks[0].startsWith(qs[0])?1:0)+(u.ks.join(' ')===q?3:0)+(u.kod.length<4?2:u.r?0:.5),u])}
+  r.sort((a,b)=>b[0]-a[0]||(a[1].t<b[1].t?1:a[1].t>b[1].t?-1:0));
+  return r.map(x=>x[1]);
+}
+function kart(u){
+  const d=document.createElement('div');d.className='k';
+  if(u.r){const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',u.ad+' resmini büyüt');
+    const i=new Image();i.loading='lazy';i.alt='';i.src='resim/'+u.kod+'.webp';b.append(i);b.onclick=()=>ac(u);d.append(b)}
+  const y=document.createElement('div');y.className='y';
+  const e=(c,t)=>{const x=document.createElement('div');x.className=c;x.textContent=t;y.append(x)};
+  e('ad',u.ad);e('kod',u.kod);e('t',u.t?gun(u.t)+' afişi':'Sürekli satılan ürün');
+  if(u.s) e('s','Kodu resimden kontrol et');
+  d.append(y);return d;
+}
+function ac(u){$('bk').textContent=u.kod;$('ba').textContent=u.ad;$('bi').src='resim/'+u.kod+'.webp';$('buyuk').showModal()}
+$('buyuk').onclick=e=>{if(e.target.id!=='bi')$('buyuk').close()};
+function ciz(){
+  if(!veri) return;
+  const m=$('ara').value, s=m.trim()?bul(m):U.filter(u=>u.r).slice(0,30);
+  $('bilgi').textContent=!m.trim()?'Son afişteki ürünler':s.length?s.length+' ürün bulundu'+(s.length>60?', ilk 60 tanesi gösteriliyor':''):'Bulunamadı. Daha kısa yazmayı dene, örneğin sadece “deterjan”.';
+  $('liste').replaceChildren(...s.slice(0,60).map(kart));
+}
+$('ara').oninput=()=>{clearTimeout(bek);bek=setTimeout(()=>{ciz();scrollTo(0,0)},120)};
+async function yukle(){
+  try{
+    const r=await fetch('kodlar.json?'+Date.now(),{cache:'no-store'}); if(!r.ok) throw 0;
+    veri=await r.json();
+    U=veri.urunler.map(([kod,ad,t,res,sup])=>({kod,ad,t,r:res,s:sup,ks:sade(ad).split(' ')}));
+    $('tarih').textContent='Son afiş: '+(veri.sonAfis?gun(veri.sonAfis):'-');
+    ciz();
+  }catch(e){ if(!veri) $('bilgi').textContent='Kodlar yüklenemedi. İnterneti kontrol edip sayfayı yenile.' }
+}
+yukle();
+let son=Date.now();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-son>6e5){son=Date.now();yukle()}});
+</script>
+</body>
+</html>
