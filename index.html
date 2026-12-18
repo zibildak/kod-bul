@@ -53,10 +53,12 @@ button.sat2:active{background:var(--alan)}
 /* Hakkında: resim sabit durur, paneller üstünden kayar. Renkler ve köşesi kesik panolar resimdeki duvardan. */
 #hak{position:relative;z-index:0;min-height:100vh;color:#f6ecff}
 #hak::before{content:"";position:fixed;inset:0;z-index:-1;background:#2d0c6e url(hakkinda.webp) center top/cover no-repeat}
-#hak .imza{height:calc(100vh - var(--alt) - 62px);height:calc(100dvh - var(--alt) - 62px);min-height:420px;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:20px;text-align:center;color:#3c1494;font-family:"Arial Black","Segoe UI Black",Impact,-apple-system,sans-serif;font-weight:900;text-shadow:-1px -1px 0 rgba(232,140,255,.55),-2px -2px 3px rgba(214,110,255,.35),2px 2px 1px rgba(8,0,30,.85),4px 5px 8px rgba(0,0,0,.6);-webkit-user-select:none;user-select:none}
-#hak .imza b{display:block;font-size:clamp(34px,11vw,54px);letter-spacing:.05em;line-height:1.05}
-#hak .imza span{display:block;font-size:clamp(17px,5.2vw,24px);letter-spacing:.18em;margin-top:6px}
-#panolar{padding:0 14px calc(var(--alt) + 26px);background:linear-gradient(180deg,rgba(18,4,48,0) 0,rgba(18,4,48,.82) 220px)}
+#hak .imza{height:calc(100vh - var(--alt) - 86px);height:calc(100dvh - var(--alt) - 86px);min-height:420px;display:flex;flex-direction:column;justify-content:flex-end;padding:0 20px 24px;background:linear-gradient(180deg,rgba(18,4,48,0) 58%,rgba(18,4,48,.78) 100%);-webkit-user-select:none;user-select:none}
+#hak .imza>*{width:100%;max-width:532px;margin:0 auto}
+#hak .imza b{font-family:"Avenir Next Condensed","HelveticaNeue-CondensedBold","Roboto Condensed",sans-serif-condensed,Bahnschrift,"Arial Narrow",sans-serif;font-stretch:condensed;font-size:clamp(38px,min(17.5vw,7.8vh),84px);font-weight:800;line-height:.94;color:#fff;text-shadow:0 2px 18px rgba(18,4,48,.65)}
+#hak .imza .magaza{display:flex;align-items:center;gap:12px;margin-top:12px;font-size:18px;font-weight:600;letter-spacing:.14em;color:#f6ecff}
+.magaza i{font-style:normal;font-weight:800;letter-spacing:.04em;color:#23064f;background:#ffee1f;padding:3px 13px 3px 10px;clip-path:polygon(0 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%);font-variant-numeric:tabular-nums}
+#panolar{padding:0 14px calc(var(--alt) + 26px);background:linear-gradient(180deg,rgba(18,4,48,.78) 0,rgba(18,4,48,.86) 220px)}
 #panolar>*{max-width:560px;margin:0 auto 14px}
 .pano{--k:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px);clip-path:var(--k);background:linear-gradient(160deg,#e01a8c,#6a2bd0 60%,#e01a8c);padding:1.5px}
 .pano[hidden]{display:none}
@@ -66,6 +68,12 @@ button.sat2:active{background:var(--alan)}
 .kunye{display:flex;align-items:center;gap:14px}
 .kunye img{width:74px;height:auto;flex:none}
 .kunye b{display:block;font-size:23px;line-height:1.15}
+#yukari{flex:none;margin-left:auto;width:50px;height:50px;display:grid;place-items:center;color:#23064f;background:#ffee1f;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)}
+#yukari:active{background:#e6d400}
+#yukari svg{width:26px;height:26px;transition:transform .25s}
+#yukari.ters svg{transform:rotate(180deg)}
+@media (prefers-reduced-motion:no-preference){#yukari:not(.ters) svg{animation:zipla 1.8s ease-in-out infinite}}
+@keyframes zipla{0%,60%,100%{transform:none}30%{transform:translateY(-5px)}}
 .kunye span{font-size:14px;color:#c9b3ea}
 .pano p{margin:14px 0 0;color:#e6d8fa}
 .sayi{display:grid;grid-template-columns:repeat(3,1fr);margin:18px 0 0;padding:0}
@@ -226,9 +234,9 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
 <button class="sat2 tehlike" id="silfav" type="button">Favorileri sil</button>
 <button class="sat2 tehlike" id="silson" type="button">Son bakılanları temizle</button></div>
 </section>
-<section class="sayfa" id="hak" aria-label="Hakkında"><div class="imza" id="imza"><b>MEHMET ARI</b><span>2005 - PAPATYA</span></div>
+<section class="sayfa" id="hak" aria-label="Hakkında"><div class="imza" id="imza"><b>MEHMET<br>ARI</b><span class="magaza"><i>2005</i>PAPATYA</span></div>
 <div id="panolar">
-<div class="pano"><div><div class="kunye"><img src="logo.svg" alt="BİM"><div><b>Kod Bul</b><span>Sürüm 1.0, Aralık 2026</span></div></div>
+<div class="pano"><div><div class="kunye"><img src="logo.svg" alt="BİM"><div><b>Kod Bul</b><span>Sürüm 1.0, Aralık 2026</span></div><button id="yukari" type="button" aria-label="Sayfayı yukarı kaydır"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 15 7-7 7 7"/></svg></button></div>
 <p>Barkodu okunmayan ürünün kasa kodunu, adını yazınca bulur.</p>
 <dl class="sayi"><div><dt>ürün kodu</dt><dd id="hk">…</dd></div><div><dt>afiş günü</dt><dd id="ha">…</dd></div><div><dt>son kontrol</dt><dd id="hg">…</dd></div></dl></div></div>
 <div class="pano" id="sahip" hidden><div><h2>Kaç kişi kullanıyor</h2>
@@ -484,7 +492,7 @@ $('silkod').onclick=async()=>{if(!confirm('Telefonda kayıtlı kod listesi ve ü
 $('silfav').onclick=()=>{if(!confirm('Tüm favoriler silinsin mi?'))return;FAV=[];sakla('kb_fav',FAV);if(secili==='*fav')secili=null;gunCiz();ciz();bildir('Favoriler silindi');ayarCiz()};
 $('silson').onclick=()=>{if(!confirm('Son bakılanlar listesi temizlensin mi?'))return;SON=[];sakla('kb_son',SON);if(secili==='*son')secili=null;gunCiz();ciz();bildir('Son bakılanlar temizlendi');ayarCiz()};
 // Hakkında
-const SAYAC='https://abacus.jasoncameron.dev/',SAD='kodbul-2jltp2wnuf',SAHIP='3d541b58f5446686426ac0c1df722b4c290aaac7567c540c11d997204c7828ed';
+const SAYAC='https://abacus.jasoncameron.dev/',SAD='kodbul-2jltp2wnuf',SAHIP='f72b4df1643dee2591519396d4127524d187fb268147542ed1778921c7529949';
 const gunNo=(k=0)=>{const t=new Date();t.setDate(t.getDate()-k);return t};
 const gk=t=>'g'+t.getFullYear()+String(t.getMonth()+1).padStart(2,'0')+String(t.getDate()).padStart(2,'0');
 const hk=()=>{const t=new Date();t.setDate(t.getDate()-(t.getDay()+6)%7);return 'h'+gk(t).slice(1)}; // haftanın pazartesisi
@@ -519,6 +527,10 @@ $('imza').onclick=async()=>{
   if([...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')!==SAHIP)return bildir('Kod yanlış');
   localStorage.setItem('kb_sahip',SAHIP);await sahipCiz();$('sahip').scrollIntoView({behavior:'smooth',block:'center'});
 };
+// Ok: kartları yukarı kaydırır; yukarıdayken ters döner, resme geri indirir
+const okYon=()=>{const t=document.body.dataset.sekme==='hak'&&scrollY>120,b=$('yukari');b.classList.toggle('ters',t);b.setAttribute('aria-label',t?'Resme geri dön':'Sayfayı yukarı kaydır')};
+addEventListener('scroll',okYon,{passive:true});
+$('yukari').onclick=()=>scrollTo({top:scrollY>120?0:$('panolar').getBoundingClientRect().top+scrollY-14,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
 $('paylas').onclick=async()=>{
   const u=location.origin+location.pathname;
   if(navigator.share)try{return await navigator.share({title:'Kod Bul',text:'Ürün adını yaz, kasa kodunu bul',url:u})}catch(e){if(e.name==='AbortError')return}
