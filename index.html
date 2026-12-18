@@ -50,10 +50,43 @@ button.sat2:active{background:var(--alan)}
 .anahtar::after{content:"";position:absolute;left:2px;top:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.25);transition:transform .2s}
 .anahtar[aria-checked=true]{background:#34c759}
 .anahtar[aria-checked=true]::after{transform:translateX(20px)}
-#hak{position:fixed;inset:0;background:#2d0c6e url(hakkinda.webp) center top/cover no-repeat}
-#hak .imza{position:absolute;left:0;right:0;bottom:calc(var(--alt) + 34px);text-align:center;color:#3c1494;font-family:"Arial Black","Segoe UI Black",Impact,-apple-system,sans-serif;font-weight:900;text-shadow:-1px -1px 0 rgba(232,140,255,.55),-2px -2px 3px rgba(214,110,255,.35),2px 2px 1px rgba(8,0,30,.85),4px 5px 8px rgba(0,0,0,.6)}
+/* Hakkında: resim sabit durur, paneller üstünden kayar. Renkler ve köşesi kesik panolar resimdeki duvardan. */
+#hak{position:relative;z-index:0;min-height:100vh;color:#f6ecff}
+#hak::before{content:"";position:fixed;inset:0;z-index:-1;background:#2d0c6e url(hakkinda.webp) center top/cover no-repeat}
+#hak .imza{height:calc(100vh - var(--alt) - 62px);height:calc(100dvh - var(--alt) - 62px);min-height:420px;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:20px;text-align:center;color:#3c1494;font-family:"Arial Black","Segoe UI Black",Impact,-apple-system,sans-serif;font-weight:900;text-shadow:-1px -1px 0 rgba(232,140,255,.55),-2px -2px 3px rgba(214,110,255,.35),2px 2px 1px rgba(8,0,30,.85),4px 5px 8px rgba(0,0,0,.6);-webkit-user-select:none;user-select:none}
 #hak .imza b{display:block;font-size:clamp(34px,11vw,54px);letter-spacing:.05em;line-height:1.05}
 #hak .imza span{display:block;font-size:clamp(17px,5.2vw,24px);letter-spacing:.18em;margin-top:6px}
+#panolar{padding:0 14px calc(var(--alt) + 26px);background:linear-gradient(180deg,rgba(18,4,48,0) 0,rgba(18,4,48,.82) 220px)}
+#panolar>*{max-width:560px;margin:0 auto 14px}
+.pano{--k:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px);clip-path:var(--k);background:linear-gradient(160deg,#e01a8c,#6a2bd0 60%,#e01a8c);padding:1.5px}
+.pano[hidden]{display:none}
+.pano>div{clip-path:var(--k);background:#1d0a47;padding:18px 18px 20px}
+.pano h2{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-size:18px;line-height:1.2}
+.pano h2::before{content:"";width:4px;height:20px;border-radius:2px;background:#ffee1f;box-shadow:0 0 9px rgba(255,238,31,.75)}
+.kunye{display:flex;align-items:center;gap:14px}
+.kunye img{width:74px;height:auto;flex:none}
+.kunye b{display:block;font-size:23px;line-height:1.15}
+.kunye span{font-size:14px;color:#c9b3ea}
+.pano p{margin:14px 0 0;color:#e6d8fa}
+.sayi{display:grid;grid-template-columns:repeat(3,1fr);margin:18px 0 0;padding:0}
+.sayi div{display:flex;flex-direction:column-reverse;justify-content:flex-end;padding-left:12px;border-left:1px solid #4c2b8c}
+.sayi div:first-child{padding-left:0;border:0}
+.sayi dt{font-size:13px;line-height:1.25;color:#c9b3ea}
+.sayi dd{margin:0 0 2px;font-size:24px;font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums;white-space:nowrap}
+.yapar{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.yapar li{display:grid;grid-template-columns:24px 1fr;gap:0 14px;align-items:start}
+.yapar svg{width:24px;height:24px;color:#ff5bb0;margin-top:1px}
+.yapar b{display:block}
+.yapar span{font-size:14.5px;color:#c9b3ea}
+#paylas{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;font-size:17px;font-weight:700;color:#23064f;background:#ffee1f;clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px)}
+#paylas:active{background:#e6d400}
+#paylas svg{width:21px;height:21px}
+#panolar .dipnot{font-size:13.5px;line-height:1.5;color:#cdbbe8;padding:4px 6px 0}
+#yedigun{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:20px;text-align:center;font-size:12.5px;color:#c9b3ea;font-variant-numeric:tabular-nums}
+#yedigun div{display:flex;flex-direction:column;justify-content:flex-end;height:104px}
+#yedigun b{color:#f6ecff;font-size:14px}
+#yedigun i{display:block;min-height:3px;margin:3px 0 5px;border-radius:3px 3px 0 0;background:#8a4be0}
+#yedigun div:last-child i{background:#ffee1f}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{-webkit-text-size-adjust:100%;background:#131d35}
 body{margin:0;min-height:100vh;min-height:100dvh;background:var(--zemin);color:var(--yazi);font:16px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;overscroll-behavior-y:none}
@@ -193,7 +226,23 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
 <button class="sat2 tehlike" id="silfav" type="button">Favorileri sil</button>
 <button class="sat2 tehlike" id="silson" type="button">Son bakılanları temizle</button></div>
 </section>
-<section class="sayfa" id="hak" aria-label="Hakkında"><div class="imza"><b>MEHMET ARI</b><span>2005 - PAPATYA</span></div></section>
+<section class="sayfa" id="hak" aria-label="Hakkında"><div class="imza" id="imza"><b>MEHMET ARI</b><span>2005 - PAPATYA</span></div>
+<div id="panolar">
+<div class="pano"><div><div class="kunye"><img src="logo.svg" alt="BİM"><div><b>Kod Bul</b><span>Sürüm 1.0, Aralık 2026</span></div></div>
+<p>Barkodu okunmayan ürünün kasa kodunu, adını yazınca bulur.</p>
+<dl class="sayi"><div><dt>ürün kodu</dt><dd id="hk">…</dd></div><div><dt>afiş günü</dt><dd id="ha">…</dd></div><div><dt>son kontrol</dt><dd id="hg">…</dd></div></dl></div></div>
+<div class="pano" id="sahip" hidden><div><h2>Kaç kişi kullanıyor</h2>
+<dl class="sayi" style="margin-top:0"><div><dt>toplam telefon</dt><dd id="st">…</dd></div><div><dt>bu hafta</dt><dd id="sh">…</dd></div><div><dt>bugün</dt><dd id="sg">…</dd></div></dl>
+<div id="yedigun"></div><p id="sn" style="font-size:14px">Bu bölüm yalnız bu telefonda görünür.</p></div></div>
+<div class="pano"><div><h2>Neler yapar</h2><ul class="yapar">
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><div><b>Yazarak ya da sesle arar</b><span>Ürünün adından bir kelime yeter.</span></div></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h3M14 12h2v4h-2z"/></svg><div><b>Ürünü afişte gösterir</b><span>Resme dokun, afiş açılsın, parmakla büyüt.</span></div></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.5-3.5L3 10M3 4v6h6M4 13a8 8 0 0 0 14.5 3.5L21 14M21 20v-6h-6"/></svg><div><b>Kendini günceller</b><span>Yeni afişler gün içinde birkaç kez taranır.</span></div></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18M5 12.5a10 10 0 0 1 4.5-2.6M14.5 9.9A10 10 0 0 1 19 12.5M8.5 16a5 5 0 0 1 7 0M2 9a15 15 0 0 1 4.5-2.9M11 5a15 15 0 0 1 11 4M12 20h.01"/></svg><div><b>İnternetsiz de çalışır</b><span>Kod listesi telefonda kayıtlı kalır.</span></div></li>
+</ul></div></div>
+<button id="paylas" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7.5 7.5 12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>Arkadaşına gönder</button>
+<div class="dipnot">Çalışan yapımıdır, resmî BİM uygulaması değildir. Kodlar afişlerden okunur, şüpheli olanlar uygulamada işaretlidir. Uygulamayı kaç telefonun açtığı sayılır; adın, numaran ve aradıkların kaydedilmez.</div>
+</div></section>
 <nav id="sekmeler" aria-label="Sekmeler"><div class="ic">
 <button class="tus y" type="button" data-s="kod" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>Kod Bul</button>
 <button class="tus n" type="button" data-s="ayar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Ayarlar</button>
@@ -401,13 +450,14 @@ function tik(){try{
 }catch(e){}}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button');if(b&&!(b===M&&M.dataset.oy))tik()},true);
 // Alt sekmeler
-let kodY=0;
+let kodY=0;const TR=[...document.querySelectorAll('meta[name=theme-color]')];for(const m of TR)m.dataset.ilk=m.content;
 function sekme(s){
   const o=document.body.dataset.sekme;if(o===s)return s==='kod'&&scrollTo({top:0,behavior:'smooth'});
   if(o==='kod')kodY=scrollY;
   document.body.dataset.sekme=s;
   for(const b of document.querySelectorAll('.tus'))b.dataset.s===s?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');
-  if(s==='ayar')ayarCiz();
+  if(s==='ayar')ayarCiz();if(s==='hak')hakCiz();
+  for(const m of TR)m.content=s==='hak'?'#4d0a58':m.dataset.ilk;
   scrollTo(0,s==='kod'?kodY:0);if(s==='kod')mikKoy(mx,my);
 }
 for(const b of document.querySelectorAll('.tus'))b.onclick=()=>sekme(b.dataset.s);
@@ -433,6 +483,48 @@ $('silkod').onclick=async()=>{if(!confirm('Telefonda kayıtlı kod listesi ve ü
   await onbellekSil();if(navigator.onLine){await yukle();bildir('Silindi, güncel kodlar yeniden indirildi')}else bildir('Silindi');ayarCiz()};
 $('silfav').onclick=()=>{if(!confirm('Tüm favoriler silinsin mi?'))return;FAV=[];sakla('kb_fav',FAV);if(secili==='*fav')secili=null;gunCiz();ciz();bildir('Favoriler silindi');ayarCiz()};
 $('silson').onclick=()=>{if(!confirm('Son bakılanlar listesi temizlensin mi?'))return;SON=[];sakla('kb_son',SON);if(secili==='*son')secili=null;gunCiz();ciz();bildir('Son bakılanlar temizlendi');ayarCiz()};
+// Hakkında
+const SAYAC='https://abacus.jasoncameron.dev/',SAD='kodbul-2jltp2wnuf',SAHIP='3d541b58f5446686426ac0c1df722b4c290aaac7567c540c11d997204c7828ed';
+const gunNo=(k=0)=>{const t=new Date();t.setDate(t.getDate()-k);return t};
+const gk=t=>'g'+t.getFullYear()+String(t.getMonth()+1).padStart(2,'0')+String(t.getDate()).padStart(2,'0');
+const hk=()=>{const t=new Date();t.setDate(t.getDate()-(t.getDay()+6)%7);return 'h'+gk(t).slice(1)}; // haftanın pazartesisi
+// Her telefon toplamda, haftada ve günde bir kez sayılır; sayıdan başka bilgi gitmez
+let sayiyor=false;
+async function say(){
+  if(sayiyor||!location.hostname.endsWith('.github.io')||navigator.webdriver)return;sayiyor=true;
+  try{const d={...oku('kb_sayac')};for(const[a,k]of[['t','telefon'],['h',hk()],['g',gk(gunNo())]]){
+    if(d[a]===k)continue;const r=await fetch(SAYAC+'hit/'+SAD+'/'+k);if(!r.ok)break;d[a]=k;sakla('kb_sayac',d)}}catch(e){}
+  sayiyor=false;
+}
+const sayi=async k=>{const r=await fetch(SAYAC+'get/'+SAD+'/'+k,{cache:'no-store'});if(r.status===404)return 0;if(!r.ok)throw r.status;return(await r.json()).value};
+const tr=n=>n.toLocaleString('tr-TR');
+function hakCiz(){
+  if(veri){$('hk').textContent=tr(U.length);$('ha').textContent=tr(T.length);const[,a,g]=par(veri.kontrol);$('hg').textContent=g+' '+AY[a-1].slice(0,3)}
+  if(localStorage.getItem('kb_sahip')===SAHIP)sahipCiz();
+}
+async function sahipCiz(){
+  $('sahip').hidden=false;
+  try{
+    const G=[6,5,4,3,2,1,0].map(gunNo),[t,h,...g]=await Promise.all(['telefon',hk(),...G.map(gk)].map(sayi)),e=Math.max(1,...g);
+    $('st').textContent=tr(t);$('sh').textContent=tr(h);$('sg').textContent=tr(g[6]);
+    $('yedigun').innerHTML=G.map((d,i)=>`<div><b>${tr(g[i])}</b><i style="height:${Math.round(g[i]/e*52)}px"></i>${d.toLocaleDateString('tr-TR',{weekday:'short'})}</div>`).join('');
+    $('sn').textContent='Bu bölüm yalnız bu telefonda görünür.';
+  }catch(x){$('sn').textContent='Sayaca ulaşılamadı, biraz sonra tekrar aç.'}
+}
+let imzaN=0,imzaT=0;
+$('imza').onclick=async()=>{
+  const t=Date.now();imzaN=t-imzaT<700?imzaN+1:1;imzaT=t;if(imzaN<5)return;imzaN=0;
+  const k=prompt('Sahip kodu');if(!k)return;
+  const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('kodbul:'+k.trim()));
+  if([...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')!==SAHIP)return bildir('Kod yanlış');
+  localStorage.setItem('kb_sahip',SAHIP);await sahipCiz();$('sahip').scrollIntoView({behavior:'smooth',block:'center'});
+};
+$('paylas').onclick=async()=>{
+  const u=location.origin+location.pathname;
+  if(navigator.share)try{return await navigator.share({title:'Kod Bul',text:'Ürün adını yaz, kasa kodunu bul',url:u})}catch(e){if(e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(u);bildir('Bağlantı kopyalandı')}catch(e){prompt('Bağlantıyı kopyala',u)}
+};
+say();document.addEventListener('visibilitychange',()=>{if(!document.hidden)say()});
 let son=Date.now();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-son>6e5){son=Date.now();yukle()}});
 </script>
