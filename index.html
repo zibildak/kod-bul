@@ -68,6 +68,12 @@ button.sat2:active{background:var(--alan)}
 .kunye{display:flex;align-items:center;gap:14px}
 .kunye img{width:74px;height:auto;flex:none}
 .kunye b{display:block;font-size:23px;line-height:1.15}
+#hak .imza{touch-action:manipulation;cursor:default}
+#kodgir{margin:14vh auto auto;width:min(340px,calc(100% - 32px));border-radius:22px} /* klavye üstünü örtmesin diye yukarıda */
+#sk{width:100%;height:56px;border:2px solid var(--cizgi);border-radius:12px;background:var(--alan);color:var(--yazi);font-family:inherit;font-size:26px;font-weight:700;letter-spacing:.2em;text-align:center}
+#skf{padding-top:6px}
+#skh{min-height:22px;margin:8px 0;color:var(--kirmizi);font-size:15px}
+#skf button{width:100%;min-height:52px;border-radius:12px;background:var(--kirmizi);color:var(--ustu);font-weight:700}
 #yukari{flex:none;margin-left:auto;width:50px;height:50px;display:grid;place-items:center;color:#23064f;background:#ffee1f;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)}
 #yukari:active{background:#e6d400}
 #yukari svg{width:26px;height:26px;transition:transform .25s}
@@ -221,6 +227,7 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
 <dialog id="tarihler" aria-labelledby="tb"><div class="bas"><h2 id="tb">Afiş tarihi seç</h2><button class="kapat" type="button" aria-label="Kapat"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></span></button></div><div class="ici" id="aylar"></div></dialog>
 <dialog id="urun" aria-labelledby="ba"><div class="bas"><div class="kod" id="bk"></div><div class="sag"><button id="fav" type="button" aria-pressed="false" aria-label="Favorilere ekle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"/></svg></button><button class="kapat" type="button" aria-label="Kapat"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></span></button></div></div><div class="ici"><div class="ad" id="ba"></div><div class="s" id="bs"></div><button id="bb" type="button"><img id="bi" alt="Ürünün afişteki yeri"><span id="bh"></span></button><p id="bt"></p></div></dialog>
 <dialog id="buyuk" aria-label="Afişin tamamı"><div class="bas"><div id="yk"><b></b><span></span></div><button class="kapat" type="button" aria-label="Kapat"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></span></button></div><div id="sahne"><div id="kagit"><img alt="" draggable="false"><div id="cer" hidden></div></div><div id="sy"></div></div></dialog>
+<dialog id="kodgir" aria-labelledby="skb"><div class="bas"><h2 id="skb">Sahip kodu</h2><button class="kapat" type="button" aria-label="Kapat"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></span></button></div><form class="ici" id="skf"><input id="sk" type="text" inputmode="numeric" autocomplete="off" maxlength="6" aria-labelledby="skb" aria-describedby="skh"><p id="skh" role="alert"></p><button type="submit">Sayacı aç</button></form></dialog>
 <button id="mik" type="button" aria-label="Sesle ara" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="2.5" width="7" height="12" rx="3.5"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5"/></svg></button>
 <section class="sayfa" id="ayar" aria-labelledby="ab1"><h1 id="ab1">Ayarlar</h1>
 <div class="grup"><h2>Görünüm</h2><div class="sat2"><span>Tema</span><div class="secim" id="tema"><button type="button" data-t="">Otomatik</button><button type="button" data-t="acik">Açık</button><button type="button" data-t="koyu">Koyu</button></div></div></div>
@@ -519,13 +526,16 @@ async function sahipCiz(){
     $('sn').textContent='Bu bölüm yalnız bu telefonda görünür.';
   }catch(x){$('sn').textContent='Sayaca ulaşılamadı, biraz sonra tekrar aç.'}
 }
+// Adına ya da Hakkında tuşuna art arda 5 dokunuş kod penceresini açar
 let imzaN=0,imzaT=0;
-$('imza').onclick=async()=>{
-  const t=Date.now();imzaN=t-imzaT<700?imzaN+1:1;imzaT=t;if(imzaN<5)return;imzaN=0;
-  const k=prompt('Sahip kodu');if(!k)return;
-  const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('kodbul:'+k.trim()));
-  if([...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')!==SAHIP)return bildir('Kod yanlış');
-  localStorage.setItem('kb_sahip',SAHIP);await sahipCiz();$('sahip').scrollIntoView({behavior:'smooth',block:'center'});
+function besDokun(){const t=Date.now();imzaN=t-imzaT<1500?imzaN+1:1;imzaT=t;if(imzaN<5)return;imzaN=0;$('sk').value='';$('skh').textContent='';ac($('kodgir'));$('sk').focus()}
+$('imza').addEventListener('click',besDokun);
+document.querySelector('.tus[data-s=hak]').addEventListener('click',besDokun);
+$('skf').onsubmit=async e=>{
+  e.preventDefault();
+  const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('kodbul:'+$('sk').value.replace(/\D/g,'')));
+  if([...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')!==SAHIP){$('skh').textContent='Kod yanlış, tekrar dene.';$('sk').select();return}
+  localStorage.setItem('kb_sahip',SAHIP);$('sk').blur();kapat();sahipCiz();setTimeout(()=>$('sahip').scrollIntoView({behavior:'smooth',block:'center'}),350);
 };
 // Ok: kartları yukarı kaydırır; yukarıdayken ters döner, resme geri indirir
 const okYon=()=>{const t=document.body.dataset.sekme==='hak'&&scrollY>120,b=$('yukari');b.classList.toggle('ters',t);b.setAttribute('aria-label',t?'Resme geri dön':'Sayfayı yukarı kaydır')};
