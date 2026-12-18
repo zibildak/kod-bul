@@ -3,15 +3,15 @@ const AD = 'kb-v1', TEMEL = ['./', 'index.html', 'logo.svg', 'manifest.json', 's
 self.addEventListener('install', e => { e.waitUntil(caches.open(AD).then(c => c.addAll(TEMEL))); self.skipWaiting(); });
 self.addEventListener('activate', e => e.waitUntil(caches.keys()
   .then(l => Promise.all(l.filter(k => k !== AD).map(k => caches.delete(k))))
-  .then(() => caches.open(AD)).then(c => c.keys().then(l => Promise.all(l.filter(r => /\/ocr\/|cdn\.jsdelivr\.net/.test(r.url)).map(r => c.delete(r)))))  // kaldırılan fotoğraf aracı
+  .then(() => caches.open(AD)).then(c => c.keys().then(l => Promise.all(l.filter(r => /\/ocr\/|\/resim\/|cdn\.jsdelivr\.net/.test(r.url)).map(r => c.delete(r)))))  // kaldırılan fotoğraf aracı ve eski bulanık resimler
   .then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
   const q = e.request, u = new URL(q.url);
   if (q.method !== 'GET') return;
-  if (u.origin === location.origin) e.respondWith(u.pathname.includes('/resim/') ? once(q) : ag(q, u));
+  if (u.origin === location.origin) e.respondWith(/\/(resim|afis)\//.test(u.pathname) ? once(q) : ag(q, u));
 });
 async function once(q) {  // önce telefondaki kopya
-  const c = await caches.open(AD), h = await c.match(q, { ignoreSearch: true });
+  const c = await caches.open(AD), h = await c.match(q);
   if (h) return h;
   const r = await fetch(q);
   if (r.ok) c.put(q, r.clone());

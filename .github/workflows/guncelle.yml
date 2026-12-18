@@ -24,5 +24,5 @@ jobs:
         run: |
           git config user.name "kod-bul"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A kodlar.json veri resim
+          git add -A kodlar.json veri resim afis
           git diff --cached --quiet || (git commit -qm "Kodlar güncellendi" && git push)

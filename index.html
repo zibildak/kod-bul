@@ -146,6 +146,22 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
 #urun .kod{font-size:46px}
 #urun .ad{font-size:18px;font-weight:600;margin-bottom:12px;overflow-wrap:anywhere}
 #bi{display:block;width:100%;max-height:48vh;object-fit:contain;background:#fff;border-radius:14px;margin-top:10px}
+#bb{display:block;width:100%;text-align:center}
+#bb[hidden]{display:none}
+#bb span{display:inline-block;margin-top:8px;font-size:14px;font-weight:600;color:var(--soluk)}
+#buyuk{width:100%;max-width:none;height:100%;max-height:none;margin:0;border-radius:0;background:#000;color:#fff}
+#buyuk .bas{position:relative;z-index:1;background:#16161a;padding:calc(env(safe-area-inset-top) + 6px) 8px 6px 16px;gap:10px}
+#yk{min-width:0;font-size:14px;line-height:1.25}
+#yk b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+#yk span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#buyuk .kapat span{background:#3a3a42}
+#sahne{flex:1;min-height:0;position:relative;overflow:hidden;touch-action:none;cursor:grab}
+#kagit{position:absolute;left:0;top:0;transform-origin:0 0}
+#kagit img{display:block;width:100%;height:100%;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;pointer-events:none}
+#cer{position:absolute;border:calc(2.5px / var(--z,1)) solid #ff1f2f;border-radius:calc(5px / var(--z,1));box-shadow:0 0 0 calc(1.5px / var(--z,1)) #fff;pointer-events:none}
+#cer[hidden]{display:none}
+#sy{position:absolute;inset:0;display:grid;place-items:center;font-size:15px;padding:20px;text-align:center}
+#sy[hidden]{display:none}
 #bt{margin:12px 0 0;font-size:14px;color:var(--soluk)}
 </style>
 </head>
@@ -162,7 +178,8 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
 </div></header>
 <main><div id="bilgi" role="status">Kodlar yükleniyor…</div><div id="liste"><div class="y0"></div><div class="y0"></div><div class="y0"></div><div class="y0"></div></div><div id="dip"></div></main>
 <dialog id="tarihler" aria-labelledby="tb"><div class="bas"><h2 id="tb">Afiş tarihi seç</h2><button class="kapat" type="button" aria-label="Kapat"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></span></button></div><div class="ici" id="aylar"></div></dialog>
-<dialog id="urun" aria-labelledby="ba"><div class="bas"><div class="kod" id="bk"></div><div class="sag"><button id="fav" type="button" aria-pressed="false" aria-label="Favorilere ekle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"/></svg></button><button class="kapat" type="button" aria-label="Kapat"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></span></button></div></div><div class="ici"><div class="ad" id="ba"></div><div class="s" id="bs"></div><img id="bi" alt="Ürünün afişteki yeri"><p id="bt"></p></div></dialog>
+<dialog id="urun" aria-labelledby="ba"><div class="bas"><div class="kod" id="bk"></div><div class="sag"><button id="fav" type="button" aria-pressed="false" aria-label="Favorilere ekle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"/></svg></button><button class="kapat" type="button" aria-label="Kapat"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></span></button></div></div><div class="ici"><div class="ad" id="ba"></div><div class="s" id="bs"></div><button id="bb" type="button"><img id="bi" alt="Ürünün afişteki yeri"><span id="bh"></span></button><p id="bt"></p></div></dialog>
+<dialog id="buyuk" aria-label="Afişin tamamı"><div class="bas"><div id="yk"><b></b><span></span></div><button class="kapat" type="button" aria-label="Kapat"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></span></button></div><div id="sahne"><div id="kagit"><img alt="" draggable="false"><div id="cer" hidden></div></div><div id="sy"></div></div></dialog>
 <button id="mik" type="button" aria-label="Sesle ara" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="2.5" width="7" height="12" rx="3.5"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5"/></svg></button>
 <section class="sayfa" id="ayar" aria-labelledby="ab1"><h1 id="ab1">Ayarlar</h1>
 <div class="grup"><h2>Görünüm</h2><div class="sat2"><span>Tema</span><div class="secim" id="tema"><button type="button" data-t="">Otomatik</button><button type="button" data-t="acik">Açık</button><button type="button" data-t="koyu">Koyu</button></div></div></div>
@@ -222,10 +239,11 @@ function bul(m,U){
   r.sort((a,b)=>b[0]-a[0]||(a[1].t<b[1].t?1:a[1].t>b[1].t?-1:0));
   return r.map(x=>x[1]);
 }
+const resim=u=>'resim/'+u.kod+'.webp'+(u.r>1?'?n':''); // ?n: net afişten kesilmiş
 const uyari=u=>u.s===2?'Adı net okunamadı, resme bak':u.s===3?'Adı ve kodu resimden kontrol et':'Kodu resimden kontrol et';
 function kart(u){
   const d=el('button','k');
-  if(u.r){const r=el('span','r'),i=new Image();i.loading='lazy';i.alt='';i.onerror=()=>r.remove();i.src='resim/'+u.kod+'.webp';r.append(i);d.append(r)}
+  if(u.r){const r=el('span','r'),i=new Image();i.loading='lazy';i.alt='';i.onerror=()=>r.remove();i.src=resim(u);r.append(i);d.append(r)}
   const y=el('span','y');
   y.append(el('span','ad',u.ad),el('span','kod',u.kod),el('span','t',u.t?gun(secili&&!ozel()?secili:u.t)+' afişi':'Sürekli satılan ürün'));
   if(u.s) y.append(el('span','s',uyari(u)));
@@ -233,16 +251,17 @@ function kart(u){
 }
 // Alttan açılan pencereler; telefonun geri tuşu da kapatır
 history.scrollRestoration='manual';
-function ac(d){if(d.open)return;d.showModal();history.pushState({p:1},'')}
-function kapat(){history.state&&history.state.p?history.back():document.querySelectorAll('dialog[open]').forEach(d=>d.close())}
-addEventListener('popstate',()=>document.querySelectorAll('dialog[open]').forEach(d=>d.close()));
+const ACIK=[];
+function ac(d){if(d.open)return;d.showModal();ACIK.push(d);history.pushState({p:1},'')}
+function kapat(){history.state&&history.state.p?history.back():ACIK.splice(0).forEach(d=>d.close())}
+addEventListener('popstate',()=>{const d=ACIK.pop();if(d)d.close()});
 for(const d of document.querySelectorAll('dialog')){
   d.addEventListener('cancel',e=>{e.preventDefault();kapat()});
   d.addEventListener('click',e=>{if(e.target===d||e.target.closest('.kapat'))kapat()});
 }
 function urunAc(u){
   $('bk').textContent=u.kod;$('ba').textContent=u.ad;$('bs').textContent=u.s?uyari(u):'';$('bs').style.cssText=u.s?'':'display:none!important';
-  $('bi').style.display=u.r?'':'none';if(u.r)$('bi').src='resim/'+u.kod+'.webp';else $('bi').removeAttribute('src');
+  $('bb').hidden=!u.r;$('bh').textContent=u.f?'Afişin tamamı için resme dokun':'Büyütmek için resme dokun';if(u.r)$('bi').src=resim(u);else $('bi').removeAttribute('src');
   $('bt').textContent=!u.t?'Sürekli satılan ürün':(u.g.length>1?'Çıktığı afişler: ':'Afiş tarihi: ')+u.g.map(i=>gun(T[i])).join(', ');
   favGoster(u);SON=[u.kod,...SON.filter(k=>k!==u.kod)].slice(0,40);sakla('kb_son',SON);gunCiz();
   ac($('urun'));
@@ -251,7 +270,38 @@ let acik;
 function favGoster(u){acik=u;const f=FAV.includes(u.kod);$('fav').setAttribute('aria-pressed',f);$('fav').setAttribute('aria-label',f?'Favorilerden çıkar':'Favorilere ekle')}
 $('fav').onclick=()=>{const k=acik.kod,f=FAV.includes(k);FAV=f?FAV.filter(x=>x!==k):[k,...FAV];sakla('kb_fav',FAV);favGoster(acik);gunCiz();bildir(f?'Favorilerden çıkarıldı':'Favorilere eklendi')};
 $('urun').addEventListener('close',()=>{if(secili==='*fav'){const y=scrollY;ciz();scrollTo(0,y)}});
-$('bi').onerror=()=>{$('bi').style.display='none'};
+$('bi').onerror=()=>{$('bb').hidden=true};
+// Afişin tamamı: iki parmakla yakınlaşır, tek parmakla gezilir, çift dokununca büyür/küçülür
+const SH=$('sahne'),KG=$('kagit'),AI=KG.querySelector('img');
+let az=1,ax=0,ay=0,aw=0,ah=0;const PR=new Map();let sonT=0,sonP=null,gezdi=false;
+function afisKoy(){const W=SH.clientWidth,H=SH.clientHeight,w=aw*az,h=ah*az;
+  ax=w<=W?(W-w)/2:Math.min(0,Math.max(W-w,ax));ay=h<=H?(H-h)/2:Math.min(0,Math.max(H-h,ay));
+  KG.style.transform=`translate(${ax}px,${ay}px) scale(${az})`;KG.style.setProperty('--z',az)}
+function afisOlc(){if(!AI.naturalWidth)return;const o=Math.min(SH.clientWidth/AI.naturalWidth,SH.clientHeight/AI.naturalHeight);aw=AI.naturalWidth*o;ah=AI.naturalHeight*o;KG.style.width=aw+'px';KG.style.height=ah+'px';afisKoy()}
+function afisZum(z,x,y){z=Math.min(9,Math.max(1,z));ax=x-(x-ax)*z/az;ay=y-(y-ay)*z/az;az=z;afisKoy()}
+function afisAc(u){
+  $('yk').children[0].textContent=u.kod;$('yk').children[1].textContent=u.ad;
+  az=1;ax=ay=0;PR.clear();KG.style.visibility='hidden';$('sy').hidden=false;$('sy').textContent='Afiş açılıyor…';
+  const c=$('cer');c.hidden=!u.f;if(u.f){const[,x,y,w,h]=u.f;c.style.cssText=`left:${x/10}%;top:${y/10}%;width:${w/10}%;height:${h/10}%`}
+  AI.onload=()=>{$('sy').hidden=true;KG.style.visibility='';afisOlc()};
+  AI.onerror=()=>{if(u.f&&AI.src.includes('/afis/')){c.hidden=true;AI.src=resim(u);bildir('Afişin tamamı açılamadı')}else $('sy').textContent='Resim açılamadı, interneti kontrol et'};
+  ac($('buyuk'));AI.removeAttribute('src');AI.src=u.f?'afis/'+u.f[0]+'.webp':resim(u);
+}
+$('bb').onclick=()=>afisAc(acik);
+const yerel=e=>{const r=SH.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};
+SH.addEventListener('pointerdown',e=>{try{SH.setPointerCapture(e.pointerId)}catch(x){}if(!PR.size)gezdi=false;PR.set(e.pointerId,yerel(e));if(PR.size>1)gezdi=true});
+SH.addEventListener('pointermove',e=>{
+  const o=PR.get(e.pointerId);if(!o)return;const n=yerel(e);
+  if(PR.size===1){if(!gezdi&&Math.hypot(n.x-o.x,n.y-o.y)<6)return;gezdi=true;ax+=n.x-o.x;ay+=n.y-o.y;PR.set(e.pointerId,n);afisKoy();return}
+  const b=[...PR].filter(p=>p[0]!==e.pointerId)[0][1],u0=Math.hypot(o.x-b.x,o.y-b.y)||1,u1=Math.hypot(n.x-b.x,n.y-b.y)||1;
+  ax+=(n.x-o.x)/2;ay+=(n.y-o.y)/2;PR.set(e.pointerId,n);afisZum(az*u1/u0,(n.x+b.x)/2,(n.y+b.y)/2);
+});
+const afisBirak=e=>{const p=PR.get(e.pointerId);if(!p)return;PR.delete(e.pointerId);
+  if(e.type!=='pointerup'||gezdi||PR.size){sonT=0;return}
+  const t=Date.now();if(t-sonT<320&&sonP&&Math.hypot(p.x-sonP.x,p.y-sonP.y)<40){sonT=0;az>1.2?afisZum(1,p.x,p.y):afisZum(3.2,p.x,p.y)}else{sonT=t;sonP=p}};
+for(const o of ['pointerup','pointercancel'])SH.addEventListener(o,afisBirak);
+SH.addEventListener('wheel',e=>{e.preventDefault();const p=yerel(e);afisZum(az*Math.exp(-e.deltaY/400),p.x,p.y)},{passive:false});
+addEventListener('resize',()=>{if($('buyuk').open)afisOlc()});
 $('tsec').onclick=()=>{if(veri)tarihAc()};
 function sec(t){secili=t;gunCiz();ciz();scrollTo(0,0)}
 function gunCiz(){
@@ -303,7 +353,7 @@ async function yukle(){
     $('sayi').textContent=$('sayi').dataset.on+'Toplam kod: '+v.urunler.length.toLocaleString('tr-TR');$('say').hidden=false;
     if(veri&&veri.kontrol===v.kontrol&&veri.sonAfis===v.sonAfis&&veri.urunler.length===v.urunler.length) return;
     veri=v;T=v.tarihler;
-    U=v.urunler.map(([kod,ad,t,res,sup,g])=>({kod,ad,t,r:res,s:sup,g,ks:sade(ad).split(' ')}));UK=new Map(U.map(u=>[u.kod,u]));
+    U=v.urunler.map(([kod,ad,t,res,sup,g,f])=>({kod,ad,t,r:res,s:sup,g,f,ks:sade(ad).split(' ')}));UK=new Map(U.map(u=>[u.kod,u]));
     if(secili&&!T.includes(secili)) secili=null;
     gunCiz();ciz();
   }catch(e){ if(!veri){$('bilgi').textContent='';const b=el('div','bos');b.append(el('b','','Kodlar yüklenemedi'),'İnterneti kontrol et.',el('br'));const x=el('button','','Yeniden dene');x.onclick=yukle;b.append(x);$('liste').replaceChildren(b)} }

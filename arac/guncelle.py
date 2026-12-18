@@ -1,10 +1,11 @@
 """Kanala yeni konan afişleri bulur, okur ve kodlar.json dosyasını yeniler."""
-import datetime as dt, html, io, json, os, re, sys, time, urllib.request
+import datetime as dt, difflib, html, io, json, os, re, sys, time, urllib.request
 from pathlib import Path
 from PIL import Image, ImageDraw
 sys.path.insert(0, os.path.dirname(__file__))
 from eslestir import coz, sade
 from duzelt import Duzelt
+import hd
 
 KOK = Path(__file__).resolve().parent.parent
 KANAL = "https://t.me/s/bimartikel"
@@ -73,13 +74,31 @@ def puan(k):
     return (k["oy"] >= 2) * 2 + min(k["guven"], 2) + (2 if k["ad"] else 0) - k["uzak"] / 100 - (1 if k["celiski"] else 0) - (1.5 if k["supheli"] else 0) - (2 if k["net"] < NET else 0)
 
 
-def isle(resim, ham, gun, urunler, duz):
+def ayni(a, b):
+    return difflib.SequenceMatcher(None, sade(a), sade(b)).ratio() > .6
+
+
+def resimle(es, resim, k, eski):
+    """Ürün resmini yazar; BİM sitesindeki net afiş bulunduysa oradan (1), yoksa kanal afişinden (0)."""
+    yol = KOK / "resim" / (k["kod"] + ".webp")
+    if es and hd.kirp(es, resim, k, yol):
+        return 1
+    if eski and eski.get("n") and yol.exists():  # eldeki net resmi bulanıkla ezme
+        return 1
+    kirp(resim, k, yol)
+    return 0
+
+
+def isle(resim, ham, gun, urunler, duz, es, no):
+    """Afişteki ürünleri kaydeder; net afiş yoksa sonra netleştirmek için kodların yerini de döndürür."""
     ks, _ = coz(ham, duz.bilinen, resim)
     # Aynı ada hem yakın hem uzak kod düştüyse uzaktaki büyük ihtimalle başka ürünündür
     for k in ks:
-        es = [q["uzak"] for q in ks if q["grup"] is not None and q["grup"] == k["grup"]]
-        k["supheli"] = k["uzak"] > 100 or (k["uzak"] > 60 and k["uzak"] > 2 * min(es) + 15)
-    n = 0
+        uz = [q["uzak"] for q in ks if q["grup"] is not None and q["grup"] == k["grup"]]
+        k["supheli"] = k["uzak"] > 100 or (k["uzak"] > 60 and k["uzak"] > 2 * min(uz) + 15)
+    n, dosya = 0, no + ("" if es else "k")  # k: kanal afişi
+    (KOK / "afis").mkdir(exist_ok=True)
+    hd.afis(es, resim, ks, KOK / "afis" / (dosya + ".webp"))
     for k in ks:
         ad = duz(k["ad"])
         # Tek sefer, düşük güvenle okunmuş ya da adı bulunamamış kodu hiç yazma
@@ -91,14 +110,18 @@ def isle(resim, ham, gun, urunler, duz):
         if eski:
             eski["g"] = gunler
         if eski and (eski["p"] > p + 1 or (eski["t"] > gun and eski["p"] >= p - 1)):
+            if gun >= eski["t"] and ayni(ad, eski["a"]):
+                eski["f"] = [dosya, *hd.yeri(es, resim, k)]
+                if es and hd.kirp(es, resim, k, KOK / "resim" / (k["kod"] + ".webp")):
+                    eski["n"] = 1
             eski["t"] = max(eski["t"], gun)
             continue
-        kirp(resim, k, KOK / "resim" / (k["kod"] + ".webp"))
+        net = resimle(es, resim, k, eski if eski and ayni(ad, eski["a"]) else None)
         urunler[k["kod"]] = {"a": ad, "t": gunler[0], "g": gunler, "p": round(p, 2),
                              "s": int(bool(k["oy"] == 1 and k["guven"] < .8 or k["celiski"] or k["supheli"]
-                                      or (p < 5 and not re.match("1(50|6[0-4]|7[01])", k["kod"])))) + 2 * (k["net"] < NET)}
+                                      or (p < 5 and not re.match("1(50|6[0-4]|7[01])", k["kod"])))) + 2 * (k["net"] < NET), **({"n": 1} if net else {}), "f": [dosya, *hd.yeri(es, resim, k)]}
         n += 1
-    return n
+    return n, [] if es else [[k["kod"], k["kutu"], k["yer"]] for k in ks]
 
 
 def ayikla(urunler):
@@ -120,7 +143,7 @@ def yaz(urunler):
     sabit = json.load(open(KOK / "veri/sabit.json", encoding="utf8"))
     tarihler = sorted({g for v in urunler.values() for g in v["g"]}, reverse=True)
     sira = {g: i for i, g in enumerate(tarihler)}
-    liste = [[k, v["a"], v["t"], 1, v["s"], [sira[g] for g in v["g"]]] for k, v in urunler.items()]
+    liste = [[k, v["a"], v["t"], 1 + v.get("n", 0), v["s"], [sira[g] for g in v["g"]], *([v["f"]] if "f" in v else [])] for k, v in urunler.items()]
     liste += [[k, a, "", 0, 0, []] for k, a in sabit if k not in urunler]
     liste.sort(key=lambda x: (x[2], x[4] < 2, x[0]), reverse=True)  # yeni afiş önce, adı net olmayanlar o afişin sonunda
     bugun = (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=3)).date().isoformat()
@@ -135,14 +158,20 @@ def main():
     urunler = json.load(open(KOK / "veri/urunler.json", encoding="utf8"))
     islenen = set(json.load(open(KOK / "veri/islenen.json", encoding="utf8")))
     duz = Duzelt(KOK / "veri/sozluk.txt")
+    afisler = hd.Afisler(getir)
+    by = KOK / "veri/hdbekler.json"  # net hâli daha siteye konmamış afişler: {gönderi: [gün, [[kod, kutu, yer], ...]]}
+    bekler = json.load(open(by, encoding="utf8")) if by.exists() else {}
+    sinir = (dt.date.today() - dt.timedelta(days=2)).isoformat()
+    bekler = {a: b for a, b in bekler.items() if b[0] >= sinir}
     # Son sayfadan geriye, tanıdık bir sayfaya rastlayana kadar git
-    once, yeni = None, []
+    once, yeni, adres = None, [], {}
     for _ in range(6):
         g = list(gonderiler(getir(KANAL + (f"?before={once}" if once else "")).decode("utf8", "ignore")))
         if not g:
             if once is None:
                 sys.exit("Kanal sayfası okunamadı")
             break
+        adres.update({f"{p}_{i}": u for p, _, us in g for i, u in enumerate(us)})
         y = [(p, i, t, u) for p, t, us in g for i, u in enumerate(us) if f"{p}_{i}" not in islenen]
         yeni += y
         once = min(p for p, _, _ in g)
@@ -152,12 +181,36 @@ def main():
     for p, i, t, u in sorted(yeni):
         try:
             resim = Image.open(io.BytesIO(getir(u))).convert("RGB")
-            n = isle(resim, oku(resim), t, urunler, duz)
+            es = afisler.bul(resim)
+            n, kalan = isle(resim, oku(resim), t, urunler, duz, es, f"{p}_{i}")
+            if kalan and t >= sinir:
+                bekler[f"{p}_{i}"] = [t, kalan]
             islenen.add(f"{p}_{i}")
-            print(p, i, t, n, "kod", flush=True)
+            print(p, i, t, n, "kod", "net" if es else "kanal resmi", flush=True)
         except Exception as e:  # bir afiş bozuksa ötekiler kalmasın; sonraki turda yine denenir
             hata += 1
             print(p, i, "HATA", repr(e), flush=True)
+    simdi = {f"{p}_{i}" for p, i, _, _ in yeni}
+    for a in [a for a in bekler if a in adres and a not in simdi]:
+        try:
+            resim = Image.open(io.BytesIO(getir(adres[a]))).convert("RGB")
+            es = afisler.bul(resim)
+            if not es:
+                continue
+            ks = [{"kod": x, "kutu": y, "yer": z} for x, y, z in bekler.pop(a)[1]]
+            hd.afis(es, resim, ks, KOK / "afis" / (a + ".webp"))
+            (KOK / "afis" / (a + "k.webp")).unlink(missing_ok=True)
+            for k in ks:
+                kod = k["kod"]
+                if urunler.get(kod, {}).get("f", [""])[0] != a + "k":
+                    continue
+                urunler[kod]["f"] = [a, *hd.yeri(es, resim, k)]
+                if hd.kirp(es, resim, k, KOK / "resim" / (kod + ".webp")):
+                    urunler[kod]["n"] = 1
+            print(a, "resimleri netleşti", flush=True)
+        except Exception as e:
+            print(a, "netleşmedi", repr(e), flush=True)
+    json.dump(bekler, open(by, "w", encoding="utf8"), default=float)
     yaz(urunler)
     json.dump(sorted(islenen), open(KOK / "veri/islenen.json", "w", encoding="utf8"))
     print("yeni afiş", len(yeni), "hata", hata, "toplam ürün", len(urunler))
