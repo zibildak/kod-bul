@@ -35,32 +35,36 @@ body:not([data-sekme=kod]) header,body:not([data-sekme=kod]) main,body:not([data
 .sayfa{display:none}
 body[data-sekme=ayar] #ayar,body[data-sekme=hak] #hak,body[data-sekme=bil] #bil{display:block}
 /* Aylık bilanço */
-#bil{max-width:900px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 10px) 14px calc(var(--alt) + 24px)}
-.blust{display:flex;align-items:center;gap:6px;margin-bottom:6px}
-.blust h1{font-size:26px;margin:0}
-.blay{display:flex;align-items:center;justify-content:space-between;background:var(--kart);border-radius:16px;padding:4px;margin-bottom:14px}
-.blay b{font-size:19px}
-.blay button{width:48px;height:44px;border-radius:12px;font-size:26px;line-height:1}
+#bil{max-width:900px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 8px) 10px calc(var(--alt) + 20px)}
+.blust{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.blust h1{font-size:19px;margin:0;flex:1}
+.blay{display:flex;align-items:center;background:var(--kart);border-radius:12px;padding:2px}
+.blay b{font-size:14.5px;min-width:92px;text-align:center}
+.blay button{width:34px;height:34px;border-radius:10px;font-size:22px;line-height:1}
 .blay button:active{background:var(--alan)}
-.blgir{padding:0 14px 14px}
-.blgir h2{padding-left:0}
-.blgir .izgara{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-.blgir label span{display:block;font-size:13px;color:var(--soluk);margin-bottom:4px}
-.blgir input{width:100%;height:44px;border:1px solid var(--cizgi);border-radius:10px;background:var(--alan);color:var(--yazi);font:inherit;padding:0 10px}
-#blozet{margin:12px 0 0;font-size:14px;color:var(--soluk)}
-.blnot{font-size:14px;color:var(--soluk);margin:0 4px 12px}
-.bltus{display:flex;gap:10px;margin-bottom:14px}
-#blyaz{flex:1;min-height:50px;border-radius:12px;background:var(--kirmizi);color:#fff;font-weight:700}
-#blsil{min-height:50px;padding:0 16px;border-radius:12px;background:var(--kart);color:var(--kirmizi);font-weight:600}
-.blkap{overflow-x:auto;background:var(--kart);border-radius:14px}
-#bltab{border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
-#bltab th,#bltab td{border:1px solid var(--cizgi);padding:0 6px;height:40px;text-align:right}
-#bltab thead th{font-size:11.5px;font-weight:700;text-align:center;background:var(--alan);height:30px;padding:2px 6px}
+#blyaz{height:38px;padding:0 12px;border-radius:12px;background:var(--kirmizi);color:#fff;font-weight:700;font-size:13.5px}
+#blform{background:var(--kart);border-radius:12px;margin-bottom:8px}
+#blform summary{list-style:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;cursor:pointer;font-weight:700;font-size:14.5px}
+#blform summary::-webkit-details-marker{display:none}
+#blform summary::after{content:'';width:8px;height:8px;border:solid var(--soluk);border-width:0 2px 2px 0;transform:rotate(45deg);margin:-4px 2px 0 auto;transition:transform .2s}
+#blform[open] summary::after{transform:rotate(-135deg);margin-top:4px}
+#blozet{font-weight:500;font-size:12.5px;color:var(--soluk);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.blic{padding:0 12px 12px}
+.blic h2{font-size:12px;margin:6px 0;padding:0;color:var(--soluk);letter-spacing:.04em;text-transform:uppercase}
+.blic .izgara{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.blic label span{display:block;font-size:12px;color:var(--soluk);margin-bottom:3px}
+.blic input{width:100%;height:36px;border:1px solid var(--cizgi);border-radius:8px;background:var(--alan);color:var(--yazi);font:inherit;font-size:15px;padding:0 9px}
+.blnot{font-size:12.5px;color:var(--soluk);margin:10px 0}
+#blsil{height:36px;padding:0 14px;border-radius:10px;background:var(--alan);color:var(--kirmizi);font-weight:600;font-size:13.5px}
+.blkap{overflow-x:auto;background:var(--kart);border-radius:12px}
+#bltab{border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
+#bltab th,#bltab td{border:1px solid var(--cizgi);padding:0 4px;height:30px;text-align:right}
+#bltab thead th{font-size:9.5px;font-weight:700;text-align:center;background:var(--alan);height:22px;padding:1px 4px}
 #bltab tbody th{position:sticky;left:0;z-index:1;background:var(--kart);padding:0;text-align:center}
-#bltab tbody th button{width:46px;height:40px;font-weight:700;line-height:1}
-#bltab tbody th small{display:block;font-size:10.5px;font-weight:500;color:var(--soluk);margin-top:2px}
-#bltab input{width:84px;height:34px;border:0;border-radius:6px;background:var(--alan);color:var(--yazi);font:inherit;text-align:right;padding:0 6px}
-#bltab input[data-f=os]{width:56px}#bltab input[data-f=mg]{width:64px}
+#bltab tbody th button{width:34px;height:30px;font-weight:700;font-size:12px;line-height:1}
+#bltab tbody th small{display:block;font-size:8.5px;font-weight:500;color:var(--soluk);margin-top:1px}
+#bltab input{width:66px;height:24px;border:0;border-radius:5px;background:var(--alan);color:var(--yazi);font:inherit;font-size:16px;transform:scale(.75);transform-origin:right center;margin-left:-22px;width:88px;text-align:right;padding:0 6px}
+#bltab input[data-f=os]{width:60px;margin-left:-15px}#bltab input[data-f=mg]{width:72px;margin-left:-18px}
 #bltab input.elle{background:#fff3c4;color:#5a4300}
 #bltab input:disabled{background:none}
 #bltab tr.kapali td,#bltab tr.kapali th{color:var(--soluk);background:repeating-linear-gradient(135deg,transparent 0 6px,var(--alan) 6px 8px)}
@@ -91,7 +95,7 @@ body[data-sekme=ayar] #ayar,body[data-sekme=hak] #hak,body[data-sekme=bil] #bil{
   #bltab tbody th{position:static;font-size:7.6pt;font-weight:400}
   #bltab tbody th button{width:auto;height:auto;text-decoration:none!important}
   #bltab tbody th small{display:none}
-  #bltab input{width:100%!important;height:auto;background:none!important;color:#000!important;padding:0;font:inherit}
+  #bltab input{width:100%!important;height:auto;transform:none;margin:0!important;background:none!important;color:#000!important;padding:0;font:inherit}
   #bltab tr.bos{display:table-row}
 }
 #ayar{max-width:640px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 18px) 16px calc(var(--alt) + 24px)}
@@ -319,12 +323,12 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
 <div class="dipnot">Çalışan yapımıdır, resmî BİM uygulaması değildir. Kodlar afişlerden okunur, şüpheli olanlar uygulamada işaretlidir. Uygulamayı kaç telefonun açtığı sayılır; adın, numaran ve aradıkların kaydedilmez.</div>
 </div></section>
 <section class="sayfa" id="bil" aria-labelledby="blb">
-<div class="blust"><h1 id="blb">Aylık bilanço</h1></div>
-<div class="blay"><button id="blonce" type="button" aria-label="Önceki ay">‹</button><b id="blayad"></b><button id="blsonra" type="button" aria-label="Sonraki ay">›</button></div>
-<div class="grup blgir"><h2>Form bilgileri</h2><div class="izgara" id="blbilgi"></div></div>
-<div class="grup blgir"><h2>Plan</h2><div class="izgara" id="blplan"></div><p id="blozet"></p></div>
-<p class="blnot">Plan sütunlarını uygulama doldurur. Bir günün plan cirosunu kendin yazarsan sarı olur, ayın kalanı ona göre ayarlanır; silersen otomatiğe döner. Mağaza kapalıysa tarihe dokun.</p>
-<div class="bltus"><button id="blyaz" type="button">Yazdır / PDF</button><button id="blsil" type="button">Temizle</button></div>
+<div class="blust"><h1 id="blb">Bilanço</h1><div class="blay"><button id="blonce" type="button" aria-label="Önceki ay">‹</button><b id="blayad"></b><button id="blsonra" type="button" aria-label="Sonraki ay">›</button></div><button id="blyaz" type="button">PDF</button></div>
+<details id="blform"><summary>Formu doldur <span id="blozet"></span></summary><div class="blic">
+<h2>Form bilgileri</h2><div class="izgara" id="blbilgi"></div>
+<h2>Plan</h2><div class="izgara" id="blplan"></div>
+<p class="blnot">Plan sütunlarını uygulama doldurur. Bir günün plan cirosunu kendin yazarsan sarı olur, kalan günler ona göre ayarlanır; silersen otomatiğe döner. Mağaza kapalıysa tarihe dokun.</p>
+<button id="blsil" type="button">Bu ayı temizle</button></div></details>
 <div class="blkagit" aria-hidden="true"><div class="blk-ust"><div class="blk-sol"><b>MAĞAZA KODU</b><span id="blk_kod"></span><b>MAĞAZA ADI</b><span id="blk_ad"></span><i class="ara"></i><b>AY</b><span id="blk_ay"></span><b>SATIŞ GÜNLERİ</b><span id="blk_sg"></span><b>BÜTÇE ORT. CİRO</b><span id="blk_butce"></span><b>Ö.YIL ORT. CİRO/M.S.</b><span id="blk_oyil"></span></div>
 <div class="blk-sag"><img src="logo.svg" alt=""><small>BİRLEŞİK MAĞAZALAR A.Ş.</small><div>AYLIK BİLANÇO FORMU</div></div></div>
 <div class="blk-kutu"><div>ÖNCEKİ AY ORTALAMA CİRO<span id="blk_oac"></span></div><div>ÖNCEKİ AY ORTALAMA MÜŞTERİ SAYISI<span id="blk_oam"></span></div><div>ÖNCEKİ AY ALIM GÜCÜ<span id="blk_oag"></span></div><div>ÖNCEKİ AY PERFORMANSI<span id="blk_oap"></span></div></div></div>
@@ -626,6 +630,6 @@ say();document.addEventListener('visibilitychange',()=>{if(!document.hidden)say(
 let son=Date.now();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-son>6e5){son=Date.now();yukle()}});
 </script>
-<script src="bilanco.js"></script>
+<script src="bilanco.js?v=3"></script>
 </body>
 </html>
