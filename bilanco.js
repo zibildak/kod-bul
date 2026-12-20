@@ -104,8 +104,7 @@ function kaydir(n) { const [y, m] = ay.split('-').map(Number), t = new Date(y, m
 alanlar();
 $('blonce').onclick = () => kaydir(-1);
 $('blsonra').onclick = () => kaydir(1);
-$('blgeri').onclick = () => sekme('ayar');
-$('blac').onclick = () => { sekme('bil'); ciz(); };
+window.blCiz = ciz;
 $('blyaz').onclick = () => { ciz(); window.print(); };
 $('bil').addEventListener('change', e => {
   const i = e.target; if (i.tagName !== 'INPUT') return;

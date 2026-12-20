@@ -21,10 +21,10 @@
 :root{--alt:calc(env(safe-area-inset-bottom) + 84px)}
 /* Alt sekme çubuğu: eski Nokia 3310 tuş takımı görünümünde */
 #sekmeler{position:fixed;z-index:3;left:0;right:0;bottom:0;padding:9px 14px calc(env(safe-area-inset-bottom) + 9px);background:#131d35 linear-gradient(180deg,#2b3d63 0,#1b2846 42px,#131d35 76px);border-top:1px solid #3c5282;box-shadow:0 -4px 14px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.12)}
-#sekmeler .ic{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#sekmeler .ic{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .tus{height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12.5px;font-weight:700;letter-spacing:.02em;color:#2c3445;background:radial-gradient(120% 90% at 50% 18%,#f4f7fb 0%,#d3dbe6 48%,#aab5c5 100%);box-shadow:0 3px 0 #6c7890,0 5px 9px rgba(0,0,0,.45),inset 0 1px 1px #fff,inset 0 -3px 5px rgba(60,72,96,.35);transition:transform .08s,box-shadow .08s}
 .tus svg{width:21px;height:21px}
-.tus.y{flex:0 0 30%;border-radius:50%/46%}
+.tus.y{flex:0 0 25%;border-radius:50%/46%}
 .tus.y:first-child{transform:rotate(-7deg)}
 .tus.y:last-child{transform:rotate(7deg)}
 .tus.n{flex:1;height:58px;border-radius:50% 50% 50% 50%/34% 34% 66% 66%;padding:4px 0 6px}
@@ -38,7 +38,6 @@ body[data-sekme=ayar] #ayar,body[data-sekme=hak] #hak,body[data-sekme=bil] #bil{
 #bil{max-width:900px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 10px) 14px calc(var(--alt) + 24px)}
 .blust{display:flex;align-items:center;gap:6px;margin-bottom:6px}
 .blust h1{font-size:26px;margin:0}
-#blgeri{min-height:44px;padding:0 10px 0 2px;color:var(--kirmizi);font-weight:600;font-size:17px}
 .blay{display:flex;align-items:center;justify-content:space-between;background:var(--kart);border-radius:16px;padding:4px;margin-bottom:14px}
 .blay b{font-size:19px}
 .blay button{width:48px;height:44px;border-radius:12px;font-size:26px;line-height:1}
@@ -291,7 +290,6 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
 <dialog id="kodgir" aria-labelledby="skb"><div class="bas"><h2 id="skb">Sahip kodu</h2><button class="kapat" type="button" aria-label="Kapat"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></span></button></div><form class="ici" id="skf"><input id="sk" type="text" inputmode="numeric" autocomplete="off" maxlength="6" aria-labelledby="skb" aria-describedby="skh"><p id="skh" role="alert"></p><button type="submit">Sayacı aç</button></form></dialog>
 <button id="mik" type="button" aria-label="Sesle ara" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="2.5" width="7" height="12" rx="3.5"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5"/></svg></button>
 <section class="sayfa" id="ayar" aria-labelledby="ab1"><h1 id="ab1">Ayarlar</h1>
-<div class="grup"><h2>Araçlar</h2><button class="sat2" id="blac" type="button"><span>Aylık bilanço formu<small>Plan ciro ve saatleri kendisi doldurur</small></span><span aria-hidden="true" style="font-size:22px;color:var(--soluk)">›</span></button></div>
 <div class="grup"><h2>Görünüm</h2><div class="sat2"><span>Tema</span><div class="secim" id="tema"><button type="button" data-t="">Otomatik</button><button type="button" data-t="acik">Açık</button><button type="button" data-t="koyu">Koyu</button></div></div></div>
 <div class="grup"><h2>Sesli arama</h2>
 <div class="sat2"><span>Yüzen ses düğmesi</span><button class="anahtar" id="mikgoster" type="button" role="switch" aria-label="Yüzen ses düğmesini göster"></button></div>
@@ -321,7 +319,7 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
 <div class="dipnot">Çalışan yapımıdır, resmî BİM uygulaması değildir. Kodlar afişlerden okunur, şüpheli olanlar uygulamada işaretlidir. Uygulamayı kaç telefonun açtığı sayılır; adın, numaran ve aradıkların kaydedilmez.</div>
 </div></section>
 <section class="sayfa" id="bil" aria-labelledby="blb">
-<div class="blust"><button id="blgeri" type="button">‹ Ayarlar</button><h1 id="blb">Aylık bilanço</h1></div>
+<div class="blust"><h1 id="blb">Aylık bilanço</h1></div>
 <div class="blay"><button id="blonce" type="button" aria-label="Önceki ay">‹</button><b id="blayad"></b><button id="blsonra" type="button" aria-label="Sonraki ay">›</button></div>
 <div class="grup blgir"><h2>Form bilgileri</h2><div class="izgara" id="blbilgi"></div></div>
 <div class="grup blgir"><h2>Plan</h2><div class="izgara" id="blplan"></div><p id="blozet"></p></div>
@@ -337,6 +335,7 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
 </section>
 <nav id="sekmeler" aria-label="Sekmeler"><div class="ic">
 <button class="tus y" type="button" data-s="kod" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>Kod Bul</button>
+<button class="tus n" type="button" data-s="bil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3.5" width="16" height="17" rx="2"/><path d="M4 9h16M4 14.5h16M10 9v11.5"/></svg>Bilanço</button>
 <button class="tus n" type="button" data-s="ayar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Ayarlar</button>
 <button class="tus y" type="button" data-s="hak"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.1"/></svg>Hakkında</button>
 </div></nav>
@@ -547,8 +546,8 @@ function sekme(s){
   const o=document.body.dataset.sekme;if(o===s)return s==='kod'&&scrollTo({top:0,behavior:'smooth'});
   if(o==='kod')kodY=scrollY;
   document.body.dataset.sekme=s;
-  for(const b of document.querySelectorAll('.tus'))b.dataset.s===(s==='bil'?'ayar':s)?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');
-  if(s==='ayar')ayarCiz();if(s==='hak')hakCiz();
+  for(const b of document.querySelectorAll('.tus'))b.dataset.s===s?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');
+  if(s==='ayar')ayarCiz();if(s==='bil'&&window.blCiz)blCiz();if(s==='hak')hakCiz();
   for(const m of TR)m.content=s==='hak'?'#4d0a58':m.dataset.ilk;
   scrollTo(0,s==='kod'?kodY:0);if(s==='kod')mikKoy(mx,my);
 }
