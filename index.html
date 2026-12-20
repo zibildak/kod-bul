@@ -33,7 +33,68 @@
 .tus.y:first-child:active{transform:rotate(-7deg) translateY(2px)}.tus.y:last-child:active{transform:rotate(7deg) translateY(2px)}.tus.n:active{transform:translateY(2px)}
 body:not([data-sekme=kod]) header,body:not([data-sekme=kod]) main,body:not([data-sekme=kod]) #mik{display:none!important}
 .sayfa{display:none}
-body[data-sekme=ayar] #ayar,body[data-sekme=hak] #hak{display:block}
+body[data-sekme=ayar] #ayar,body[data-sekme=hak] #hak,body[data-sekme=bil] #bil{display:block}
+/* Aylık bilanço */
+#bil{max-width:900px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 10px) 14px calc(var(--alt) + 24px)}
+.blust{display:flex;align-items:center;gap:6px;margin-bottom:6px}
+.blust h1{font-size:26px;margin:0}
+#blgeri{min-height:44px;padding:0 10px 0 2px;color:var(--kirmizi);font-weight:600;font-size:17px}
+.blay{display:flex;align-items:center;justify-content:space-between;background:var(--kart);border-radius:16px;padding:4px;margin-bottom:14px}
+.blay b{font-size:19px}
+.blay button{width:48px;height:44px;border-radius:12px;font-size:26px;line-height:1}
+.blay button:active{background:var(--alan)}
+.blgir{padding:0 14px 14px}
+.blgir h2{padding-left:0}
+.blgir .izgara{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.blgir label span{display:block;font-size:13px;color:var(--soluk);margin-bottom:4px}
+.blgir input{width:100%;height:44px;border:1px solid var(--cizgi);border-radius:10px;background:var(--alan);color:var(--yazi);font:inherit;padding:0 10px}
+#blozet{margin:12px 0 0;font-size:14px;color:var(--soluk)}
+.blnot{font-size:14px;color:var(--soluk);margin:0 4px 12px}
+.bltus{display:flex;gap:10px;margin-bottom:14px}
+#blyaz{flex:1;min-height:50px;border-radius:12px;background:var(--kirmizi);color:#fff;font-weight:700}
+#blsil{min-height:50px;padding:0 16px;border-radius:12px;background:var(--kart);color:var(--kirmizi);font-weight:600}
+.blkap{overflow-x:auto;background:var(--kart);border-radius:14px}
+#bltab{border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+#bltab th,#bltab td{border:1px solid var(--cizgi);padding:0 6px;height:40px;text-align:right}
+#bltab thead th{font-size:11.5px;font-weight:700;text-align:center;background:var(--alan);height:30px;padding:2px 6px}
+#bltab tbody th{position:sticky;left:0;z-index:1;background:var(--kart);padding:0;text-align:center}
+#bltab tbody th button{width:46px;height:40px;font-weight:700;line-height:1}
+#bltab tbody th small{display:block;font-size:10.5px;font-weight:500;color:var(--soluk);margin-top:2px}
+#bltab input{width:84px;height:34px;border:0;border-radius:6px;background:var(--alan);color:var(--yazi);font:inherit;text-align:right;padding:0 6px}
+#bltab input[data-f=os]{width:56px}#bltab input[data-f=mg]{width:64px}
+#bltab input.elle{background:#fff3c4;color:#5a4300}
+#bltab input:disabled{background:none}
+#bltab tr.kapali td,#bltab tr.kapali th{color:var(--soluk);background:repeating-linear-gradient(135deg,transparent 0 6px,var(--alan) 6px 8px)}
+#bltab tr.kapali th button{text-decoration:line-through}
+#bltab tr.bos,.blkagit{display:none}
+@media print{
+  @page{size:A4 portrait;margin:7mm}
+  html,body{background:#fff!important;color:#000!important}
+  body>*:not(#bil){display:none!important}
+  #bil{display:block!important;max-width:none;padding:0;color:#000}
+  #bil>*:not(.blkagit):not(.blkap){display:none!important}
+  .blkagit{display:block;font:600 9pt/1.25 Arial,Helvetica,sans-serif;color:#000}
+  .blk-ust{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:4mm}
+  .blk-sol{display:grid;grid-template-columns:34mm 60mm;row-gap:1.6mm}
+  .blk-sol b{font-weight:700}.blk-sol span{border-bottom:1px dotted #000;min-height:4.5mm;padding-left:2mm}
+  .blk-sol .ara{grid-column:1/-1;height:2mm}
+  .blk-sag{width:80mm;text-align:left}
+  .blk-sag img{width:38mm;display:block;margin-left:6mm}
+  .blk-sag small{display:block;font-size:6.8pt;letter-spacing:.06em;margin:1mm 0 5mm 6mm}
+  .blk-sag div{background:#222;color:#fff;font-size:11pt;font-weight:700;padding:2.4mm 5mm}
+  .blk-kutu{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm;margin-bottom:4mm}
+  .blk-kutu div{border:1px solid #000;height:17mm;padding:1.5mm;text-align:center;font-size:7.6pt}
+  .blk-kutu span{display:block;font-size:10pt;margin-top:3mm}
+  .blkap{overflow:visible;background:none;border-radius:0}
+  #bltab{width:100%;font:7.6pt Arial,Helvetica,sans-serif;color:#000}
+  #bltab th,#bltab td{border:.6pt solid #000;height:6.55mm;padding:0 1mm;background:none!important;color:#000!important}
+  #bltab thead th{font-size:6.6pt;height:4.6mm;padding:.5mm}
+  #bltab tbody th{position:static;font-size:7.6pt;font-weight:400}
+  #bltab tbody th button{width:auto;height:auto;text-decoration:none!important}
+  #bltab tbody th small{display:none}
+  #bltab input{width:100%!important;height:auto;background:none!important;color:#000!important;padding:0;font:inherit}
+  #bltab tr.bos{display:table-row}
+}
 #ayar{max-width:640px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 18px) 16px calc(var(--alt) + 24px)}
 #ayar h1{font-size:28px;margin:0 4px 14px}
 .grup{background:var(--kart);border-radius:16px;margin-bottom:18px;overflow:hidden}
@@ -230,6 +291,7 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
 <dialog id="kodgir" aria-labelledby="skb"><div class="bas"><h2 id="skb">Sahip kodu</h2><button class="kapat" type="button" aria-label="Kapat"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></span></button></div><form class="ici" id="skf"><input id="sk" type="text" inputmode="numeric" autocomplete="off" maxlength="6" aria-labelledby="skb" aria-describedby="skh"><p id="skh" role="alert"></p><button type="submit">Sayacı aç</button></form></dialog>
 <button id="mik" type="button" aria-label="Sesle ara" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="2.5" width="7" height="12" rx="3.5"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5"/></svg></button>
 <section class="sayfa" id="ayar" aria-labelledby="ab1"><h1 id="ab1">Ayarlar</h1>
+<div class="grup"><h2>Araçlar</h2><button class="sat2" id="blac" type="button"><span>Aylık bilanço formu<small>Plan ciro ve saatleri kendisi doldurur</small></span><span aria-hidden="true" style="font-size:22px;color:var(--soluk)">›</span></button></div>
 <div class="grup"><h2>Görünüm</h2><div class="sat2"><span>Tema</span><div class="secim" id="tema"><button type="button" data-t="">Otomatik</button><button type="button" data-t="acik">Açık</button><button type="button" data-t="koyu">Koyu</button></div></div></div>
 <div class="grup"><h2>Sesli arama</h2>
 <div class="sat2"><span>Yüzen ses düğmesi</span><button class="anahtar" id="mikgoster" type="button" role="switch" aria-label="Yüzen ses düğmesini göster"></button></div>
@@ -258,6 +320,21 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
 <button id="paylas" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7.5 7.5 12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>Arkadaşına gönder</button>
 <div class="dipnot">Çalışan yapımıdır, resmî BİM uygulaması değildir. Kodlar afişlerden okunur, şüpheli olanlar uygulamada işaretlidir. Uygulamayı kaç telefonun açtığı sayılır; adın, numaran ve aradıkların kaydedilmez.</div>
 </div></section>
+<section class="sayfa" id="bil" aria-labelledby="blb">
+<div class="blust"><button id="blgeri" type="button">‹ Ayarlar</button><h1 id="blb">Aylık bilanço</h1></div>
+<div class="blay"><button id="blonce" type="button" aria-label="Önceki ay">‹</button><b id="blayad"></b><button id="blsonra" type="button" aria-label="Sonraki ay">›</button></div>
+<div class="grup blgir"><h2>Form bilgileri</h2><div class="izgara" id="blbilgi"></div></div>
+<div class="grup blgir"><h2>Plan</h2><div class="izgara" id="blplan"></div><p id="blozet"></p></div>
+<p class="blnot">Plan sütunlarını uygulama doldurur. Bir günün plan cirosunu kendin yazarsan sarı olur, ayın kalanı ona göre ayarlanır; silersen otomatiğe döner. Mağaza kapalıysa tarihe dokun.</p>
+<div class="bltus"><button id="blyaz" type="button">Yazdır / PDF</button><button id="blsil" type="button">Temizle</button></div>
+<div class="blkagit" aria-hidden="true"><div class="blk-ust"><div class="blk-sol"><b>MAĞAZA KODU</b><span id="blk_kod"></span><b>MAĞAZA ADI</b><span id="blk_ad"></span><i class="ara"></i><b>AY</b><span id="blk_ay"></span><b>SATIŞ GÜNLERİ</b><span id="blk_sg"></span><b>BÜTÇE ORT. CİRO</b><span id="blk_butce"></span><b>Ö.YIL ORT. CİRO/M.S.</b><span id="blk_oyil"></span></div>
+<div class="blk-sag"><img src="logo.svg" alt=""><small>BİRLEŞİK MAĞAZALAR A.Ş.</small><div>AYLIK BİLANÇO FORMU</div></div></div>
+<div class="blk-kutu"><div>ÖNCEKİ AY ORTALAMA CİRO<span id="blk_oac"></span></div><div>ÖNCEKİ AY ORTALAMA MÜŞTERİ SAYISI<span id="blk_oam"></span></div><div>ÖNCEKİ AY ALIM GÜCÜ<span id="blk_oag"></span></div><div>ÖNCEKİ AY PERFORMANSI<span id="blk_oap"></span></div></div></div>
+<div class="blkap"><table id="bltab"><thead>
+<tr><th rowspan="2">TARİH</th><th colspan="2">CİRO</th><th colspan="3">KÜMÜLATİF CİRO</th><th colspan="2">ÇALIŞMA SAATİ</th><th colspan="2">KÜMÜLATİF SAAT</th><th colspan="2">KÜMÜLATİF PERFORMANS</th><th colspan="3">MÜŞTERİ</th></tr>
+<tr><th>PLANLANAN</th><th>OLAN</th><th>PLANLANAN</th><th>OLAN</th><th>ORTALAMA</th><th>PLAN</th><th>OLAN</th><th>PLAN</th><th>OLAN</th><th>PLAN</th><th>OLAN</th><th>GÜN</th><th>KÜMÜLATİF</th><th>ORT.</th></tr>
+</thead><tbody id="blgovde"></tbody></table></div>
+</section>
 <nav id="sekmeler" aria-label="Sekmeler"><div class="ic">
 <button class="tus y" type="button" data-s="kod" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>Kod Bul</button>
 <button class="tus n" type="button" data-s="ayar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Ayarlar</button>
@@ -470,7 +547,7 @@ function sekme(s){
   const o=document.body.dataset.sekme;if(o===s)return s==='kod'&&scrollTo({top:0,behavior:'smooth'});
   if(o==='kod')kodY=scrollY;
   document.body.dataset.sekme=s;
-  for(const b of document.querySelectorAll('.tus'))b.dataset.s===s?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');
+  for(const b of document.querySelectorAll('.tus'))b.dataset.s===(s==='bil'?'ayar':s)?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');
   if(s==='ayar')ayarCiz();if(s==='hak')hakCiz();
   for(const m of TR)m.content=s==='hak'?'#4d0a58':m.dataset.ilk;
   scrollTo(0,s==='kod'?kodY:0);if(s==='kod')mikKoy(mx,my);
@@ -550,5 +627,6 @@ say();document.addEventListener('visibilitychange',()=>{if(!document.hidden)say(
 let son=Date.now();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-son>6e5){son=Date.now();yukle()}});
 </script>
+<script src="bilanco.js"></script>
 </body>
 </html>
