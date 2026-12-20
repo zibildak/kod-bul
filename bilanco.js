@@ -53,6 +53,14 @@ function plan() {
   const ort = acik.length ? acik.reduce((s, g) => s + g.pc, 0) / acik.length : 0;
   const w = acik.map(g => { const r = ort ? g.pc / ort : AGIRLIK[g.h]; return Math.max(0.2, (0.55 + 0.45 * r) * (1 - 0.25 * (izin[g.h] || 0) / (N || 1))); });
   const saat = dagit(H, w, 0.5);
+  // Buçuklu saat haftada en çok 2 gün; fazlası ikişer eşlenip biri yukarı biri aşağı yuvarlanır (toplam değişmez)
+  const ilk = (new Date(y, m - 1, 1).getDay() + 6) % 7, hafta = {}, fazla = [];
+  acik.forEach((g, i) => { if (saat[i] % 1) (hafta[Math.floor((g.d - 1 + ilk) / 7)] ||= []).push(i); });
+  let kalanBuc = 0;
+  for (const l of Object.values(hafta)) { l.sort((a, b) => w[b] - w[a]); kalanBuc += Math.min(2, l.length); fazla.push(...l.slice(2)); }
+  if (kalanBuc % 2) { const l = Object.values(hafta).flatMap(x => x.slice(0, 2)); fazla.push(l[l.length - 1]); }
+  fazla.sort((a, b) => a - b);
+  for (let k = 0; k + 1 < fazla.length; k += 2) { const [a, b] = w[fazla[k]] >= w[fazla[k + 1]] ? [fazla[k], fazla[k + 1]] : [fazla[k + 1], fazla[k]]; saat[a] += 0.5; saat[b] -= 0.5; }
   for (const g of gun) g.ps = 0;
   acik.forEach((g, i) => { g.ps = saat[i]; });
   // Kümülatifler
@@ -84,7 +92,7 @@ function ciz() {
   $('blplan').querySelector('[data-p=h]').placeholder = p.hedef ? yaz(p.hedef) + ' (otomatik)' : 'otomatik';
   $('blozet').textContent = p.hedef || p.H ? [p.hedef ? 'günlük ' + yaz(p.hedef) : '', p.H ? yaz(p.H, 1) + ' saat' : ''].filter(Boolean).join(' · ') : '';
   const g = p.gun, h = (x, k) => x == null ? '' : yaz(x, k);
-  const satir = x => `<tr class="${x.acik ? '' : 'kapali'}"><th><button type="button" data-d="${x.d}" aria-label="${x.d} ${AYLAR[m - 1]}, kapalı gün yap ya da aç">${x.d}<small>${GK[x.h]}</small></button></th>`
+  const satir = x => `<tr class="${x.acik ? '' : 'kapali'}${[5, 6, 0].includes(x.h) ? ' hs' : ''}"><th><button type="button" data-d="${x.d}" aria-label="${x.d} ${AYLAR[m - 1]}, kapalı gün yap ya da aç">${x.d}<small>${GK[x.h]}</small></button></th>`
     + `<td><input data-f="elle" data-d="${x.d}" class="${x.elle ? 'elle' : ''}" value="${x.acik ? h(x.pc) : ''}" inputmode="numeric" aria-label="${x.d} plan ciro" ${x.acik ? '' : 'disabled'}></td>`
     + `<td class="olan"></td><td>${x.acik || x.kpc ? h(x.kpc) : ''}</td><td class="olan"></td><td class="olan"></td>`
     + `<td>${x.acik ? h(x.ps, 1) : ''}</td><td class="olan"></td><td>${h(x.kps, 1)}</td><td class="olan"></td><td>${h(x.kpp)}</td><td class="olan"></td>`

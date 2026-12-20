@@ -66,6 +66,7 @@ body[data-sekme=ayar] #ayar,body[data-sekme=hak] #hak,body[data-sekme=bil] #bil{
 #bltab input{width:66px;height:24px;border:0;border-radius:5px;background:var(--alan);color:var(--yazi);font:inherit;font-size:16px;transform:scale(.75);transform-origin:right center;margin-left:-22px;width:88px;text-align:right;padding:0 6px}
 #bltab input[data-f=os]{width:60px;margin-left:-15px}#bltab input[data-f=mg]{width:72px;margin-left:-18px}
 #bltab td.olan{min-width:44px}
+#bltab tr.hs th{background:repeating-linear-gradient(135deg,rgba(229,30,42,.38) 0 1.6px,transparent 1.6px 5px),var(--kart);-webkit-print-color-adjust:exact;print-color-adjust:exact}
 #bltab input.elle{background:#fff3c4;color:#5a4300}
 #bltab input:disabled{background:none}
 #bltab tr.kapali td,#bltab tr.kapali th{color:var(--soluk);background:repeating-linear-gradient(135deg,transparent 0 6px,var(--alan) 6px 8px)}
@@ -94,6 +95,7 @@ body[data-sekme=ayar] #ayar,body[data-sekme=hak] #hak,body[data-sekme=bil] #bil{
   #bltab th,#bltab td{border:.6pt solid #000;height:6.55mm;padding:0 1mm;background:none!important;color:#000!important}
   #bltab thead th{font-size:6.6pt;height:4.6mm;padding:.5mm}
   #bltab tbody th{position:static;font-size:7.6pt;font-weight:400}
+  #bltab tr.hs th{background:repeating-linear-gradient(135deg,rgba(229,30,42,.45) 0 .5mm,transparent .5mm 1.4mm)!important}
   #bltab tbody th button{width:auto;height:auto;text-decoration:none!important}
   #bltab tbody th small{display:none}
   #bltab input{width:100%!important;height:auto;transform:none;margin:0!important;background:none!important;color:#000!important;padding:0;font:inherit}
@@ -631,6 +633,6 @@ say();document.addEventListener('visibilitychange',()=>{if(!document.hidden)say(
 let son=Date.now();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-son>6e5){son=Date.now();yukle()}});
 </script>
-<script src="bilanco.js?v=4"></script>
+<script src="bilanco.js?v=5"></script>
 </body>
 </html>
