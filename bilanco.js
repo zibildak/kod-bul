@@ -86,11 +86,9 @@ function ciz() {
   const g = p.gun, h = (x, k) => x == null ? '' : yaz(x, k);
   const satir = x => `<tr class="${x.acik ? '' : 'kapali'}"><th><button type="button" data-d="${x.d}" aria-label="${x.d} ${AYLAR[m - 1]}, kapalı gün yap ya da aç">${x.d}<small>${GK[x.h]}</small></button></th>`
     + `<td><input data-f="elle" data-d="${x.d}" class="${x.elle ? 'elle' : ''}" value="${x.acik ? h(x.pc) : ''}" inputmode="numeric" aria-label="${x.d} plan ciro" ${x.acik ? '' : 'disabled'}></td>`
-    + `<td><input data-f="oc" data-d="${x.d}" value="${h(sayi(a.oc[x.d]))}" inputmode="numeric" aria-label="${x.d} olan ciro"></td>`
-    + `<td>${x.acik || x.kpc ? h(x.kpc) : ''}</td><td>${h(x.koc)}</td><td>${h(x.ort)}</td>`
-    + `<td>${x.acik ? h(x.ps, 1) : ''}</td><td><input data-f="os" data-d="${x.d}" value="${h(sayi(a.os[x.d]), 1)}" inputmode="decimal" aria-label="${x.d} olan saat"></td>`
-    + `<td>${h(x.kps, 1)}</td><td>${h(x.kos, 1)}</td><td>${h(x.kpp)}</td><td>${h(x.kop)}</td>`
-    + `<td><input data-f="mg" data-d="${x.d}" value="${h(sayi(a.mg[x.d]))}" inputmode="numeric" aria-label="${x.d} müşteri"></td><td>${h(x.kmg)}</td><td>${h(x.mort)}</td></tr>`;
+    + `<td class="olan"></td><td>${x.acik || x.kpc ? h(x.kpc) : ''}</td><td class="olan"></td><td class="olan"></td>`
+    + `<td>${x.acik ? h(x.ps, 1) : ''}</td><td class="olan"></td><td>${h(x.kps, 1)}</td><td class="olan"></td><td>${h(x.kpp)}</td><td class="olan"></td>`
+    + `<td class="olan"></td><td class="olan"></td><td class="olan"></td></tr>`;
   const bos = Array.from({ length: 31 - g.length }, (_, i) => `<tr class="bos"><th>${g.length + i + 1}</th>${'<td></td>'.repeat(14)}</tr>`).join('');
   $('blgovde').innerHTML = g.map(satir).join('') + bos;
   // Kâğıt başlığı

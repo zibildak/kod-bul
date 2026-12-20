@@ -65,6 +65,7 @@ body[data-sekme=ayar] #ayar,body[data-sekme=hak] #hak,body[data-sekme=bil] #bil{
 #bltab tbody th small{display:block;font-size:8.5px;font-weight:500;color:var(--soluk);margin-top:1px}
 #bltab input{width:66px;height:24px;border:0;border-radius:5px;background:var(--alan);color:var(--yazi);font:inherit;font-size:16px;transform:scale(.75);transform-origin:right center;margin-left:-22px;width:88px;text-align:right;padding:0 6px}
 #bltab input[data-f=os]{width:60px;margin-left:-15px}#bltab input[data-f=mg]{width:72px;margin-left:-18px}
+#bltab td.olan{min-width:44px}
 #bltab input.elle{background:#fff3c4;color:#5a4300}
 #bltab input:disabled{background:none}
 #bltab tr.kapali td,#bltab tr.kapali th{color:var(--soluk);background:repeating-linear-gradient(135deg,transparent 0 6px,var(--alan) 6px 8px)}
@@ -630,6 +631,6 @@ say();document.addEventListener('visibilitychange',()=>{if(!document.hidden)say(
 let son=Date.now();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-son>6e5){son=Date.now();yukle()}});
 </script>
-<script src="bilanco.js?v=3"></script>
+<script src="bilanco.js?v=4"></script>
 </body>
 </html>
