@@ -4,15 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)">
-<meta name="theme-color" content="#1b1b1e" media="(prefers-color-scheme:dark)">
+<meta name="theme-color" content="#ffffff">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Kod Bul">
 <title>Kod Bul</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="simge-192.png">
 <link rel="apple-touch-icon" href="simge-180.png">
-<script>try{const t=localStorage.getItem('kb_tema');if(t)document.documentElement.dataset.tema=t}catch(e){}</script>
+<script>let t='acik';try{t=localStorage.getItem('kb_tema')==='koyu'?'koyu':'acik'}catch(e){}document.documentElement.dataset.tema=t;if(t==='koyu')document.querySelector('meta[name=theme-color]').content='#1b1b1e'</script>
 <style>
 :root{color-scheme:light dark;--zemin:#f3f3f5;--kart:#fff;--yazi:#17171a;--soluk:#66666e;--kirmizi:#d8111f;--ustu:#fff;--alan:#ededf0;--cizgi:#e2e2e7;--uyari:#7d4a00;--uyariz:#ffefd2;--sali:#0b4a9e;--saliz:#d3e5ff;--cuma:#0d5a2b;--cumaz:#cdf2d8;--pazar:#8a3d00;--pazarz:#ffe0c2}
 @media (prefers-color-scheme:dark){:root:not([data-tema=acik]){--zemin:#101012;--kart:#1b1b1e;--yazi:#f3f3f5;--soluk:#a3a3ad;--kirmizi:#e0202d;--alan:#2a2a2f;--cizgi:#2d2d33;--uyari:#ffcf8a;--uyariz:#3b2b12;--sali:#b5d4ff;--saliz:#173a6b;--cuma:#aaf0c0;--cumaz:#14492a;--pazar:#ffd0a3;--pazarz:#663005}}
@@ -297,7 +296,7 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
 <dialog id="kodgir" aria-labelledby="skb"><div class="bas"><h2 id="skb">Sahip kodu</h2><button class="kapat" type="button" aria-label="Kapat"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></span></button></div><form class="ici" id="skf"><input id="sk" type="text" inputmode="numeric" autocomplete="off" maxlength="6" aria-labelledby="skb" aria-describedby="skh"><p id="skh" role="alert"></p><button type="submit">Sayacı aç</button></form></dialog>
 <button id="mik" type="button" aria-label="Sesle ara" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="2.5" width="7" height="12" rx="3.5"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5"/></svg></button>
 <section class="sayfa" id="ayar" aria-labelledby="ab1"><h1 id="ab1">Ayarlar</h1>
-<div class="grup"><h2>Görünüm</h2><div class="sat2"><span>Tema</span><div class="secim" id="tema"><button type="button" data-t="">Otomatik</button><button type="button" data-t="acik">Açık</button><button type="button" data-t="koyu">Koyu</button></div></div></div>
+<div class="grup"><h2>Görünüm</h2><div class="sat2"><span>Tema</span><div class="secim" id="tema"><button type="button" data-t="acik">Açık</button><button type="button" data-t="koyu">Koyu</button></div></div></div>
 <div class="grup"><h2>Sesli arama</h2>
 <div class="sat2"><span>Yüzen ses düğmesi</span><button class="anahtar" id="mikgoster" type="button" role="switch" aria-label="Yüzen ses düğmesini göster"></button></div>
 <button class="sat2" id="mikyer" type="button">Ses düğmesini sağ alta geri al</button></div>
@@ -561,9 +560,9 @@ function sekme(s){
 for(const b of document.querySelectorAll('.tus'))b.onclick=()=>sekme(b.dataset.s);
 // Ayarlar
 const KS='kb-v1';
-function temaKoy(t){t?document.documentElement.dataset.tema=t:delete document.documentElement.dataset.tema;try{t?localStorage.setItem('kb_tema',t):localStorage.removeItem('kb_tema')}catch(e){}}
+function temaKoy(t){t=t==='koyu'?'koyu':'acik';document.documentElement.dataset.tema=t;try{localStorage.setItem('kb_tema',t)}catch(e){}for(const m of TR){m.dataset.ilk=t==='koyu'?'#1b1b1e':'#ffffff';if(document.body.dataset.sekme!=='hak')m.content=m.dataset.ilk}}
 async function ayarCiz(){
-  const t=document.documentElement.dataset.tema||'';
+  const t=document.documentElement.dataset.tema||'acik';
   for(const b of $('tema').children)b.setAttribute('aria-pressed',b.dataset.t===t);
   $('mikgoster').setAttribute('aria-checked',!M.hidden);
   $('songuncel').textContent=T[0]?'En yeni afiş: '+gun(T[0]):'';
@@ -633,6 +632,6 @@ say();document.addEventListener('visibilitychange',()=>{if(!document.hidden)say(
 let son=Date.now();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-son>6e5){son=Date.now();yukle()}});
 </script>
-<script src="bilanco.js?v=5"></script>
+<script src="bilanco.js?v=6"></script>
 </body>
 </html>

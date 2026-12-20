@@ -91,7 +91,7 @@ function ciz() {
   for (const i of $('blplan').querySelectorAll('input')) { const k = i.dataset.p; i.value = a[k] == null || a[k] === '' ? '' : yaz(sayi(a[k]), 1); }
   $('blplan').querySelector('[data-p=h]').placeholder = p.hedef ? yaz(p.hedef) + ' (otomatik)' : 'otomatik';
   $('blozet').textContent = p.hedef || p.H ? [p.hedef ? 'günlük ' + yaz(p.hedef) : '', p.H ? yaz(p.H, 1) + ' saat' : ''].filter(Boolean).join(' · ') : '';
-  const g = p.gun, h = (x, k) => x == null ? '' : yaz(x, k);
+  const g = p.gun, h = (x, k) => !x ? '' : yaz(x, k);
   const satir = x => `<tr class="${x.acik ? '' : 'kapali'}${[5, 6, 0].includes(x.h) ? ' hs' : ''}"><th><button type="button" data-d="${x.d}" aria-label="${x.d} ${AYLAR[m - 1]}, kapalı gün yap ya da aç">${x.d}<small>${GK[x.h]}</small></button></th>`
     + `<td><input data-f="elle" data-d="${x.d}" class="${x.elle ? 'elle' : ''}" value="${x.acik ? h(x.pc) : ''}" inputmode="numeric" aria-label="${x.d} plan ciro" ${x.acik ? '' : 'disabled'}></td>`
     + `<td class="olan"></td><td>${x.acik || x.kpc ? h(x.kpc) : ''}</td><td class="olan"></td><td class="olan"></td>`
