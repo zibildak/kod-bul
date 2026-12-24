@@ -20,10 +20,10 @@
 :root{--alt:calc(env(safe-area-inset-bottom) + 84px)}
 /* Alt sekme çubuğu: eski Nokia 3310 tuş takımı görünümünde */
 #sekmeler{position:fixed;z-index:3;left:0;right:0;bottom:0;padding:9px 14px calc(env(safe-area-inset-bottom) + 9px);background:#131d35 linear-gradient(180deg,#2b3d63 0,#1b2846 42px,#131d35 76px);border-top:1px solid #3c5282;box-shadow:0 -4px 14px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.12)}
-#sekmeler .ic{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#sekmeler .ic{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .tus{height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12.5px;font-weight:700;letter-spacing:.02em;color:#2c3445;background:radial-gradient(120% 90% at 50% 18%,#f4f7fb 0%,#d3dbe6 48%,#aab5c5 100%);box-shadow:0 3px 0 #6c7890,0 5px 9px rgba(0,0,0,.45),inset 0 1px 1px #fff,inset 0 -3px 5px rgba(60,72,96,.35);transition:transform .08s,box-shadow .08s}
 .tus svg{width:21px;height:21px}
-.tus.y{flex:0 0 25%;border-radius:50%/46%}
+.tus.y{flex:0 0 30%;border-radius:50%/46%}
 .tus.y:first-child{transform:rotate(-7deg)}
 .tus.y:last-child{transform:rotate(7deg)}
 .tus.n{flex:1;height:58px;border-radius:50% 50% 50% 50%/34% 34% 66% 66%;padding:4px 0 6px}
@@ -357,7 +357,8 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
 </section>
 <nav id="sekmeler" aria-label="Sekmeler"><div class="ic">
 <button class="tus y" type="button" data-s="kod" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>Kod Bul</button>
-<button class="tus n" type="button" data-s="bil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3.5" width="16" height="17" rx="2"/><path d="M4 9h16M4 14.5h16M10 9v11.5"/></svg>Bilanço</button>
+<!-- Bilanço pasif; açmak için bu tuşu ve en alttaki bilanco.js satırını yorumdan çıkar, .tus.y genişliğini %25 yap
+<button class="tus n" type="button" data-s="bil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3.5" width="16" height="17" rx="2"/><path d="M4 9h16M4 14.5h16M10 9v11.5"/></svg>Bilanço</button> -->
 <button class="tus n" type="button" data-s="ayar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Ayarlar</button>
 <button class="tus y" type="button" data-s="hak"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.1"/></svg>Hakkında</button>
 </div></nav>
@@ -669,6 +670,6 @@ say();document.addEventListener('visibilitychange',()=>{if(!document.hidden)say(
 let son=Date.now();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-son>6e5){son=Date.now();yukle()}});
 </script>
-<script src="bilanco.js?v=6"></script>
+<!-- <script src="bilanco.js?v=6"></script> -->
 </body>
 </html>

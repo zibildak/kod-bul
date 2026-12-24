@@ -1,5 +1,5 @@
 // İnternetsiz çalışma: sayfa ve kod listesi telefonda saklanır, bakılan resimler de.
-const AD = 'kb-v1', TEMEL = ['./', 'index.html', 'logo.svg', 'manifest.json', 'simge-180.png', 'simge-192.png', 'hakkinda.webp', 'bilanco.js'];
+const AD = 'kb-v1', TEMEL = ['./', 'index.html', 'logo.svg', 'manifest.json', 'simge-180.png', 'simge-192.png', 'hakkinda.webp'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(AD).then(c => c.addAll(TEMEL))); self.skipWaiting(); });
 self.addEventListener('activate', e => e.waitUntil(caches.keys()
   .then(l => Promise.all(l.filter(k => k !== AD).map(k => caches.delete(k))))
