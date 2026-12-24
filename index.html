@@ -135,6 +135,18 @@ button.sat2:active{background:var(--alan)}
 .kunye img{width:74px;height:auto;flex:none}
 .kunye b{display:block;font-size:23px;line-height:1.15}
 #hak .imza{touch-action:manipulation;cursor:default}
+/* Telefona yükle */
+.kurbas{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.kurbas img{width:60px;height:60px;border-radius:14px;flex:none}
+.kurbas p{margin:3px 0 0;font-size:15px;color:var(--soluk)}
+.kurbas b{font-size:17px}
+#kurios{margin:0 0 18px;padding:0;list-style:none;counter-reset:k}
+#kurios li{counter-increment:k;display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--cizgi)}
+#kurios li::before{content:counter(k);flex:none;width:26px;height:26px;border-radius:50%;background:var(--alan);display:grid;place-items:center;font-weight:700;font-size:14px}
+#kurios svg{width:24px;height:24px;flex:none;margin-left:auto;color:#0a7aff}
+.kurtus{display:flex;gap:10px}
+.kurtus button{flex:1;min-height:52px;border-radius:12px;font-weight:700;background:var(--alan);color:var(--yazi)}
+#kurtamam{flex:1.6;background:var(--kirmizi);color:var(--ustu)}
 #kodgir{margin:14vh auto auto;width:min(340px,calc(100% - 32px));border-radius:22px} /* klavye üstünü örtmesin diye yukarıda */
 #sk{width:100%;height:56px;border:2px solid var(--cizgi);border-radius:12px;background:var(--alan);color:var(--yazi);font-family:inherit;font-size:26px;font-weight:700;letter-spacing:.2em;text-align:center}
 #skf{padding-top:6px}
@@ -293,6 +305,10 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
 <dialog id="tarihler" aria-labelledby="tb"><div class="bas"><h2 id="tb">Afiş tarihi seç</h2><button class="kapat" type="button" aria-label="Kapat"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></span></button></div><div class="ici" id="aylar"></div></dialog>
 <dialog id="urun" aria-labelledby="ba"><div class="bas"><div class="kod" id="bk"></div><div class="sag"><button id="fav" type="button" aria-pressed="false" aria-label="Favorilere ekle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"/></svg></button><button class="kapat" type="button" aria-label="Kapat"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></span></button></div></div><div class="ici"><div class="ad" id="ba"></div><div class="s" id="bs"></div><button id="bb" type="button"><img id="bi" alt="Ürünün afişteki yeri"><span id="bh"></span></button><p id="bt"></p></div></dialog>
 <dialog id="buyuk" aria-label="Afişin tamamı"><div class="bas"><div id="yk"><b></b><span></span></div><button class="kapat" type="button" aria-label="Kapat"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></span></button></div><div id="sahne"><div id="kagit"><img alt="" draggable="false"><div id="cer" hidden></div></div><div id="sy"></div></div></dialog>
+<dialog id="kur" aria-labelledby="kurb"><div class="bas"><h2 id="kurb" tabindex="-1" autofocus style="outline:0">Telefonuna yükle</h2></div><div class="ici">
+<div class="kurbas"><img src="simge-192.png" alt=""><div><b>Kod Bul</b><p>Ana ekranına eklensin, uygulama gibi tek dokunuşla açılsın.</p></div></div>
+<ol id="kurios" hidden><li><span>Safari'de <b>Paylaş</b> tuşuna dokun. Göremezsen önce <b>···</b> tuşuna dokun.</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2"/></svg></li><li><span><b>Ana Ekrana Ekle</b> yazısına dokun.</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M12 8v8M8 12h8"/></svg></li></ol>
+<div class="kurtus"><button id="kursonra" type="button">Şimdi değil</button><button id="kurtamam" type="button">Yükle</button></div></div></dialog>
 <dialog id="kodgir" aria-labelledby="skb"><div class="bas"><h2 id="skb">Sahip kodu</h2><button class="kapat" type="button" aria-label="Kapat"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></span></button></div><form class="ici" id="skf"><input id="sk" type="text" inputmode="numeric" autocomplete="off" maxlength="6" aria-labelledby="skb" aria-describedby="skh"><p id="skh" role="alert"></p><button type="submit">Sayacı aç</button></form></dialog>
 <button id="mik" type="button" aria-label="Sesle ara" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="2.5" width="7" height="12" rx="3.5"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5"/></svg></button>
 <section class="sayfa" id="ayar" aria-labelledby="ab1"><h1 id="ab1">Ayarlar</h1>
@@ -521,6 +537,27 @@ for(const o of ['pointerup','pointercancel','lostpointercapture'])M.addEventList
 addEventListener('resize',()=>mikKoy(mx,my));
 // iPhone'da ana ekrana eklenen uygulamada tarayıcının ses tanıması çalışmıyor; orada klavyenin mikrofonu kullanılır
 const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+// Telefona yükleme penceresi: her açılışta sorar, yüklenince bir daha çıkmaz
+const KUR=$('kur'),kuruluMu=()=>navigator.standalone===true||matchMedia('(display-mode:standalone)').matches||localStorage.getItem('kb_kur')==='1';
+let kurOlay=null,kurSoruldu=false;
+const kurBitti=()=>{try{localStorage.setItem('kb_kur','1')}catch(e){}if(KUR.open)KUR.close()};
+function kurAc(ios){
+  if(kurSoruldu||kuruluMu())return;
+  // Biri yazı yazarken ya da başka pencere açıkken araya girmesin
+  if(document.querySelector('dialog[open]')||/INPUT|TEXTAREA/.test(document.activeElement.tagName))return setTimeout(kurAc,3000,ios);
+  kurSoruldu=true;$('kurios').hidden=!ios;$('kurtamam').textContent=ios?'Ekledim':'Yükle';KUR.showModal();
+}
+addEventListener('beforeinstallprompt',e=>{if(!/Android/.test(navigator.userAgent)||kuruluMu())return;e.preventDefault();kurOlay=e;setTimeout(kurAc,1200,false)});
+addEventListener('appinstalled',kurBitti);
+KUR.addEventListener('cancel',()=>KUR.close());
+KUR.addEventListener('click',e=>{if(e.target===KUR)KUR.close()});
+$('kursonra').onclick=()=>KUR.close();
+$('kurtamam').onclick=async()=>{
+  const o=kurOlay;kurOlay=null;if(!o)return kurBitti();
+  KUR.close();
+  try{o.prompt();if((await o.userChoice).outcome==='accepted'){kurBitti();bildir('Yükleniyor, birazdan ana ekranında')}}catch(e){}
+};
+if(IOS)setTimeout(kurAc,1200,true);
 let klavyeSes=!SR||(IOS&&navigator.standalone)||localStorage.getItem('kb_ses')==='klavye';
 function klavyeyleSoyle(){$('ara').value='';$('ara').focus();bildir('Klavyedeki mikrofon tuşuna bas, ürünün adını söyle')}
 M.hidden=localStorage.getItem('kb_mikgizle')==='1';mikBaslat();
