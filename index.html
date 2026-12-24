@@ -20,10 +20,10 @@
 :root{--alt:calc(env(safe-area-inset-bottom) + 84px)}
 /* Alt sekme çubuğu: eski Nokia 3310 tuş takımı görünümünde */
 #sekmeler{position:fixed;z-index:3;left:0;right:0;bottom:0;padding:9px 14px calc(env(safe-area-inset-bottom) + 9px);background:#131d35 linear-gradient(180deg,#2b3d63 0,#1b2846 42px,#131d35 76px);border-top:1px solid #3c5282;box-shadow:0 -4px 14px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.12)}
-#sekmeler .ic{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#sekmeler .ic{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .tus{height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12.5px;font-weight:700;letter-spacing:.02em;color:#2c3445;background:radial-gradient(120% 90% at 50% 18%,#f4f7fb 0%,#d3dbe6 48%,#aab5c5 100%);box-shadow:0 3px 0 #6c7890,0 5px 9px rgba(0,0,0,.45),inset 0 1px 1px #fff,inset 0 -3px 5px rgba(60,72,96,.35);transition:transform .08s,box-shadow .08s}
 .tus svg{width:21px;height:21px}
-.tus.y{flex:0 0 30%;border-radius:50%/46%}
+.tus.y{flex:0 0 25%;border-radius:50%/46%}
 .tus.y:first-child{transform:rotate(-7deg)}
 .tus.y:last-child{transform:rotate(7deg)}
 .tus.n{flex:1;height:58px;border-radius:50% 50% 50% 50%/34% 34% 66% 66%;padding:4px 0 6px}
@@ -32,7 +32,20 @@
 .tus.y:first-child:active{transform:rotate(-7deg) translateY(2px)}.tus.y:last-child:active{transform:rotate(7deg) translateY(2px)}.tus.n:active{transform:translateY(2px)}
 body:not([data-sekme=kod]) header,body:not([data-sekme=kod]) main,body:not([data-sekme=kod]) #mik{display:none!important}
 .sayfa{display:none}
-body[data-sekme=ayar] #ayar,body[data-sekme=hak] #hak,body[data-sekme=bil] #bil{display:block}
+body[data-sekme=ayar] #ayar,body[data-sekme=hak] #hak,body[data-sekme=bil] #bil,body[data-sekme=har] #har{display:block}
+/* Hareket kodları */
+#har{max-width:640px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 14px) 16px calc(var(--alt) + 24px)}
+#har h1{font-size:22px;margin:0 2px 10px}
+#hara{width:100%;height:46px;font:inherit;font-size:17px;padding:0 14px 0 42px;border:0;border-radius:12px;background:var(--kart);color:var(--yazi);-webkit-appearance:none;appearance:none}
+#hara::placeholder{color:var(--soluk);opacity:1}
+#harl{list-style:none;margin:12px 0 0;padding:0;background:var(--kart);border-radius:16px;overflow:hidden}
+#harl li{padding:9px 16px;border-top:1px solid var(--cizgi)}
+#harl li:first-child{border-top:0}
+#harl div{display:flex;align-items:baseline;justify-content:space-between;gap:14px}
+#harl b{font-size:16px;font-weight:600}
+#harl strong{font-size:25px;line-height:1.15;font-weight:800;font-variant-numeric:tabular-nums}
+#harl .ters{color:var(--soluk);font-size:14px}
+#harl .ters strong{font-size:18px;font-weight:700}
 /* Aylık bilanço */
 #bil{max-width:900px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 8px) 10px calc(var(--alt) + 20px)}
 .blust{display:flex;align-items:center;gap:8px;margin-bottom:8px}
@@ -334,12 +347,16 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
 <div class="pano"><div><h2>Neler yapar</h2><ul class="yapar">
 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><div><b>Yazarak ya da sesle arar</b><span>Ürünün adından bir kelime yeter.</span></div></li>
 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h3M14 12h2v4h-2z"/></svg><div><b>Ürünü afişte gösterir</b><span>Resme dokun, afiş açılsın, parmakla büyüt.</span></div></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4"/></svg><div><b>Hareket kodlarını gösterir</b><span>Mal alımı, iade, transfer ve ters kayıtları.</span></div></li>
 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.5-3.5L3 10M3 4v6h6M4 13a8 8 0 0 0 14.5 3.5L21 14M21 20v-6h-6"/></svg><div><b>Kendini günceller</b><span>Yeni afişler gün içinde birkaç kez taranır.</span></div></li>
 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18M5 12.5a10 10 0 0 1 4.5-2.6M14.5 9.9A10 10 0 0 1 19 12.5M8.5 16a5 5 0 0 1 7 0M2 9a15 15 0 0 1 4.5-2.9M11 5a15 15 0 0 1 11 4M12 20h.01"/></svg><div><b>İnternetsiz de çalışır</b><span>Kod listesi telefonda kayıtlı kalır.</span></div></li>
 </ul></div></div>
 <button id="paylas" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7.5 7.5 12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>Arkadaşına gönder</button>
 <div class="dipnot">Çalışan yapımıdır, resmî BİM uygulaması değildir. Kodlar afişlerden okunur, şüpheli olanlar uygulamada işaretlidir. Uygulamayı kaç telefonun açtığı sayılır; adın, numaran ve aradıkların kaydedilmez.</div>
 </div></section>
+<section class="sayfa" id="har" aria-labelledby="harb"><h1 id="harb">Hareket kodları</h1>
+<div class="kutu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input id="hara" type="search" placeholder="Hareket adı veya kod" aria-label="Hareket adı veya kod" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"></div>
+<ul id="harl"></ul><p class="bos" id="harbos" hidden><b>Bulunamadı</b>Başka bir kelime dene.</p></section>
 <section class="sayfa" id="bil" aria-labelledby="blb">
 <div class="blust"><h1 id="blb">Bilanço</h1><div class="blay"><button id="blonce" type="button" aria-label="Önceki ay">‹</button><b id="blayad"></b><button id="blsonra" type="button" aria-label="Sonraki ay">›</button></div><button id="blyaz" type="button">PDF</button></div>
 <details id="blform"><summary>Formu doldur <span id="blozet"></span></summary><div class="blic">
@@ -357,7 +374,8 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
 </section>
 <nav id="sekmeler" aria-label="Sekmeler"><div class="ic">
 <button class="tus y" type="button" data-s="kod" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>Kod Bul</button>
-<!-- Bilanço pasif; açmak için bu tuşu ve en alttaki bilanco.js satırını yorumdan çıkar, .tus.y genişliğini %25 yap
+<button class="tus n" type="button" data-s="har"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4"/></svg>Hareket</button>
+<!-- Bilanço pasif; açmak için bu tuşu ve en alttaki bilanco.js satırını yorumdan çıkar
 <button class="tus n" type="button" data-s="bil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3.5" width="16" height="17" rx="2"/><path d="M4 9h16M4 14.5h16M10 9v11.5"/></svg>Bilanço</button> -->
 <button class="tus n" type="button" data-s="ayar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Ayarlar</button>
 <button class="tus y" type="button" data-s="hak"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.1"/></svg>Hakkında</button>
@@ -596,6 +614,15 @@ function sekme(s){
   scrollTo(0,s==='kod'?kodY:0);if(s==='kod')mikKoy(mx,my);
 }
 for(const b of document.querySelectorAll('.tus'))b.onclick=()=>sekme(b.dataset.s);
+// Hareket kodları: [ad, kod, ters kaydının kodu]
+const HAR=[['Mal Alımı (647)',101,102],['Satıcıya İade',161,162],['Satış',251,252],['Transfer',301,302],['Ek İrsaliye (603)',305,306],['Karma Koli Kodu',319],['Depo Envanter Eksik Kaydı',701],['Depo Envanter Fazla Kaydı',702],['Depoya İade',901,902],['Mağaza Eksik - Fazla Kayıt',903,904],['Direkt Teslimat',905,906],['Direkt Ürün Girişi',913,914],['Zayi Mal Kayıt (yangın, deprem, sel)',919],['Müşteri İadesi',952,951],['Mağaza Sayım Eksiği',991],['Mağaza Sayım Fazlası',992]];
+function harCiz(){
+  const q=sade($('hara').value).split(/\s+/).filter(Boolean);
+  const l=HAR.filter(([a,k,t])=>{const m=sade(a)+' '+k+(t?' ters kaydi '+t:'');return q.every(x=>m.includes(x))});
+  $('harl').replaceChildren(...l.map(([a,k,t])=>{const li=el('li'),r=el('div');r.append(el('b','',a),el('strong','',k));li.append(r);if(t){const z=el('div','ters');z.append(el('span','','Ters kaydı'),el('strong','',t));li.append(z)}return li}));
+  $('harl').hidden=!l.length;$('harbos').hidden=!!l.length;
+}
+$('hara').oninput=harCiz;harCiz();
 // Ayarlar
 const KS='kb-v1';
 function temaKoy(t){t=t==='koyu'?'koyu':'acik';document.documentElement.dataset.tema=t;try{localStorage.setItem('kb_tema',t)}catch(e){}for(const m of TR){m.dataset.ilk=t==='koyu'?'#1b1b1e':'#ffffff';if(document.body.dataset.sekme!=='hak')m.content=m.dataset.ilk}}
