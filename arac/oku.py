@@ -18,13 +18,15 @@ def motor():
     return _motor
 
 
-def oku(resim, gecisler=((2, 0), (2, 90), (3, 0), (3, 90))):
-    """Her yazı: [metin, sol, üst, sağ, alt, güven, yatay, geçiş]; yerler afişin kendi pikselinde."""
+def oku(resim, gecisler=((2, 0), (2, 90), (3, 0), (3, 90)), buyuk=None):
+    """Her yazı: [metin, sol, üst, sağ, alt, güven, yatay, geçiş]; yerler afişin kendi pikselinde.
+    buyuk: aynı afişin daha yüksek çözünürlüklü hâli (varsa yazı oradan okunur)."""
     W, H = resim.size
     cikti = []
     for k, rot in gecisler:
-        i = resim.rotate(-rot, expand=True) if rot else resim
-        r = motor()(np.array(i.resize((int(i.width * k), int(i.height * k)), Image.LANCZOS))[:, :, ::-1])
+        i = (buyuk or resim).resize((int(W * k), int(H * k)), Image.LANCZOS)
+        i = i.rotate(-rot, expand=True) if rot else i
+        r = motor()(np.array(i)[:, :, ::-1])
         if r.boxes is None:
             continue
         for b, t, s in zip(r.boxes, r.txts, r.scores):
