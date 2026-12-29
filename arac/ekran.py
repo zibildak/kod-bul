@@ -149,7 +149,7 @@ def main(klasor):
                 sonuc[no] = ["kod görünmüyor" if not kod else "afiş tarihi görünmüyor", 0]
             else:
                 once = gun
-                g.isle(resim, ham, gun, urunler, duz, es, no)
+                g.isle(resim, ham, gun, urunler, duz, es, no, net_yazi=True)
                 sonuc[no] = [gun, sum(k in urunler for k in kod)]
         except Exception as e:
             print(no, "HATA", repr(e), flush=True)

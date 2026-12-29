@@ -89,9 +89,9 @@ def resimle(es, resim, k, eski):
     return 0
 
 
-def isle(resim, ham, gun, urunler, duz, es, no):
+def isle(resim, ham, gun, urunler, duz, es, no, net_yazi=False):
     """Afişteki ürünleri kaydeder; net afiş yoksa sonra netleştirmek için kodların yerini de döndürür."""
-    ks, _ = coz(ham, duz.bilinen, resim)
+    ks, _ = coz(ham, duz.bilinen, resim, 260 if net_yazi else 170)
     # Aynı ada hem yakın hem uzak kod düştüyse uzaktaki büyük ihtimalle başka ürünündür
     for k in ks:
         uz = [q["uzak"] for q in ks if q["grup"] is not None and q["grup"] == k["grup"]]
@@ -100,7 +100,7 @@ def isle(resim, ham, gun, urunler, duz, es, no):
     (KOK / "afis").mkdir(exist_ok=True)
     hd.afis(es, resim, ks, KOK / "afis" / (dosya + ".webp"))
     for k in ks:
-        ad = duz(k["ad"])
+        ad = duz(k["ad"], net_yazi)
         # Tek sefer, düşük güvenle okunmuş ya da adı bulunamamış kodu hiç yazma
         if not ad or (k["oy"] == 1 and k["guven"] < .35):
             continue
@@ -109,7 +109,8 @@ def isle(resim, ham, gun, urunler, duz, es, no):
         gunler = sorted({gun, *(eski.get("g", [eski["t"]]) if eski else [])}, reverse=True)  # ürünün çıktığı bütün afişler
         if eski:
             eski["g"] = gunler
-        if eski and (eski["p"] > p + 1 or (eski["t"] > gun and eski["p"] >= p - 1)):
+        temiz = net_yazi and gun >= eski["t"] and k["uzak"] < 150 and k["net"] >= .9 if eski else False  # net görüntü eski bulanık okumayı ezer
+        if eski and not temiz and (eski["p"] > p + 1 or (eski["t"] > gun and eski["p"] >= p - 1)):
             if gun >= eski["t"] and ayni(ad, eski["a"]):
                 eski["f"] = [dosya, *hd.yeri(es, resim, k)]
                 if es and hd.kirp(es, resim, k, KOK / "resim" / (k["kod"] + ".webp")):

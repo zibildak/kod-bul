@@ -1,14 +1,15 @@
 """Afişten okunan yazılardan kod -> ürün adı listesi çıkarır."""
 import re, collections, difflib
 
-SADE = str.maketrans("ıİIğĞüÜşŞöÖçÇâÂîÎûÛíÍìÌïÏúÚóÓáÁàÀéÉèÈêÊ", "iiigguussooccaaiiuuiiiiiiuuooaaaaeeeeee")
+SADE = str.maketrans("ıİIğĞüÜşŞöÖçÇâÂîÎûÛíÍìÌïÏúÚóÓáÁàÀéÉèÈêÊčČ", "iiigguussooccaaiiuuiiiiiiuuooaaaaeeeeeegg")
 KOD = re.compile(r"(?<!\d)1\d{6}(?!\d)")
 FIYAT = re.compile(r"^[₺tT]?\d{1,3}([.]\d{3})?(,(\d{2})?)?[₺tTE€%&#:;*'.,°]{0,3}$")
 ATLA = {"yeni", "urun", "yeni urun", "adet", "paket", "sadece", "haftanin", "onerileri", "bim", "aktuel",
         "bimde", "taksit", "pesin fiyatina", "kurulum", "ucretsiz", "sali", "cuma", "cumartesi", "carsamba",
-        "persembe", "pazartesi", "pazar", "firsat", "indirim", "kampanya", "cesitleri", "tl", "kg", "cm"}
+        "persembe", "pazartesi", "pazar", "firsat", "indirim", "kampanya", "cesitleri", "tl", "kg", "cm",
+        "firma", "yil", "1 yil", "2 yil", "3 yil", "5 yil", "firma garantilidir"}
 ICINDE = ("itibaren", "stoklar", "pesin fiyat", "www.", "bimturkiye", "farkli renk", "farkli cesit", "karsilastir",
-          "kalitesini", "icerigini", "aktuel urun", "yil garanti", "garantili", "taksit", "satin al", "google play", "app store")
+          "kalitesini", "icerigini", "aktuel urun", "yil garanti", "yil firma", "firma garanti", "garantili", "taksit", "satin al", "google play", "app store")
 
 
 def sade(s):
@@ -49,10 +50,13 @@ def kodlar(ps):
                 else:
                     c = p.h / len(t); u, b = p.u + m.start() * c, p.u + m.end() * c
             x, y = (l + r) / 2, (u + b) / 2
-            k = next((k for k in kume if abs(k["x"] - x) < 12 and abs(k["y"] - y) < 12), None)
+            # Aynı geçişte iki ayrı kod okunduysa bunlar alt alta yazılmış iki koddur, aynı kodun iki okunuşu değil
+            yakin = [k for k in kume if abs(k["x"] - x) < 12 and abs(k["y"] - y) < 12 and k["gecis"].get(p.p, m.group()) == m.group()]
+            k = min(yakin, key=lambda k: (m.group() not in k["puan"], abs(k["x"] - x) + abs(k["y"] - y)), default=None)
             if not k:
-                k = {"x": x, "y": y, "puan": collections.Counter(), "oy": collections.Counter(), "yer": {}}
+                k = {"x": x, "y": y, "puan": collections.Counter(), "oy": collections.Counter(), "yer": {}, "gecis": {}}
                 kume.append(k)
+            k["gecis"][p.p] = m.group()
             k["puan"][m.group()] += p.g ** 3
             k["oy"][m.group()] += 1
             k["yer"].setdefault(m.group(), (l, u, r, b))
@@ -136,7 +140,7 @@ def benzer(a, b):
     return difflib.SequenceMatcher(None, a, b).ratio()
 
 
-def coz(veri, sozluk=None, resim=None):
+def coz(veri, sozluk=None, resim=None, uzak=170):
     cizgi = ayiricilar(resim) if resim is not None else []
     W, H = veri["w"], veri["h"]
     ps = [P(a) for a in veri["l"]]
@@ -181,7 +185,16 @@ def coz(veri, sozluk=None, resim=None):
             bol = any(min(x, gx) + 2 < c < max(x, gx) - 2 and o - 15 <= y <= q + 15 for c, o, q in cizgi)
             return (dx * dx + dy * dy) ** .5 + (120 if bol else 0)
         k["aday"] = sorted((uz(g), n) for n, g in enumerate(ana))[:4]
-        k["grup"] = k["aday"][0][1] if k["aday"] and k["aday"][0][0] < 170 else None
+        k["grup"] = k["aday"][0][1] if k["aday"] and k["aday"][0][0] < uzak else None
+        k["ust"] = k["grup"] is not None and b < ana[k["grup"]]["u"] + 4 and ortak(l, r, ana[k["grup"]]["l"], ana[k["grup"]]["r"]) > 0  # kod, düştüğü adın tam üstünde
+    # Kendi kodu olan ürünün hemen üstünde kalan kod, aslında üst sıradaki ürünün altındaki koddur
+    for k in ks:
+        if not k["ust"] or not any(q["grup"] == k["grup"] and not q["ust"] for q in ks):
+            continue
+        l, u, r, b = k["yer"]
+        ustteki = next((n for d, n in k["aday"][1:] if d < 115 and ana[n]["b"] < u and ana[n]["l"] - 15 < (l + r) / 2 < ana[n]["r"] + 15), None)
+        if ustteki is not None:
+            k["grup"], k["ust"] = ustteki, False
     # Kodsuz kalan ürün, birden çok kodu olan komşusundan kendine yakın kodu alır
     for n in range(len(ana)):
         if any(k["grup"] == n for k in ks):

@@ -72,7 +72,9 @@ class Duzelt:
             s.sonuc[a] = en[2]
         return s.yaz.get(s.sonuc[a])
 
-    def __call__(s, metin):
+    def __call__(s, metin, net=False):
+        """net: yazı net bir ekran görüntüsünden okundu; sözlükte olmayan kelime benzerine çevrilmez,
+        yalnız düşmüş harfi tamamlanır (Çamaır -> Çamaşır)."""
         cikti = []
         for k in re.sub(r"(?<=[^\W\d_]{3})(?=\d)", " ", metin).split():
             c = re.sub(r"^[^\w]+|[^\w.%+)]+$", "", k)
@@ -87,12 +89,16 @@ class Duzelt:
                 continue
             h = re.sub(r"[^\w'-]", "", c)
             y = s.kelime(h)
+            if net and y and sade(h) not in s.yaz:
+                i = iter(sade(y))
+                if len(sade(y)) <= len(sade(h)) or not all(x in i for x in sade(h)):
+                    y = None
             b = s.bol(sade(h)) if len(h) >= 9 and sade(h) not in s.yaz else None
             if b and len(b) > 1:
                 cikti += [s.yaz[i] for i in b]
             elif y:
                 cikti.append(y)
-            elif len(h) >= 4 and len(cikti) < 5:  # uzun adın sonundaki tanınmayan parçalar okuma hatasıdır
+            elif len(h) >= (3 if net else 4) and len(cikti) < (9 if net else 5):  # uzun adın sonundaki tanınmayan parçalar okuma hatasıdır
                 cikti.append(bas(h))
             elif sade(h) in ("ve", "ile", "el", "li", "lu", "su", "cay", "un", "tv", "wc", "led", "usb"):
                 cikti.append(bas(h) if sade(h) not in ("ve", "ile") else sade(h))
