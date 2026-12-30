@@ -8,7 +8,7 @@ self.addEventListener('activate', e => e.waitUntil(caches.keys()
 self.addEventListener('fetch', e => {
   const q = e.request, u = new URL(q.url);
   if (q.method !== 'GET') return;
-  if (u.origin === location.origin) e.respondWith(/\/(resim|afis)\/|\/etiket\/.*\.(onnx|txt)$/.test(u.pathname) ? once(q) : ag(q, u));
+  if (u.origin === location.origin) e.respondWith(/\/(resim|afis)\/|\/etiket\/.*\.(onnx|txt|wasm)$/.test(u.pathname) ? once(q) : ag(q, u));
   else if (u.href.startsWith('https://cdn.jsdelivr.net/npm/onnxruntime-web@')) e.respondWith(once(q));  // etiket okuyucu
 });
 async function once(q) {  // önce telefondaki kopya

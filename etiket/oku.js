@@ -4,15 +4,22 @@
 const ORT = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/';
 const K = 84, W = 768, H = 416, X0 = -.8, Y0 = -4.9;  // düzeltilmiş görüntü: QR kenarı K piksel, QR'ın sol üstü (0,0)
 const W0 = W, H0 = H, DW = 576, DH = 320;  // yazı arama bu boyda yapılır (telefonda hız için)
-let hazir = null;
+let hazir = null, bilgi = null;
 
 const betik = s => new Promise((ok, no) => { const e = document.createElement('script'); e.src = s; e.crossOrigin = 'anonymous'; e.onload = ok; e.onerror = () => { e.remove(); no(new Error(s)); }; document.head.append(e); });
-export function hazirla() {
+export function hazirla(b) {
+  if (b) bilgi = b;
   return hazir || (hazir = (async () => {
     if (!window.ort) await betik(ORT + 'ort.wasm.min.js');
-    ort.env.wasm.wasmPaths = ORT; ort.env.wasm.numThreads = 1; ort.env.logLevel = 'error';
+    ort.env.wasm.wasmPaths = ORT; ort.env.wasm.numThreads = 1; ort.env.wasm.proxy = true;  // okurken ekran ve kamera donmasın
+    ort.env.logLevel = 'error';
     const al = async a => { const r = await fetch(new URL(a, import.meta.url)); if (!r.ok) throw new Error(a); return r; };
-    const [d, r, h] = await Promise.all([al('det.onnx').then(x => x.arrayBuffer()), al('rec.onnx').then(x => x.arrayBuffer()), al('harf.txt').then(x => x.text())]);
+    const inen = [0, 0], BOY = 8.75e6, govde = async (a, i) => {  // inerken yüzde bildirir
+      const x = await al(a); if (!x.body) return x.arrayBuffer();
+      const o = x.body.getReader(), l = []; let n = 0; for (;;) { const { done, value } = await o.read(); if (done) break; l.push(value); n += value.length; inen[i] = n; if (bilgi) bilgi(Math.min(99, Math.round((inen[0] + inen[1]) / BOY * 100))); }
+      const t = new Uint8Array(n); let k = 0; for (const p of l) { t.set(p, k); k += p.length; } return t.buffer;
+    };
+    const [d, r, h] = await Promise.all([govde('det.onnx', 0), govde('rec.onnx', 1), al('harf.txt').then(x => x.text())]);
     const o = { executionProviders: ['wasm'], graphOptimizationLevel: 'all' };
     const det = await ort.InferenceSession.create(d, o), rec = await ort.InferenceSession.create(r, o);
     const harf = ['', ...h.replace(/\r/g, '').split('\n').filter((x, i, a) => i < a.length - 1 || x), ' '].map(turkce);
@@ -88,7 +95,8 @@ export function temiz(s) {  // bir satırın yazısı
     .replace(/[^A-ZÇĞİÖŞÜ0-9\s\u0001\u0002+&]/g, ' ').replace(/\u0001/g, ',').replace(/\u0002/g, '%').replace(/\s+/g, ' ').trim();
 }
 // satırlar: {yazi, guven, x0, x1, y, h} QR biriminde, yukarıdan aşağı
-export function suz(satirlar, duzelten = x => x) {
+export function suz(satirlar, duzelten = x => x) {  // duzelten null: ham yazı, gürültü elemesi yok
+  const ham = duzelten === null; if (ham) duzelten = x => x;
   let l = satirlar.map(s => ({ ...s, t: temiz(s.yazi) })).filter(s => s.guven >= .35 && s.t);
   // mağaza kodu (B227) ve altı ad değildir; gramaj satırı, yalnız rakam ve 2 harften kısa satır da
   const m = l.findIndex(s => /^[A-ZÇĞİÖŞÜ8]\s?[\dOISB]{3}$/.test(s.t) && s.y > -.75); if (m >= 0) l = l.slice(0, m);  // hemen QR'ın üstünde
@@ -100,7 +108,7 @@ export function suz(satirlar, duzelten = x => x) {
     let i = 0; const n = s.t.length;
     return s.t.split(' ').filter(k => {
       const x = s.x0 + (s.x1 - s.x0) * i / n; i += k.length + 1;
-      if (x > 4.4 && GURULTU.some(g => benzer(k, g) > .65)) return false;  // logo ve tarih sağda durur; solda "KODU", "SAAT" ürün adı olabilir
+      if (!ham && x > 4.4 && GURULTU.some(g => benzer(k, g) > .65)) return false;  // logo ve tarih sağda durur; solda "KODU", "SAAT" ürün adı olabilir
       return k.length > 1 || /\d/.test(k) || k === '&' || k === '+';
     }).map(duzelten).join(' ');
   }).filter(Boolean).join(' ').replace(/\s+/g, ' ').trim();

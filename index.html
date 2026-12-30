@@ -57,8 +57,8 @@ dialog.tamek{height:100vh;height:100dvh;max-height:none;border-radius:0;margin:0
 .gelalt{flex:none;display:flex;flex-direction:column;gap:10px;padding:12px 16px calc(env(safe-area-inset-bottom) + 14px)}
 .gelalt button{min-height:52px;border-radius:14px;font-weight:700;background:var(--alan)}
 .gelalt button[hidden]{display:none}.gelalt button:disabled{opacity:.45}.gelalt button:active{opacity:.75}
-#gelok,#kamok,#kamokut{display:flex;align-items:center;justify-content:center;gap:12px;min-height:76px;font-size:23px;background:#1b8a3c;color:#fff}#gelok svg,#kamok svg,#kamokut svg{width:32px;height:32px}
-#gelok.ariyor,#kamok.ariyor{background:#8a6400}
+#gelok{display:flex;align-items:center;justify-content:center;gap:12px;min-height:76px;font-size:23px;background:#1b8a3c;color:#fff}#gelok svg{width:32px;height:32px}
+#gelok.ariyor{background:#8a6400}
 .gelalt.yan{flex-direction:row}.gelalt.yan button{flex:1}#gelpay{flex:2!important;background:var(--kirmizi)!important;color:var(--ustu)}
 #gelnot{margin:2px 0 10px;color:var(--soluk);font-size:14.5px}
 #gellis{list-style:none;margin:0;padding:0}
@@ -66,26 +66,32 @@ dialog.tamek{height:100vh;height:100dvh;max-height:none;border-radius:0;margin:0
 #gellis .r{flex:0 0 58px;height:58px;border-radius:8px;overflow:hidden;background:#fff}#gellis img{width:100%;height:100%;object-fit:contain;display:block}
 #gellis .y{flex:1;min-width:0}#gellis .y b{display:block;font-size:15.5px;font-weight:600;line-height:1.25;overflow-wrap:anywhere}#gellis strong{font-size:21px;font-variant-numeric:tabular-nums}
 .gelx{flex:none;width:46px;height:46px;display:grid;place-items:center;border-radius:50%;background:var(--alan);color:var(--kirmizi)}.gelx svg{width:17px;height:17px}
-/* Kampanya listesi */
-#kamcer{position:absolute;left:50%;top:42%;width:min(92vw,460px);aspect-ratio:1.65;transform:translate(-50%,-50%);border:3px solid rgba(255,255,255,.85);border-radius:16px;box-shadow:0 0 0 2000px rgba(0,0,0,.35);transition:border-color .15s}#kamcer.ariyor{border-color:#ffd60a}
-#kamnot{position:absolute;left:16px;right:16px;bottom:18px;text-align:center;font-size:17px;font-weight:600;line-height:1.3;overflow-wrap:anywhere}
-.kamal{display:flex;gap:10px}.kamal label:first-child{flex:1;min-width:0}.kamal label:last-child{flex:0 0 104px}
-.kaml{display:block;color:var(--soluk);font-size:13.5px;margin-bottom:10px}.kaml input,.kaml textarea{display:block;width:100%;margin-top:4px;min-height:46px;padding:10px 12px;border:0;border-radius:12px;background:var(--alan);color:var(--yazi);font-family:inherit;font-size:16.5px;font-weight:600;line-height:1.3;resize:none}
-#kam{max-width:640px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 14px) 16px var(--alt)}
-.kambas{display:flex;align-items:center;gap:8px;margin:0 2px 12px}.kambas>div{flex:1;min-width:0}.kambas h1{font-size:22px;margin:0}.kambas span{color:var(--soluk);font-size:14.5px;font-variant-numeric:tabular-nums}
-#kam .kaml input{background:var(--kart)}
-#kamlis{background:var(--kart);border-radius:16px;padding:0 8px 0 14px!important}
-#kam .gelalt{position:sticky;bottom:calc(var(--alt) - 14px);margin:0 -16px -14px;padding:12px 16px 24px;background:var(--zemin)}#kam .gelalt .yan button{background:var(--kart)}
-.kaml input:focus-visible,.kaml textarea:focus-visible{outline:2px solid var(--kirmizi)}
-#kamtur{display:flex;gap:4px;padding:4px;border-radius:13px;background:var(--alan);margin-bottom:8px}#kamtur button{flex:1;min-height:42px;border-radius:10px;font-weight:600;font-size:15px;color:var(--soluk)}#kamtur .sec{background:var(--kart);color:var(--yazi);box-shadow:0 1px 3px rgba(0,0,0,.16)}
-#kamyeni{height:36px;padding:0 12px;border-radius:10px;background:var(--alan);font-size:13.5px;font-weight:600}#kamyeni[hidden]{display:none}
-#kamlis{list-style:none;margin:0;padding:0}#kamlis li{display:flex;align-items:center;gap:12px;border-top:1px solid var(--cizgi)}#kamlis li:first-child{border-top:0}
-#kamlis .y{flex:1;min-width:0;padding:10px 0;text-align:left}#kamlis .y>*{display:block}#kamlis .y>b{font-size:15.5px;font-weight:600;line-height:1.25;overflow-wrap:anywhere}#kamlis .kd{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}#kamlis .h,#kamlis .z{font-size:14.5px;color:var(--soluk);font-variant-numeric:tabular-nums}#kamlis .h b{color:var(--yazi)}#kamlis .z{color:var(--kirmizi);font-weight:600}
-#kambos{padding:34px 20px}#kamxls{flex:2!important;background:var(--kirmizi)!important;color:var(--ustu)}.gelalt .yan{display:flex;gap:10px}.gelalt .yan button{flex:1}
-#kamf{display:flex;flex-direction:column}#kfu{margin:0 0 10px;color:var(--uyari);font-weight:600;font-size:15px}#kfu:empty{display:none}#kfh{min-height:22px;margin:0 0 12px;font-weight:600;font-variant-numeric:tabular-nums}
-#kfe{align-self:flex-start;min-height:40px;margin:-2px 0 12px;padding:0 14px;border-radius:11px;background:var(--alan);font-weight:600;font-size:14.5px}#kfe[hidden]{display:none}
-.kamal.es label{flex:1!important}.kamad{display:flex;gap:6px;margin-top:4px}.kamad input{flex:1;min-width:0;margin:0!important;text-align:center;padding:10px 4px}.kamad button{flex:0 0 46px;height:46px;border-radius:12px;background:var(--alan);font-size:24px;font-weight:600}
-#kfok{min-height:54px;border-radius:14px;background:#1b8a3c;color:#fff;font-size:18px;font-weight:700}
+/* Kampanya: KampanyaBim ekranının aynısı */
+#kam{max-width:640px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 8px) 16px calc(var(--alt) + 24px)}
+#kamkam{height:220px;margin:0 -8px 8px;border-radius:16px;box-shadow:0 4px 12px rgba(0,0,0,.28);background:#0b0b0d;scroll-margin-top:calc(env(safe-area-inset-top) + 8px);isolation:isolate}
+#kamcer{position:absolute;inset:4% 3% 17%;border-radius:8px;box-shadow:0 0 0 400px rgba(0,0,0,.6);border:2px dashed currentColor;color:#ffd600;pointer-events:none}
+#kamkam.ad #kamcer,#kamkam.tamam #kamcer,#kamkam.ad #kamnot,#kamkam.tamam #kamnot{color:#00e676}
+#kamcer i{position:absolute;width:26px;height:26px;border:0 solid currentColor}#kamcer i:nth-child(1){left:-3px;top:-3px;border-width:4px 0 0 4px;border-top-left-radius:9px}#kamcer i:nth-child(2){right:-3px;top:-3px;border-width:4px 4px 0 0;border-top-right-radius:9px}#kamcer i:nth-child(3){left:-3px;bottom:-3px;border-width:0 0 4px 4px;border-bottom-left-radius:9px}#kamcer i:nth-child(4){right:-3px;bottom:-3px;border-width:0 4px 4px 0;border-bottom-right-radius:9px}
+#kamcer::before,#kamcer::after{content:"";position:absolute;left:50%;top:50%;background:rgba(255,255,255,.67);transform:translate(-50%,-50%)}#kamcer::before{width:28px;height:2px}#kamcer::after{width:2px;height:28px}
+#kamkam.ara #kamcer{animation:kmara .7s ease-in-out infinite alternate}@keyframes kmara{to{border-color:#fff}}
+#kamnot{position:absolute;left:8px;right:8px;bottom:9px;text-align:center;font-size:14.5px;font-weight:700;color:#ffd600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.kmg{margin:0 0 10px;text-align:center;font-size:12px;font-weight:300;color:var(--soluk)}
+.kmy{display:flex;gap:8px}.kmy>:first-child{flex:2}.kmy>:last-child{flex:1}.kmy.es>*{flex:1!important}
+.kmf{position:relative;display:block;min-width:0;margin-bottom:10px}
+.kmf input,.kmf textarea{display:block;width:100%;min-height:42px;padding:9px 10px;border:1px solid #8a8a92;border-radius:4px;background:transparent;color:var(--yazi);font-family:inherit;font-size:16px;line-height:1.3;resize:none;-webkit-appearance:none;appearance:none}
+.kmf span{position:absolute;left:7px;top:10px;padding:0 4px;background:var(--zemin);color:var(--soluk);font-size:16px;line-height:1.3;pointer-events:none;transform-origin:0 0;transition:transform .12s}
+.kmf :focus+span,.kmf :not(:placeholder-shown)+span{transform:translateY(-18px) scale(.75)}
+.kmf :focus{outline:0;border:2px solid #1e88e5;padding:8px 9px}.kmf :focus+span{color:#1976d2}
+.kmc{display:flex;margin:0 0 6px}.kmc label{flex:1;display:flex;align-items:center;gap:9px;min-height:40px;font-weight:700;font-size:14.5px}.kmc .kir{color:#e53935}.kmc input{width:20px;height:20px;margin:0;accent-color:#1976d2}
+#kamxls,#kamonc{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;color:#fff;font-weight:600;font-size:14.5px;letter-spacing:.4px}
+#kamxls{position:relative;height:48px;border-radius:24px;background:#0288d1}#kamxls svg{position:absolute;left:20px;width:22px;height:22px}#kamonc{height:40px;margin-top:6px;border-radius:20px;background:#607d8b}#kamxls:active,#kamonc:active{opacity:.8}
+#kamsay{display:block;margin:4px auto 0;min-height:44px;padding:0 16px;font-weight:700;font-size:14.5px}#kamsay:disabled{color:inherit;opacity:1}#kamsay:not(:disabled){text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--soluk)}
+#kamyuz{position:fixed;z-index:4;right:max(16px,calc(50vw - 304px));top:46%;display:grid;gap:14px;touch-action:none}#kamyuz button{width:56px;height:56px;display:grid;place-items:center;border-radius:50%;color:#fff;background:#fb8c00;box-shadow:0 4px 10px rgba(0,0,0,.35)}#kamyuz svg{width:27px;height:27px;pointer-events:none}#kamyuz #kamekle{background:#00b84a}#kamyuz button:active{filter:brightness(.88)}
+#kamtara.ariyor{animation:kmtara .7s ease-in-out infinite alternate}@keyframes kmtara{to{box-shadow:0 4px 10px rgba(0,0,0,.35),0 0 0 9px rgba(251,140,0,.35)}}
+@media (prefers-reduced-motion:reduce){#kamtara.ariyor,#kamkam.ara #kamcer{animation:none}}
+.kamul{list-style:none;margin:0;padding:0}.kamul li{display:flex;align-items:center;gap:10px;border-top:1px solid var(--cizgi)}.kamul li:first-child{border-top:0}
+.kamul .y{flex:1;min-width:0;padding:10px 0;text-align:left}.kamul .y>*{display:block}.kamul .y>b{font-size:15px;font-weight:600;line-height:1.25;overflow-wrap:anywhere}.kamul .kd{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}.kamul .h{font-size:14px;color:var(--soluk);font-variant-numeric:tabular-nums}.kamul .h b{display:inline;color:var(--yazi)}
+.gor,.sil{flex:none;min-width:58px;height:40px;padding:0 10px;border-radius:20px;background:#0288d1;color:#fff;font-weight:700;font-size:13px}.sil{background:#e53935}#kamdosb{margin:0;padding:26px 0;text-align:center;color:var(--soluk)}#kamdosb[hidden]{display:none}
 /* Meyve sebze kodları */
 #mey{max-width:640px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 14px) 16px calc(var(--alt) + 24px)}
 #mey h1{font-size:22px;margin:0 2px 10px}
@@ -396,20 +402,22 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
 <dialog id="gel3" class="tamek" aria-labelledby="gel3b"><div class="gelic"><div class="bas"><div><h2 id="gel3b">Gelmeyenler</h2><span id="gel3s" role="status"></span></div><button class="kapat" type="button" aria-label="Kapat"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></span></button></div>
 <div class="ici"><p id="gelnot">Gelmiş ama sepete konmamış ürünü çarpıya basıp sil.</p><ul id="gellis"></ul><div class="bos" id="gelbos" hidden><b>Gelmeyen yok</b>Listedeki ürünlerin hepsi tamam.</div></div>
 <div class="gelalt yan"><button id="gelgeri" type="button" hidden>Geri al</button><button id="gelpay" type="button">Resim olarak paylaş</button></div></div></dialog>
-<dialog id="kam2" class="tamek" aria-labelledby="kam2b"><div class="gelic"><div class="bas"><div><h2 id="kam2b">Etiket okut</h2></div><button class="kapat" type="button" aria-label="Kapat"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></span></button></div>
-<div id="kamkam"><video id="kamvid" playsinline muted autoplay></video><div id="kamcer"></div><div id="kamnot" role="status"></div><div id="kamizin" hidden><b>Kamera açılamadı</b><span>Etiketi okumak için kameraya izin ver.</span><button id="kamizinb" type="button">Yeniden dene</button></div></div>
-<div class="gelalt"><button id="kamok" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.500 8V5a1.500 1.500 0 0 1 1.500-1.500h3M16 3.500h3A1.500 1.500 0 0 1 20.500 5v3M20.500 16v3a1.500 1.500 0 0 1-1.500 1.500h-3M8 20.500H5A1.500 1.500 0 0 1 3.500 19v-3"/><path d="M8 8h3v3H8zM13.500 8H16v3M8 13.500h3V16M14 14v2h2"/></svg><b>Okut</b></button></div></div></dialog>
-<dialog id="kam3" aria-labelledby="kam3b"><div class="bas"><h2 id="kam3b"></h2><button class="kapat" type="button" aria-label="Kapat"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></span></button></div><div class="ici"><form id="kamf" novalidate><p id="kfu" role="status"></p>
-<label class="kaml">Ürün adı<textarea id="kfa" rows="2" maxlength="90"></textarea></label><button id="kfe" type="button">Adı yeniden oku</button>
-<label class="kaml">Ürün kodu<input id="kfk" inputmode="numeric" autocomplete="off" maxlength="9"></label>
-<div class="kamal es"><label class="kaml">Satış fiyatı<input id="kff" inputmode="decimal" autocomplete="off" maxlength="10"></label><div class="kaml" style="flex:1.5"><label for="kfn">Adet</label><div class="kamad"><button id="kfeksi" type="button" aria-label="Azalt">−</button><input id="kfn" inputmode="numeric" autocomplete="off" maxlength="4"><button id="kfarti" type="button" aria-label="Artır">+</button></div></div></div>
-<p id="kfh" role="status"></p><button id="kfok" type="submit"></button></form></div></dialog>
+<dialog id="kam3" aria-labelledby="kam3b"><div class="bas"><h2 id="kam3b">Listedeki ürünler</h2><button class="kapat" type="button" aria-label="Kapat"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></span></button></div><div class="ici"><ul id="kamlis" class="kamul"></ul></div></dialog>
+<dialog id="kam4" aria-labelledby="kam4b"><div class="bas"><h2 id="kam4b">📂 Önceki Dosyalar</h2><button class="kapat" type="button" aria-label="Kapat"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></span></button></div><div class="ici"><ul id="kamdos" class="kamul"></ul><p id="kamdosb">Henüz kaydedilmiş dosya yok.</p></div></dialog>
 <button id="mik" type="button" aria-label="Sesle ara" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="2.5" width="7" height="12" rx="3.5"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5"/></svg></button>
-<section class="sayfa" id="kam" aria-labelledby="kam1b"><div class="kambas"><div><h1 id="kam1b">Kampanya listesi</h1><span id="kamsay" role="status"></span></div><button id="kamyeni" type="button" hidden>Yeni liste</button></div>
-<div class="kamal"><label class="kaml">Mağaza adı<input id="kamad" autocomplete="off" maxlength="40"></label><label class="kaml">Mağaza kodu<input id="kammk" autocomplete="off" maxlength="8"></label></div>
-<div id="kamtur" role="group" aria-label="İndirim"><button id="kamn" type="button">Normal, %20</button><button id="kams" type="button">Spot, %30</button></div>
-<ul id="kamlis"></ul><div class="bos" id="kambos"><b>Liste boş</b>Etiketi okut, kod ve fiyat kendiliğinden gelir.</div>
-<div class="gelalt"><button id="kamokut" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.500 8V5a1.500 1.500 0 0 1 1.500-1.500h3M16 3.500h3A1.500 1.500 0 0 1 20.500 5v3M20.500 16v3a1.500 1.500 0 0 1-1.500 1.500h-3M8 20.500H5A1.500 1.500 0 0 1 3.500 19v-3"/><path d="M8 8h3v3H8zM13.500 8H16v3M8 13.500h3V16M14 14v2h2"/></svg><b>Etiket okut</b></button><div class="yan"><button id="kamgeri" type="button" hidden>Geri al</button><button id="kamekle" type="button">Elle ekle</button><button id="kamxls" type="button">Excel paylaş</button></div></div></section>
+<section class="sayfa" id="kam" aria-label="Kampanya listesi">
+<div id="kamkam"><video id="kamvid" playsinline muted autoplay></video><div id="kamcer"><i></i><i></i><i></i><i></i></div><div id="kamnot" role="status"></div><div id="kamizin" hidden><b>Kamera açılamadı</b><span>Etiketi okumak için kameraya izin ver.</span><button id="kamizinb" type="button">Yeniden dene</button></div></div>
+<p class="kmg">Geliştirici: Mehmet ARI</p>
+<div class="kmy"><label class="kmf"><input id="kamad" placeholder=" " autocomplete="off" maxlength="40"><span>Mağaza Adı</span></label><label class="kmf"><input id="kammk" placeholder=" " autocomplete="off" maxlength="8"><span>M. Kodu</span></label></div>
+<label class="kmf"><input id="kfk" placeholder=" " autocomplete="off" inputmode="numeric" maxlength="9"><span>Ürün Kodu</span></label>
+<label class="kmf"><textarea id="kfa" rows="2" placeholder=" " maxlength="90"></textarea><span>Ürün Adı</span></label>
+<div class="kmy es"><label class="kmf"><input id="kff" placeholder=" " autocomplete="off" inputmode="decimal" maxlength="10"><span>Satış Fiyatı</span></label><label class="kmf"><input id="kfn" placeholder=" " autocomplete="off" inputmode="numeric" maxlength="4" value="1"><span>Adet</span></label></div>
+<div class="kmc"><label><input type="checkbox" id="kamspot">Spot Kampanyası</label><label class="kir"><input type="checkbox" id="kamham">AI Devre Dışı</label></div>
+<button id="kamxls" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h12l4 4v12H4zM8 4v5h7V4M7.500 20v-6h9v6"/></svg>EXCEL OLARAK KAYDET</button>
+<button id="kamonc" type="button">📂&nbsp; ÖNCEKİ DOSYALAR</button>
+<button id="kamsay" type="button">LİSTEDE 0 ÜRÜN VAR</button>
+<div id="kamyuz"><button id="kamtara" type="button" aria-label="Etiketi okut"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 4 7.600 6H4.500A1.500 1.500 0 0 0 3 7.500v11A1.500 1.500 0 0 0 4.500 20h15a1.500 1.500 0 0 0 1.500-1.500v-11A1.500 1.500 0 0 0 19.500 6h-3.100L15 4zm3 4.500a4.500 4.500 0 1 1 0 9 4.500 4.500 0 0 1 0-9m0 1.900a2.600 2.600 0 1 0 0 5.200 2.600 2.600 0 0 0 0-5.200"/></svg></button><button id="kamekle" type="button" aria-label="Listeye ekle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+</section>
 <section class="sayfa" id="ayar" aria-labelledby="ab1"><h1 id="ab1">Ayarlar</h1>
 <div class="grup"><h2>Görünüm</h2><div class="sat2"><span>Tema</span><div class="secim" id="tema"><button type="button" data-t="acik">Açık</button><button type="button" data-t="koyu">Koyu</button></div></div></div>
 <div class="grup"><h2>Sesli arama</h2>
@@ -699,7 +707,7 @@ function sekme(s){
   if(o==='kod')kodY=scrollY;
   document.body.dataset.sekme=s;
   for(const b of document.querySelectorAll('.tus'))b.dataset.s===s?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');
-  if(s==='ayar')ayarCiz();if(s==='bil'&&window.blCiz)blCiz();if(s==='hak')hakCiz();if(s==='kam')kmAc();
+  if(s==='ayar')ayarCiz();if(s==='bil'&&window.blCiz)blCiz();if(s==='hak')hakCiz();if(s==='kam')kmAc();else if(o==='kam')kmKapan();
   for(const m of TR)m.content=s==='hak'?'#4d0a58':m.dataset.ilk;
   scrollTo(0,s==='kod'?kodY:0);if(s==='kod')mikKoy(mx,my);
 }
@@ -808,6 +816,6 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now(
 </script>
 <!-- <script src="bilanco.js?v=6"></script> -->
 <script src="gelmeyen.js?v=1"></script>
-<script src="kampanya.js?v=2"></script>
+<script src="kampanya.js?v=3"></script>
 </body>
 </html>
