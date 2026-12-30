@@ -25,7 +25,7 @@ function kmCiz(){
     b.onclick=()=>{kmSil=[i,u];kmO.l.splice(i,1);kmYaz();kmCiz()};
     r.append(y,b);return r}));
 }
-function kmAc(){$('kamad').value=kmO.ad;$('kammk').value=kmO.mk;kmSil=null;kmCiz();ac($('kam1'))}
+function kmAc(){$('kamad').value=kmO.ad;$('kammk').value=kmO.mk;kmSil=null;kmCiz()}
 
 // 2. Kamera
 async function kmKamera(){
@@ -186,7 +186,7 @@ async function kmPaylas(){
   const a=el('a');a.href=URL.createObjectURL(b);a.download=ad;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000);bildir('Excel indirildi');
 }
 
-$('kamac').onclick=kmAc;$('kamok').onclick=kmOkut;$('kamizinb').onclick=kmKamera;$('kamxls').onclick=kmPaylas;$('kamf').onsubmit=kmKaydet;$('kfe').onclick=kmAdYeniden;
+$('kamok').onclick=kmOkut;$('kamizinb').onclick=kmKamera;$('kamxls').onclick=kmPaylas;$('kamf').onsubmit=kmKaydet;$('kfe').onclick=kmAdYeniden;
 $('kamad').oninput=e=>{kmO.ad=kmBuyuk(e.target.value);kmYaz()};$('kammk').oninput=e=>{kmO.mk=kmBuyuk(e.target.value);kmYaz()};
 $('kamn').onclick=()=>{kmO.spot=false;kmYaz();kmCiz()};$('kams').onclick=()=>{kmO.spot=true;kmYaz();kmCiz()};
 $('kamekle').onclick=()=>kmForm({},-1);

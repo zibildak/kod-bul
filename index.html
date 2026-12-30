@@ -19,11 +19,11 @@
 :root[data-tema=acik]{color-scheme:light}
 :root{--alt:calc(env(safe-area-inset-bottom) + 84px)}
 /* Alt sekme çubuğu: eski Nokia 3310 tuş takımı görünümünde */
-#sekmeler{position:fixed;z-index:3;left:0;right:0;bottom:0;padding:9px 12px calc(env(safe-area-inset-bottom) + 9px);background:#131d35 linear-gradient(180deg,#2b3d63 0,#1b2846 42px,#131d35 76px);border-top:1px solid #3c5282;box-shadow:0 -4px 14px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.12)}
-#sekmeler .ic{display:flex;align-items:center;justify-content:space-between;gap:5px}
-.tus{height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:clamp(11px,3.2vw,12.5px);font-weight:700;color:#2c3445;background:radial-gradient(120% 90% at 50% 18%,#f4f7fb 0%,#d3dbe6 48%,#aab5c5 100%);box-shadow:0 3px 0 #6c7890,0 5px 9px rgba(0,0,0,.45),inset 0 1px 1px #fff,inset 0 -3px 5px rgba(60,72,96,.35);transition:transform .08s,box-shadow .08s}
+#sekmeler{position:fixed;z-index:3;left:0;right:0;bottom:0;padding:9px 8px calc(env(safe-area-inset-bottom) + 9px);background:#131d35 linear-gradient(180deg,#2b3d63 0,#1b2846 42px,#131d35 76px);border-top:1px solid #3c5282;box-shadow:0 -4px 14px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.12)}
+#sekmeler .ic{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.tus{height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:clamp(9.5px,2.95vw,12.5px);font-weight:700;color:#2c3445;background:radial-gradient(120% 90% at 50% 18%,#f4f7fb 0%,#d3dbe6 48%,#aab5c5 100%);box-shadow:0 3px 0 #6c7890,0 5px 9px rgba(0,0,0,.45),inset 0 1px 1px #fff,inset 0 -3px 5px rgba(60,72,96,.35);transition:transform .08s,box-shadow .08s}
 .tus svg{width:21px;height:21px}
-.tus.y{flex:0 0 21.5%;border-radius:50%/46%}
+.tus.y{flex:0 0 19.5%;border-radius:50%/46%}
 .tus.y:first-child{transform:rotate(-7deg)}
 .tus.y:last-child{transform:rotate(7deg)}
 .tus.n{flex:1;min-width:0;height:58px;border-radius:50% 50% 50% 50%/34% 34% 66% 66%;padding:4px 0 6px}
@@ -32,7 +32,7 @@
 .tus.y:first-child:active{transform:rotate(-7deg) translateY(2px)}.tus.y:last-child:active{transform:rotate(7deg) translateY(2px)}.tus.n:active{transform:translateY(2px)}
 body:not([data-sekme=kod]) header,body:not([data-sekme=kod]) main,body:not([data-sekme=kod]) #mik{display:none!important}
 .sayfa{display:none}
-body[data-sekme=ayar] #ayar,body[data-sekme=hak] #hak,body[data-sekme=bil] #bil,body[data-sekme=har] #har,body[data-sekme=mey] #mey{display:block}
+body[data-sekme=ayar] #ayar,body[data-sekme=kam] #kam,body[data-sekme=hak] #hak,body[data-sekme=bil] #bil,body[data-sekme=har] #har,body[data-sekme=mey] #mey{display:block}
 /* Gelmeyeni bul */
 .ozk{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:8px 14px;margin-bottom:12px;border-radius:16px;background:var(--kart);text-align:left}
 .ozk:active{opacity:.7}
@@ -71,7 +71,11 @@ dialog.tamek{height:100vh;height:100dvh;max-height:none;border-radius:0;margin:0
 #kamnot{position:absolute;left:16px;right:16px;bottom:18px;text-align:center;font-size:17px;font-weight:600;line-height:1.3;overflow-wrap:anywhere}
 .kamal{display:flex;gap:10px}.kamal label:first-child{flex:1;min-width:0}.kamal label:last-child{flex:0 0 104px}
 .kaml{display:block;color:var(--soluk);font-size:13.5px;margin-bottom:10px}.kaml input,.kaml textarea{display:block;width:100%;margin-top:4px;min-height:46px;padding:10px 12px;border:0;border-radius:12px;background:var(--alan);color:var(--yazi);font-family:inherit;font-size:16.5px;font-weight:600;line-height:1.3;resize:none}
-#kam1 .ici{flex:1}
+#kam{max-width:640px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 14px) 16px var(--alt)}
+.kambas{display:flex;align-items:center;gap:8px;margin:0 2px 12px}.kambas>div{flex:1;min-width:0}.kambas h1{font-size:22px;margin:0}.kambas span{color:var(--soluk);font-size:14.5px;font-variant-numeric:tabular-nums}
+#kam .kaml input{background:var(--kart)}
+#kamlis{background:var(--kart);border-radius:16px;padding:0 8px 0 14px!important}
+#kam .gelalt{position:sticky;bottom:calc(var(--alt) - 14px);margin:0 -16px -14px;padding:12px 16px 24px;background:var(--zemin)}#kam .gelalt .yan button{background:var(--kart)}
 .kaml input:focus-visible,.kaml textarea:focus-visible{outline:2px solid var(--kirmizi)}
 #kamtur{display:flex;gap:4px;padding:4px;border-radius:13px;background:var(--alan);margin-bottom:8px}#kamtur button{flex:1;min-height:42px;border-radius:10px;font-weight:600;font-size:15px;color:var(--soluk)}#kamtur .sec{background:var(--kart);color:var(--yazi);box-shadow:0 1px 3px rgba(0,0,0,.16)}
 #kamyeni{height:36px;padding:0 12px;border-radius:10px;background:var(--alan);font-size:13.5px;font-weight:600}#kamyeni[hidden]{display:none}
@@ -260,16 +264,17 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 button:focus-visible,input:focus-visible{outline:3px solid #4a90e2;outline-offset:2px}
 .ic{max-width:640px;margin:0 auto}
 header{position:sticky;top:0;z-index:2;background:var(--kart);border-bottom:1px solid var(--cizgi);padding-top:env(safe-area-inset-top)}
-.ust{display:flex;align-items:center;gap:12px;padding:10px 16px 8px}
-.ust img{height:34px;width:auto;display:block}
-.ust h1{font-size:19px;line-height:1.15;margin:0;font-weight:700}
+.ust{display:flex;align-items:center;gap:9px;padding:10px 16px 8px}
+#cark{flex:none;width:40px;height:44px;margin:-5px -4px -5px -8px;display:grid;place-items:center;color:var(--soluk)}#cark svg{width:25px;height:25px}#cark:active{opacity:.6}
+.ust img{height:29px;width:auto;display:block}
+.ust h1{white-space:nowrap;font-size:clamp(16px,5vw,19px);line-height:1.15;margin:0;font-weight:700}
 .bsl{flex:1;min-width:0}
 .sat{display:flex;align-items:center;justify-content:space-between;gap:8px}
-#say{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+#say{display:flex;align-items:center;gap:clamp(4px,1.8vw,7px);font-size:clamp(11px,3.4vw,13px);font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
 #say[hidden]{display:none}
 #say i{width:9px;height:9px;border-radius:50%;background:#1fe05a;box-shadow:0 0 4px #1fe05a,0 0 10px #1fe05a;animation:neon 1.8s ease-in-out infinite alternate}
 @keyframes neon{to{box-shadow:0 0 2px #1fe05a,0 0 4px #1fe05a}}
-.ust p{margin:1px 0 0;font-size:12px;color:var(--soluk)}
+.ust p{margin:1px 0 0;font-size:clamp(10px,3.05vw,12px);letter-spacing:-.1px;color:var(--soluk)}
 .arama{display:flex;gap:8px;margin:0 16px}
 .kutu{position:relative;flex:1;min-width:0}
 .kutu>svg{position:absolute;left:13px;top:13px;width:20px;height:20px;color:var(--soluk);pointer-events:none}
@@ -366,7 +371,7 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
 </head>
 <body data-sekme="kod">
 <header><div class="ic">
-<div class="ust"><img src="logo.svg" alt="BİM" width="71" height="34"><div class="bsl"><div class="sat"><h1>Kod Bul</h1><span id="say" hidden><i></i><span id="sayi"></span></span></div><p>Çalışan yapımı, resmî BİM uygulaması değildir</p></div></div>
+<div class="ust"><button id="cark" type="button" aria-label="Ayarlar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><img src="logo.svg" alt="BİM" width="71" height="34"><div class="bsl"><div class="sat"><h1>Kod Bul</h1><span id="say" hidden><i></i><span id="sayi"></span></span></div><p>Çalışan yapımı, resmî BİM uygulaması değildir</p></div></div>
 <div class="arama"><div class="kutu">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
 <input id="ara" type="search" placeholder="Ürün adı veya kod" aria-label="Ürün adı veya kod" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search">
@@ -375,7 +380,7 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
 </div>
 <div class="serit"><button class="g" id="tsec" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 2.8V7M16 2.8V7"/></svg>Tarih</button><div id="gunler" role="group" aria-label="Afiş tarihi"></div></div>
 </div></header>
-<main><button id="gelac" class="ozk" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.500 8V5a1.500 1.500 0 0 1 1.500-1.500h3M16 3.500h3A1.500 1.500 0 0 1 20.500 5v3M20.500 16v3a1.500 1.500 0 0 1-1.500 1.500h-3M8 20.500H5A1.500 1.500 0 0 1 3.500 19v-3"/><path d="M8 8h3v3H8zM13.500 8H16v3M8 13.500h3V16M14 14v2h2"/></svg><span><b>Gelmeyeni bul</b><small>Etiketleri okut, sepete gelmeyeni çıkarsın</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button><button id="kamac" class="ozk" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.600 3.500H19a1.500 1.500 0 0 1 1.500 1.500v6.400a2 2 0 0 1-.6 1.400l-7 7a2 2 0 0 1-2.800 0l-5.900-5.900a2 2 0 0 1 0-2.800l7-7a2 2 0 0 1 1.400-.6Z"/><path d="M16.300 7.700v.01M9 12.500l3 3"/></svg><span><b>Kampanya listesi</b><small>Etiketi okut, indirimi hesaplasın, Excel yapsın</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button><div id="bilgi" role="status">Kodlar yükleniyor…</div><div id="liste"><div class="y0"></div><div class="y0"></div><div class="y0"></div><div class="y0"></div></div><div id="dip"></div></main>
+<main><button id="gelac" class="ozk" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.500 8V5a1.500 1.500 0 0 1 1.500-1.500h3M16 3.500h3A1.500 1.500 0 0 1 20.500 5v3M20.500 16v3a1.500 1.500 0 0 1-1.500 1.500h-3M8 20.500H5A1.500 1.500 0 0 1 3.500 19v-3"/><path d="M8 8h3v3H8zM13.500 8H16v3M8 13.500h3V16M14 14v2h2"/></svg><span><b>Gelmeyeni bul</b><small>Etiketleri okut, sepete gelmeyeni çıkarsın</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button><div id="bilgi" role="status">Kodlar yükleniyor…</div><div id="liste"><div class="y0"></div><div class="y0"></div><div class="y0"></div><div class="y0"></div></div><div id="dip"></div></main>
 <dialog id="tarihler" aria-labelledby="tb"><div class="bas"><h2 id="tb">Afiş tarihi seç</h2><button class="kapat" type="button" aria-label="Kapat"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></span></button></div><div class="ici" id="aylar"></div></dialog>
 <dialog id="urun" aria-labelledby="ba"><div class="bas"><div class="kod" id="bk"></div><div class="sag"><button id="fav" type="button" aria-pressed="false" aria-label="Favorilere ekle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"/></svg></button><button class="kapat" type="button" aria-label="Kapat"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></span></button></div></div><div class="ici"><div class="ad" id="ba"></div><div class="s" id="bs"></div><button id="bb" type="button"><img id="bi" alt="Ürünün afişteki yeri"><span id="bh"></span></button><p id="bt"></p></div></dialog>
 <dialog id="buyuk" aria-label="Afişin tamamı"><div class="bas"><div id="yk"><b></b><span></span></div><button class="kapat" type="button" aria-label="Kapat"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></span></button></div><div id="sahne"><div id="kagit"><img alt="" draggable="false"><div id="cer" hidden></div></div><div id="sy"></div></div></dialog>
@@ -391,11 +396,6 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
 <dialog id="gel3" class="tamek" aria-labelledby="gel3b"><div class="gelic"><div class="bas"><div><h2 id="gel3b">Gelmeyenler</h2><span id="gel3s" role="status"></span></div><button class="kapat" type="button" aria-label="Kapat"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></span></button></div>
 <div class="ici"><p id="gelnot">Gelmiş ama sepete konmamış ürünü çarpıya basıp sil.</p><ul id="gellis"></ul><div class="bos" id="gelbos" hidden><b>Gelmeyen yok</b>Listedeki ürünlerin hepsi tamam.</div></div>
 <div class="gelalt yan"><button id="gelgeri" type="button" hidden>Geri al</button><button id="gelpay" type="button">Resim olarak paylaş</button></div></div></dialog>
-<dialog id="kam1" class="tamek" aria-labelledby="kam1b"><div class="gelic"><div class="bas"><div><h2 id="kam1b">Kampanya listesi</h2><span id="kamsay" role="status"></span></div><button id="kamyeni" type="button" hidden>Yeni liste</button><button class="kapat" type="button" aria-label="Kapat"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></span></button></div>
-<div class="ici"><div class="kamal"><label class="kaml">Mağaza adı<input id="kamad" autocomplete="off" maxlength="40"></label><label class="kaml">Mağaza kodu<input id="kammk" autocomplete="off" maxlength="8"></label></div>
-<div id="kamtur" role="group" aria-label="İndirim"><button id="kamn" type="button">Normal, %20</button><button id="kams" type="button">Spot, %30</button></div>
-<ul id="kamlis"></ul><div class="bos" id="kambos"><b>Liste boş</b>Etiketi okut, kod ve fiyat kendiliğinden gelir.</div></div>
-<div class="gelalt"><button id="kamokut" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.500 8V5a1.500 1.500 0 0 1 1.500-1.500h3M16 3.500h3A1.500 1.500 0 0 1 20.500 5v3M20.500 16v3a1.500 1.500 0 0 1-1.500 1.500h-3M8 20.500H5A1.500 1.500 0 0 1 3.500 19v-3"/><path d="M8 8h3v3H8zM13.500 8H16v3M8 13.500h3V16M14 14v2h2"/></svg><b>Etiket okut</b></button><div class="yan"><button id="kamgeri" type="button" hidden>Geri al</button><button id="kamekle" type="button">Elle ekle</button><button id="kamxls" type="button">Excel paylaş</button></div></div></div></dialog>
 <dialog id="kam2" class="tamek" aria-labelledby="kam2b"><div class="gelic"><div class="bas"><div><h2 id="kam2b">Etiket okut</h2></div><button class="kapat" type="button" aria-label="Kapat"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></span></button></div>
 <div id="kamkam"><video id="kamvid" playsinline muted autoplay></video><div id="kamcer"></div><div id="kamnot" role="status"></div><div id="kamizin" hidden><b>Kamera açılamadı</b><span>Etiketi okumak için kameraya izin ver.</span><button id="kamizinb" type="button">Yeniden dene</button></div></div>
 <div class="gelalt"><button id="kamok" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.500 8V5a1.500 1.500 0 0 1 1.500-1.500h3M16 3.500h3A1.500 1.500 0 0 1 20.500 5v3M20.500 16v3a1.500 1.500 0 0 1-1.500 1.500h-3M8 20.500H5A1.500 1.500 0 0 1 3.500 19v-3"/><path d="M8 8h3v3H8zM13.500 8H16v3M8 13.500h3V16M14 14v2h2"/></svg><b>Okut</b></button></div></div></dialog>
@@ -405,6 +405,11 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
 <div class="kamal es"><label class="kaml">Satış fiyatı<input id="kff" inputmode="decimal" autocomplete="off" maxlength="10"></label><div class="kaml" style="flex:1.5"><label for="kfn">Adet</label><div class="kamad"><button id="kfeksi" type="button" aria-label="Azalt">−</button><input id="kfn" inputmode="numeric" autocomplete="off" maxlength="4"><button id="kfarti" type="button" aria-label="Artır">+</button></div></div></div>
 <p id="kfh" role="status"></p><button id="kfok" type="submit"></button></form></div></dialog>
 <button id="mik" type="button" aria-label="Sesle ara" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="2.5" width="7" height="12" rx="3.5"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5"/></svg></button>
+<section class="sayfa" id="kam" aria-labelledby="kam1b"><div class="kambas"><div><h1 id="kam1b">Kampanya listesi</h1><span id="kamsay" role="status"></span></div><button id="kamyeni" type="button" hidden>Yeni liste</button></div>
+<div class="kamal"><label class="kaml">Mağaza adı<input id="kamad" autocomplete="off" maxlength="40"></label><label class="kaml">Mağaza kodu<input id="kammk" autocomplete="off" maxlength="8"></label></div>
+<div id="kamtur" role="group" aria-label="İndirim"><button id="kamn" type="button">Normal, %20</button><button id="kams" type="button">Spot, %30</button></div>
+<ul id="kamlis"></ul><div class="bos" id="kambos"><b>Liste boş</b>Etiketi okut, kod ve fiyat kendiliğinden gelir.</div>
+<div class="gelalt"><button id="kamokut" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.500 8V5a1.500 1.500 0 0 1 1.500-1.500h3M16 3.500h3A1.500 1.500 0 0 1 20.500 5v3M20.500 16v3a1.500 1.500 0 0 1-1.500 1.500h-3M8 20.500H5A1.500 1.500 0 0 1 3.500 19v-3"/><path d="M8 8h3v3H8zM13.500 8H16v3M8 13.500h3V16M14 14v2h2"/></svg><b>Etiket okut</b></button><div class="yan"><button id="kamgeri" type="button" hidden>Geri al</button><button id="kamekle" type="button">Elle ekle</button><button id="kamxls" type="button">Excel paylaş</button></div></div></section>
 <section class="sayfa" id="ayar" aria-labelledby="ab1"><h1 id="ab1">Ayarlar</h1>
 <div class="grup"><h2>Görünüm</h2><div class="sat2"><span>Tema</span><div class="secim" id="tema"><button type="button" data-t="acik">Açık</button><button type="button" data-t="koyu">Koyu</button></div></div></div>
 <div class="grup"><h2>Sesli arama</h2>
@@ -458,11 +463,11 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
 </section>
 <nav id="sekmeler" aria-label="Sekmeler"><div class="ic">
 <button class="tus y" type="button" data-s="kod" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>Kod Bul</button>
+<button class="tus n" type="button" data-s="kam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.500 5.500l-13 13"/><circle cx="7" cy="7" r="2.700"/><circle cx="17" cy="17" r="2.700"/></svg>Kampanya</button>
 <button class="tus n" type="button" data-s="mey"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8c-1.6-1.3-3.2-1.6-4.7-1.1C4.900 7.700 4 10.200 4.300 13c.4 3.700 2.700 7.500 5 7.500 1 0 1.700-.5 2.700-.5s1.700.5 2.700.5c2.300 0 4.600-3.800 5-7.500.3-2.800-.6-5.300-3-6.100-1.500-.5-3.100-.2-4.700 1.100ZM12 8c0-2.500 1-4.300 3.200-5"/></svg>MeySeb</button>
 <button class="tus n" type="button" data-s="har"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4"/></svg>Hareket</button>
 <!-- Bilanço pasif; açmak için bu tuşu ve en alttaki bilanco.js satırını yorumdan çıkar
 <button class="tus n" type="button" data-s="bil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3.5" width="16" height="17" rx="2"/><path d="M4 9h16M4 14.5h16M10 9v11.5"/></svg>Bilanço</button> -->
-<button class="tus n" type="button" data-s="ayar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Ayarlar</button>
 <button class="tus y" type="button" data-s="hak"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.1"/></svg>Hakkında</button>
 </div></nav>
 <div id="not" role="status" aria-live="polite"></div>
@@ -694,11 +699,12 @@ function sekme(s){
   if(o==='kod')kodY=scrollY;
   document.body.dataset.sekme=s;
   for(const b of document.querySelectorAll('.tus'))b.dataset.s===s?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');
-  if(s==='ayar')ayarCiz();if(s==='bil'&&window.blCiz)blCiz();if(s==='hak')hakCiz();
+  if(s==='ayar')ayarCiz();if(s==='bil'&&window.blCiz)blCiz();if(s==='hak')hakCiz();if(s==='kam')kmAc();
   for(const m of TR)m.content=s==='hak'?'#4d0a58':m.dataset.ilk;
   scrollTo(0,s==='kod'?kodY:0);if(s==='kod')mikKoy(mx,my);
 }
 for(const b of document.querySelectorAll('.tus'))b.onclick=()=>sekme(b.dataset.s);
+$('cark').onclick=()=>sekme('ayar');
 // Hareket kodları: [ad, kod, ters kaydının kodu]
 const HAR=[['Mal Alımı (647)',101,102],['Satıcıya İade',161,162],['Satış',251,252],['Transfer',301,302],['Ek İrsaliye (603)',305,306],['Karma Koli Kodu',319],['Depo Envanter Eksik Kaydı',701],['Depo Envanter Fazla Kaydı',702],['Depoya İade',901,902],['Mağaza Eksik - Fazla Kayıt',903,904],['Direkt Teslimat',905,906],['Direkt Ürün Girişi',913,914],['Zayi Mal Kayıt (yangın, deprem, sel)',919],['Müşteri İadesi',952,951],['Mağaza Sayım Eksiği',991],['Mağaza Sayım Fazlası',992]];
 function harCiz(){
@@ -802,6 +808,6 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now(
 </script>
 <!-- <script src="bilanco.js?v=6"></script> -->
 <script src="gelmeyen.js?v=1"></script>
-<script src="kampanya.js?v=1"></script>
+<script src="kampanya.js?v=2"></script>
 </body>
 </html>
