@@ -1,5 +1,6 @@
 """Kanal afişinin BİM sitesindeki net hâlini bulur. Ürün resmi oradan kesilir, kod kanal afişinden alınır."""
-import html, io, re, time, urllib.parse
+import hashlib, html, io, os, re, time, urllib.parse
+from pathlib import Path
 import cv2, numpy as np
 from PIL import Image, ImageDraw
 
@@ -28,9 +29,12 @@ class Afisler:
 
     def __init__(self, getir):
         self.getir, self.l = getir, None
+        self.bellek = Path(os.environ["HD_BELLEK"]) if os.environ.get("HD_BELLEK") else None
 
     def yukle(self):
-        self.l = []
+        self.l, self.inen, kalan = [], 0, set()
+        if self.bellek:
+            self.bellek.mkdir(parents=True, exist_ok=True)
         try:
             s = self.getir(SAYFA).decode("utf8", "ignore")
         except Exception as e:
@@ -38,13 +42,34 @@ class Afisler:
             return
         for u in dict.fromkeys(html.unescape(x) for x in re.findall(r'data-bigimg="([^"]+)"', s)):
             try:
-                im = Image.open(io.BytesIO(self.getir(urllib.parse.quote(u.strip(), safe=":/?&=%")))).convert("RGB")
-                kucuk = im.resize((im.width * 5 // 8, im.height * 5 // 8), Image.LANCZOS)  # kanal afişiyle yakın ölçü
-                self.l.append((im, *_iz(kucuk)))
+                self.l.append(self._al(u, kalan))
             except Exception as e:
                 print("BİM afişi atlandı", u[-45:], repr(e), flush=True)
-            time.sleep(.2)
-        print("BİM sitesinde", len(self.l), "afiş", flush=True)
+        for f in self.bellek.iterdir() if self.bellek else ():  # siteden kalkmış afişler
+            if f.stem not in kalan:
+                f.unlink()
+        print("BİM sitesinde", len(self.l), "afiş,", self.inen, "yeni indi", flush=True)
+
+    def _al(self, u, kalan):
+        """Afiş ve izleri; HD_BELLEK klasörü verilmişse daha önce inen oradan gelir."""
+        ad = hashlib.sha1(u.encode()).hexdigest()[:16]
+        kalan.add(ad)
+        fr, fi = (self.bellek / (ad + ".jpg"), self.bellek / (ad + ".npz")) if self.bellek else (None, None)
+        if fi and fr.exists() and fi.exists():
+            try:
+                z = np.load(fi)
+                return Image.open(io.BytesIO(fr.read_bytes())).convert("RGB"), [cv2.KeyPoint(float(x), float(y), 1) for x, y in z["k"]], z["d"].astype(np.float32)
+            except Exception:
+                pass  # bozuk kayıt: yeniden indir
+        b = self.getir(urllib.parse.quote(u.strip(), safe=":/?&=%"))
+        self.inen += 1
+        time.sleep(.2)
+        im = Image.open(io.BytesIO(b)).convert("RGB")
+        k, d = _iz(im.resize((im.width * 5 // 8, im.height * 5 // 8), Image.LANCZOS))  # kanal afişiyle yakın ölçü
+        if fi and d is not None:
+            fr.write_bytes(b)
+            np.savez(fi, k=np.float32([p.pt for p in k]), d=d.astype(np.uint8))  # SIFT değerleri 0-255 tam sayı
+        return im, k, d
 
     def bul(self, resim):
         """(net afiş, kanal->net dönüşümü) ya da None"""
