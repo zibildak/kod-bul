@@ -19,25 +19,37 @@
 :root[data-tema=acik]{color-scheme:light}
 :root{--alt:calc(env(safe-area-inset-bottom) + 84px)}
 /* Alt sekme çubuğu: eski Nokia 3310 tuş takımı görünümünde */
-#sekmeler{position:fixed;z-index:3;left:0;right:0;bottom:0;padding:9px 14px calc(env(safe-area-inset-bottom) + 9px);background:#131d35 linear-gradient(180deg,#2b3d63 0,#1b2846 42px,#131d35 76px);border-top:1px solid #3c5282;box-shadow:0 -4px 14px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.12)}
-#sekmeler .ic{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.tus{height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12.5px;font-weight:700;letter-spacing:.02em;color:#2c3445;background:radial-gradient(120% 90% at 50% 18%,#f4f7fb 0%,#d3dbe6 48%,#aab5c5 100%);box-shadow:0 3px 0 #6c7890,0 5px 9px rgba(0,0,0,.45),inset 0 1px 1px #fff,inset 0 -3px 5px rgba(60,72,96,.35);transition:transform .08s,box-shadow .08s}
+#sekmeler{position:fixed;z-index:3;left:0;right:0;bottom:0;padding:9px 12px calc(env(safe-area-inset-bottom) + 9px);background:#131d35 linear-gradient(180deg,#2b3d63 0,#1b2846 42px,#131d35 76px);border-top:1px solid #3c5282;box-shadow:0 -4px 14px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.12)}
+#sekmeler .ic{display:flex;align-items:center;justify-content:space-between;gap:5px}
+.tus{height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:clamp(11px,3.2vw,12.5px);font-weight:700;color:#2c3445;background:radial-gradient(120% 90% at 50% 18%,#f4f7fb 0%,#d3dbe6 48%,#aab5c5 100%);box-shadow:0 3px 0 #6c7890,0 5px 9px rgba(0,0,0,.45),inset 0 1px 1px #fff,inset 0 -3px 5px rgba(60,72,96,.35);transition:transform .08s,box-shadow .08s}
 .tus svg{width:21px;height:21px}
-.tus.y{flex:0 0 25%;border-radius:50%/46%}
+.tus.y{flex:0 0 21.5%;border-radius:50%/46%}
 .tus.y:first-child{transform:rotate(-7deg)}
 .tus.y:last-child{transform:rotate(7deg)}
-.tus.n{flex:1;height:58px;border-radius:50% 50% 50% 50%/34% 34% 66% 66%;padding:4px 0 6px}
+.tus.n{flex:1;min-width:0;height:58px;border-radius:50% 50% 50% 50%/34% 34% 66% 66%;padding:4px 0 6px}
 .tus[aria-current=page]{color:#0f3d0f;background:radial-gradient(120% 90% at 50% 18%,#f4ffe9 0%,#b9f08a 50%,#7cc94a 100%);box-shadow:0 3px 0 #4d8a2a,0 0 14px rgba(140,255,90,.55),0 5px 9px rgba(0,0,0,.45),inset 0 1px 1px #fff,inset 0 -3px 5px rgba(40,90,20,.35)}
 .tus:active{box-shadow:0 1px 0 #6c7890,0 2px 4px rgba(0,0,0,.45),inset 0 1px 1px #fff,inset 0 -2px 4px rgba(60,72,96,.35)}
 .tus.y:first-child:active{transform:rotate(-7deg) translateY(2px)}.tus.y:last-child:active{transform:rotate(7deg) translateY(2px)}.tus.n:active{transform:translateY(2px)}
 body:not([data-sekme=kod]) header,body:not([data-sekme=kod]) main,body:not([data-sekme=kod]) #mik{display:none!important}
 .sayfa{display:none}
-body[data-sekme=ayar] #ayar,body[data-sekme=hak] #hak,body[data-sekme=bil] #bil,body[data-sekme=har] #har{display:block}
+body[data-sekme=ayar] #ayar,body[data-sekme=hak] #hak,body[data-sekme=bil] #bil,body[data-sekme=har] #har,body[data-sekme=mey] #mey{display:block}
+/* Meyve sebze kodları */
+#mey{max-width:640px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 14px) 16px calc(var(--alt) + 24px)}
+#mey h1{font-size:22px;margin:0 2px 10px}
+#meyl{list-style:none;margin:12px 0 0;padding:0;background:var(--kart);border-radius:16px;overflow:hidden}
+#meyl li{display:flex;align-items:center;gap:12px;min-height:60px;padding:6px 16px 6px 12px;border-top:1px solid var(--cizgi)}
+#meyl li:first-child{border-top:0}
+#meyl b{flex:1;font-size:17px;font-weight:600;line-height:1.25}
+#meyl strong{font-size:27px;line-height:1.1;font-weight:800;font-variant-numeric:tabular-nums;text-align:right}
+#meyl strong small{display:block;font-size:16px;font-weight:700;color:var(--soluk)}
+.mi{flex:0 0 46px;height:46px;display:flex;flex-wrap:wrap;align-items:center;align-content:center;justify-content:center;font-size:33px;line-height:1}
+.mi svg{width:40px;height:40px}
+.mi.i2,.mi.i3{font-size:16px}.mi.i2 span,.mi.i3 span{flex:0 0 23px;height:20px;text-align:center}
 /* Hareket kodları */
 #har{max-width:640px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 14px) 16px calc(var(--alt) + 24px)}
 #har h1{font-size:22px;margin:0 2px 10px}
-#hara{width:100%;height:46px;font:inherit;font-size:17px;padding:0 14px 0 42px;border:0;border-radius:12px;background:var(--kart);color:var(--yazi);-webkit-appearance:none;appearance:none}
-#hara::placeholder{color:var(--soluk);opacity:1}
+#hara,#meya{width:100%;height:46px;font:inherit;font-size:17px;padding:0 14px 0 42px;border:0;border-radius:12px;background:var(--kart);color:var(--yazi);-webkit-appearance:none;appearance:none}
+#hara::placeholder,#meya::placeholder{color:var(--soluk);opacity:1}
 #harl{list-style:none;margin:12px 0 0;padding:0;background:var(--kart);border-radius:16px;overflow:hidden}
 #harl li{padding:9px 16px;border-top:1px solid var(--cizgi)}
 #harl li:first-child{border-top:0}
@@ -354,6 +366,9 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
 <button id="paylas" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7.5 7.5 12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>Arkadaşına gönder</button>
 <div class="dipnot">Çalışan yapımıdır, resmî BİM uygulaması değildir. Kodlar afişlerden okunur, şüpheli olanlar uygulamada işaretlidir. Uygulamayı kaç telefonun açtığı sayılır; adın, numaran ve aradıkların kaydedilmez.</div>
 </div></section>
+<section class="sayfa" id="mey" aria-labelledby="meyb"><h1 id="meyb">Meyve sebze kodları</h1>
+<div class="kutu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input id="meya" type="search" placeholder="Meyve, sebze veya kod" aria-label="Meyve, sebze veya kod" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"></div>
+<ul id="meyl"></ul><p class="bos" id="meybos" hidden><b>Bulunamadı</b>Başka bir kelime dene.</p></section>
 <section class="sayfa" id="har" aria-labelledby="harb"><h1 id="harb">Hareket kodları</h1>
 <div class="kutu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input id="hara" type="search" placeholder="Hareket adı veya kod" aria-label="Hareket adı veya kod" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"></div>
 <ul id="harl"></ul><p class="bos" id="harbos" hidden><b>Bulunamadı</b>Başka bir kelime dene.</p></section>
@@ -374,6 +389,7 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
 </section>
 <nav id="sekmeler" aria-label="Sekmeler"><div class="ic">
 <button class="tus y" type="button" data-s="kod" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>Kod Bul</button>
+<button class="tus n" type="button" data-s="mey"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8c-1.6-1.3-3.2-1.6-4.7-1.1C4.900 7.700 4 10.200 4.300 13c.4 3.700 2.700 7.500 5 7.500 1 0 1.700-.5 2.700-.5s1.700.5 2.700.5c2.300 0 4.600-3.800 5-7.500.3-2.800-.6-5.300-3-6.100-1.500-.5-3.100-.2-4.700 1.100ZM12 8c0-2.500 1-4.300 3.200-5"/></svg>MeySeb</button>
 <button class="tus n" type="button" data-s="har"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4"/></svg>Hareket</button>
 <!-- Bilanço pasif; açmak için bu tuşu ve en alttaki bilanco.js satırını yorumdan çıkar
 <button class="tus n" type="button" data-s="bil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3.5" width="16" height="17" rx="2"/><path d="M4 9h16M4 14.5h16M10 9v11.5"/></svg>Bilanço</button> -->
@@ -623,6 +639,24 @@ function harCiz(){
   $('harl').hidden=!l.length;$('harbos').hidden=!!l.length;
 }
 $('hara').oninput=harCiz;harCiz();
+// Meyve sebze kodları: [ad, kod, resim, renk ayarı, diğer kodu]. Resmi olmayanlar MSV'de çizili.
+const MSV={
+biber:'<path d="M28 10c1-3.500 3-5.500 6-6.500" fill="none" stroke="#4c7a22" stroke-width="3" stroke-linecap="round"/><path d="M22 11c3-3.500 9-3 10.500 1.500C34.500 19 27 32 6 36.500c-1.500.3-2-1.300-.7-2C15 29 17.500 17 22 11z" fill="#6fb52c"/><path d="M21.500 11.500c1-4 9.500-5 11.500.5-2 1.800-3.500.3-5 1.200-2 1.200-4.500.3-6.500-1.700z" fill="#4c7a22"/><path d="M24 17c-2 5.500-5 10-9.500 13.500" fill="none" stroke="#b5e27a" stroke-width="2.200" stroke-linecap="round"/>',
+nar:'<path d="M20 9l-4-6 3 1.500L20 2l1 2.500L24 3l-2.500 6z" fill="#a3202a"/><circle cx="20" cy="22.500" r="14.500" fill="#cf2f3a"/><path d="M20 12c6 0 10.500 4.500 10.500 10.500S26 33 20 33c-3-3-4.500-6.500-4.500-10.500S17 15 20 12z" fill="#ffe3c9"/><g fill="#b3122b"><circle cx="21" cy="17" r="2.100"/><circle cx="25.500" cy="19" r="2.100"/><circle cx="20" cy="21.800" r="2.100"/><circle cx="24.500" cy="23.700" r="2.100"/><circle cx="28" cy="23" r="1.700"/><circle cx="20.500" cy="26.600" r="2.100"/><circle cx="25" cy="28.200" r="1.900"/><circle cx="21.300" cy="30.700" r="1.500"/></g><path d="M9.500 19c.8-2.800 2.400-4.800 4.700-6" fill="none" stroke="#f0828a" stroke-width="2" stroke-linecap="round"/>',
+ayva:'<path d="M20 9c0-3 .8-5 2.500-6.500" fill="none" stroke="#6b4a22" stroke-width="2.400" stroke-linecap="round"/><path d="M22 7c2-3.500 6-4.500 10-3-1.500 4-5.500 5.500-10 3z" fill="#5f9e3a"/><path d="M20 9c3.500-2 6.500-.5 7.500 2.500.8 2.500 6.500 5 6.500 12.500S28 37 23.500 37c-1.500 0-2-.8-3.500-.8s-2 .8-3.500.8C12 37 6 31.500 6 24s5.700-10 6.500-12.500C13.500 8.500 16.500 7 20 9z" fill="#f0c52e"/><path d="M10.500 25c-.3-4 2-6.500 4-8.500" fill="none" stroke="#fbe88f" stroke-width="2.600" stroke-linecap="round"/><path d="M31 23c.5 5-2.500 9.500-6.500 11" fill="none" stroke="#cf9d16" stroke-width="2" stroke-linecap="round"/>',
+ceviz:'<ellipse cx="20" cy="21" rx="14.500" ry="16" fill="#b98148"/><path d="M20 5c-3 5-3 27 0 32M20 5c3 5 3 27 0 32" fill="#9a6532" stroke="#7d4e23" stroke-width="1.600"/><path d="M13.500 10c1.500 3-3 5-1 8.500s-3 4.500-.5 8 0 3.500 2.500 6M26.500 10c-1.500 3 3 5 1 8.500s3 4.500.5 8 0 3.500-2.500 6M8.500 17c1 1.500 0 3 .5 5M31.500 17c-1 1.500 0 3-.5 5" fill="none" stroke="#7d4e23" stroke-width="1.700" stroke-linecap="round"/>'};
+const MEY=[['Patates','01','🥔'],['Soğan','02','🧅'],['Domates','03','🍅'],['Salkım Domates','04','🍅🍅🍅'],['Salatalık','05','🥒'],['Biber','07','biber'],['Patlıcan','08','🍆'],['Kokteyl Domates','13','🍅🍅'],['Çengelköy Salatalık','14','🥒'],['Kapya Biber','15','🌶️'],['Havuç','16','🥕'],['Sarımsak','81','🧄'],
+['Avokado','75','🥑'],['Ayva','39','ayva'],['Santa Maria Armut','179','🍐'],['Deveci Armut','35','🍐','hue-rotate(-25deg)'],['İthal Muz','176','🍌'],['Portakal','38','🍊'],['Sıkmalık Portakal','63','🍊🥤'],['Mandalina','37','🍊'],['Limon','36','🍋'],['Nar','73','nar'],['Eko Elma','68','🍎'],['Golden Elma','59','🍏','hue-rotate(-35deg) brightness(1.15)'],['Granny Smith Elma','1000670','🍏'],['Starking Elma','33','🍎','brightness(.75)'],['Kivi','47','🥝'],['Mango','158','🥭','','1001136'],['Ananas','115','🍍'],['Hindistan Cevizi','77','🥥'],['Ceviz','44','ceviz'],['Kestane','65','🌰']];
+function meyCiz(){
+  const q=sade($('meya').value).split(/\s+/).filter(Boolean);
+  const l=MEY.filter(([a,k,,,k2])=>{const m=sade(a)+' '+k+' '+(k2||'');return q.every(x=>m.includes(x))});
+  $('meyl').replaceChildren(...l.map(([a,k,r,f,k2])=>{
+    const li=el('li'),i=el('span','mi i'+[...r.replace(/\ufe0f/g,'')].length),s=el('strong','',k);i.setAttribute('aria-hidden','true');
+    if(MSV[r]){i.className='mi';i.innerHTML='<svg viewBox="0 0 40 40">'+MSV[r]+'</svg>'}else i.append(...(r.match(/\p{Extended_Pictographic}\ufe0f?/gu)||[]).map(x=>el('span','',x)));
+    if(f)i.style.filter=f;if(k2)s.append(el('small','',k2));li.append(i,el('b','',a),s);return li}));
+  $('meyl').hidden=!l.length;$('meybos').hidden=!!l.length;
+}
+$('meya').oninput=meyCiz;meyCiz();
 // Ayarlar
 const KS='kb-v1';
 function temaKoy(t){t=t==='koyu'?'koyu':'acik';document.documentElement.dataset.tema=t;try{localStorage.setItem('kb_tema',t)}catch(e){}for(const m of TR){m.dataset.ilk=t==='koyu'?'#1b1b1e':'#ffffff';if(document.body.dataset.sekme!=='hak')m.content=m.dataset.ilk}}
