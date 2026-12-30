@@ -8,9 +8,15 @@ self.addEventListener('activate', e => e.waitUntil(caches.keys()
 self.addEventListener('fetch', e => {
   const q = e.request, u = new URL(q.url);
   if (q.method !== 'GET') return;
-  if (u.origin === location.origin) e.respondWith(/\/(resim|afis)\/|\/etiket\/.*\.(onnx|txt|wasm)$/.test(u.pathname) ? once(q) : ag(q, u));
+  if (u.origin === location.origin) e.respondWith(/\/(resim|afis)\/|\/etiket\/.*\.(onnx|txt|wasm)$/.test(u.pathname) ? once(q) : ag(q, u).then(r => q.mode === 'navigate' || q.destination === 'worker' ? yalit(r) : r));
   else if (u.href.startsWith('https://cdn.jsdelivr.net/npm/onnxruntime-web@')) e.respondWith(once(q));  // etiket okuyucu
 });
+// Sayfa yalıtılınca etiket okuyucu birden çok çekirdek kullanabilir (GitHub Pages bu başlıkları veremiyor)
+function yalit(r) {
+  if (!r.ok) return r;
+  const h = new Headers(r.headers); h.set('Cross-Origin-Opener-Policy', 'same-origin'); h.set('Cross-Origin-Embedder-Policy', 'credentialless');
+  return new Response(r.body, { status: r.status, statusText: r.statusText, headers: h });
+}
 async function once(q) {  // önce telefondaki kopya
   const c = await caches.open(AD), h = await c.match(q);
   if (h) return h;

@@ -11,7 +11,7 @@ export function hazirla(b) {
   if (b) bilgi = b;
   return hazir || (hazir = (async () => {
     if (!window.ort) await betik(ORT + 'ort.wasm.min.js');
-    ort.env.wasm.wasmPaths = ORT; ort.env.wasm.numThreads = 1; ort.env.wasm.proxy = true;  // okurken ekran ve kamera donmasın
+    ort.env.wasm.wasmPaths = ORT; ort.env.wasm.numThreads = self.crossOriginIsolated ? Math.max(1, Math.min(4, (navigator.hardwareConcurrency || 2) >> 1)) : 1; ort.env.wasm.proxy = true;  // okurken ekran ve kamera donmasın
     ort.env.logLevel = 'error';
     const al = async a => { const r = await fetch(new URL(a, import.meta.url)); if (!r.ok) throw new Error(a); return r; };
     const inen = [0, 0], BOY = 8.75e6, govde = async (a, i) => {  // inerken yüzde bildirir
@@ -83,6 +83,7 @@ function zemin(g, x, y, w, h) {  // bölgenin zemin rengi: açık piksellerin or
 // ---- eleme: KampanyaBim'deki kurallar ----
 const GURULTU = ['YERLİ', 'ÜRETİM', 'MENŞEİ', 'TÜRKİYE', 'AKTÜEL', 'MAĞAZA', 'KODU', 'YENİ', 'FİYAT', 'TARİH', 'TARİHİ', 'SAAT', 'TUTAR', 'NAKİT', 'MİKTAR', 'KAMPANYA', 'DEĞİŞİM', 'İMALAT', 'BİRİM', 'DAHİL'];
 const ETIKET = ['YERLİ ÜRETİM', 'F D TARİHİ', 'Ü YERİ', 'KDV DAHİL', 'AKTÜEL', 'MENŞEİ TÜRKİYE'];
+const KOD = /^[A-ZÇĞİÖŞÜ8]\s?[\dOISB]{3}$/;
 const GRAMAJ = /^\d+([.,xX*+]\d+)*\s*(G|GR|KG|ML|L|LT|CL|M|MT|CM|ADET|AD|Lİ|LI|LU|LÜ|TB|PK)?\.?$/;
 export function benzer(a, b) {  // 0..1
   const n = Math.max(a.length, b.length); if (!n) return 1;
@@ -99,9 +100,11 @@ export function suz(satirlar, duzelten = x => x) {  // duzelten null: ham yazı,
   const ham = duzelten === null; if (ham) duzelten = x => x;
   let l = satirlar.map(s => ({ ...s, t: temiz(s.yazi) })).filter(s => s.guven >= .35 && s.t);
   // mağaza kodu (B227) ve altı ad değildir; gramaj satırı, yalnız rakam ve 2 harften kısa satır da
-  const m = l.findIndex(s => /^[A-ZÇĞİÖŞÜ8]\s?[\dOISB]{3}$/.test(s.t) && s.y > -.75); if (m >= 0) l = l.slice(0, m);  // hemen QR'ın üstünde
-  l = l.filter(s => !GRAMAJ.test(s.t) && !/^[\d.,\s\-*]+$/.test(s.t) && (s.t.length > 2 || (/^[A-ZÇĞİÖŞÜ][A-ZÇĞİÖŞÜ0-9]$/.test(s.t) && s.guven > .9 && s.y < -1.5)));  // LG, HP gibi marka satırı kalsın
+  const m = l.findIndex(s => KOD.test(s.t) && (s.y > -.75 || s.serbest)); if (m >= 0) l = l.slice(0, m);  // hemen QR'ın üstünde
+  l = l.filter(s => !GRAMAJ.test(s.t) && !/^[\dOBSI]{1,4} ?G$/.test(s.t) && !/^[\d.,\s\-*]+$/.test(s.t) && (s.t.length > 2 || (/^[A-ZÇĞİÖŞÜ][A-ZÇĞİÖŞÜ0-9]$/.test(s.t) && s.guven > .9 && s.y < -1.5)));  // LG, HP gibi marka satırı kalsın
+  l = l.filter(s => (s.t.match(/[A-ZÇĞİÖŞÜ]/g) || []).length > 1 && (!s.serbest || s.guven > .8));  // "119 00T" fiyattır
   l = l.filter(s => !ETIKET.some(e => benzer(s.t, e) > .65));
+  const ek = Math.max(0, ...l.map(s => s.guven)); l = l.filter(s => s.guven > ek - .3);  // ötekiler netken bulanık çıkan satır lekedir
   const en = Math.max(0, ...l.map(s => s.h)); l = l.filter(s => s.h >= en * .4);  // en büyük yazının %40'ından küçükse at
   if (!l.length) return { ad: '', guven: 0, supheli: true };
   const ad = l.map(s => {
@@ -156,11 +159,23 @@ async function satirOku(c, rec, harf, k, en) {
   }
   return { harf: h, yer, guven: h.length ? top / h.length : 0 };
 }
-export async function adOku(kaynak, koseler, duzelten) {
-  const { det, rec, harf } = await hazirla(), c = duzelt(kaynak, koseler); if (!c) return { ad: '', guven: 0, supheli: true, satirlar: [] };
-  const g = c.getContext('2d'), dr = await det.run({ [det.inputNames[0]]: tensor(c, 0, 0, W, H, DW, DH) });
-  const bx = x => x / K + X0, by = y => y / K + Y0, ref = zemin(g, (1.5 - X0) * K, (-.95 - Y0) * K, 1.5 * K, .6 * K);
-  const hepsi = kutular(dr[det.outputNames[0]].data);
+// serbest: bu karede QR yok, son görülen QR'ın yalnız boyu ve eğimi kullanılır; ad, soldan hizalı en iri satır kümesidir
+export async function adOku(kaynak, q, duzelten, serbest) {
+  const { det, rec, harf } = await hazirla(), bos = { ad: '', guven: 0, supheli: true, satirlar: [] };
+  if (serbest) {  // karenin ortası tuvalin ortasına, kare geniş ise sığacak kadar küçült
+    const boy = (a, b) => Math.hypot(a.x - b.x, a.y - b.y), kat = Math.min(1.5, Math.max(1, kaynak.width / boy(q[1], q[0]) / (W / K), kaynak.height / boy(q[3], q[0]) / (H / K))); q = q.map(p => ({ x: q[0].x + (p.x - q[0].x) * kat, y: q[0].y + (p.y - q[0].y) * kat }));
+    const X = W / 2 / K + X0, Y = H / 2 / K + Y0, u = { x: q[1].x - q[0].x, y: q[1].y - q[0].y }, v = { x: q[3].x - q[0].x, y: q[3].y - q[0].y };
+    const dx = kaynak.width / 2 - q[0].x - u.x * X - v.x * Y, dy = kaynak.height / 2 - q[0].y - u.y * X - v.y * Y; q = q.map(p => ({ x: p.x + dx, y: p.y + dy }));
+  }
+  const c = duzelt(kaynak, q); if (!c) return bos;
+  const g = c.getContext('2d'), dr = await det.run({ [det.inputNames[0]]: tensor(c, 0, 0, W, H, DW, DH) }), hepsi = kutular(dr[det.outputNames[0]].data);
+  let bx = x => x / K + X0, by = y => y / K + Y0, ref;
+  if (serbest) {
+    const l = hepsi.filter(k => k.h <= K * 1.1 && k.h >= K * .2 && k.w >= k.h * 1.3 && k.x0 > 4); let en = null, ep = 0;
+    for (const a of l) { const m = l.filter(k => Math.abs(k.x0 - a.x0) < K * .5), p = m.reduce((t, k) => t + k.h * Math.min(k.w, K * 5), 0); if (p > ep) { ep = p; en = m; } }
+    if (!en) return bos;
+    const x = median(en.map(k => k.x0)), y = Math.max(...en.map(k => k.y)), i = en.reduce((a, k) => k.h * k.w > a.h * a.w ? k : a); bx = t => (t - x) / K; by = t => (t - y) / K - .2; ref = zemin(g, i.x0, i.y0, i.w, i.h);
+  } else ref = zemin(g, (1.5 - X0) * K, (-.95 - Y0) * K, 1.5 * K, .6 * K);
   // zemin rengi etiketinki gibi olmalı (arkadaki koli yazısı elenir); parlama olabildiği için bir alttaki satıra da bakılır
   const renk = k => zemin(g, k.x0, k.y0, k.w, k.h), ayni = (a, b) => Math.abs(a.r - b.r) < .13 && Math.abs(a.m - b.m) < .15 && a.t > b.t * .35;
   const kb = hepsi.filter(k => by(k.y) < -.1 && by(k.y) > -4.6 && k.h <= K * 1.1 && k.h <= k.w * 1.3), taban = [ref];
@@ -171,15 +186,18 @@ export async function adOku(kaynak, koseler, duzelten) {
   }
   const satirlar = []; let eksik = false;
   for (const s of sat.slice(0, 8)) {
+    const l = []; for (const k of s) l.push(await satirOku(c, rec, harf, k, 1));
+    const t = temiz(l.map(r => r.harf.join('')).join(' ')); if (KOD.test(t) && (serbest || by(s[0].y) > -.75)) break;  // mağaza kodu: altında ad yok
+    const bosa = GRAMAJ.test(t) || /^[\d.,\s]+$/.test(t) || ETIKET.some(e => benzer(t, e) > .65);  // ad değil, yeniden okumaya değmez
     const yz = []; let gt = 0, gn = 0;
-    for (const k of s) {
-      let r = await satirOku(c, rec, harf, k, 1);
+    for (let i = 0; i < s.length; i++) {
+      const k = s[i]; let r = l[i];
       const kisa = r => r.harf.length < k.w / k.h;  // kutunun genişliğine göre az harf çıktıysa bir şey kaçmıştır
-      for (const en of [1.25, .85]) if (r.guven < .93 || kisa(r)) { const y = await satirOku(c, rec, harf, k, en); if (kisa(r) ? y.harf.length > r.harf.length : y.guven > r.guven && y.harf.length >= r.harf.length) r = y; }
-      if (kisa(r)) eksik = true;
+      if (!bosa) for (const en of [1.25, .85]) if (r.guven < .93 || kisa(r)) { const y = await satirOku(c, rec, harf, k, en); if (kisa(r) ? y.harf.length > r.harf.length : y.guven > r.guven && y.harf.length >= r.harf.length) r = y; }
+      if (!bosa && kisa(r)) eksik = true;
       yz.push(isaretle(g, k, r.harf, r.yer).join('').trim()); gt += r.guven * r.harf.length; gn += r.harf.length;
     }
-    satirlar.push({ yazi: yz.join(' '), guven: gn ? gt / gn : 0, x0: bx(s[0].x0), x1: bx(s[s.length - 1].x1), y: by(s[0].y), h: s[0].h / K });
+    satirlar.push({ yazi: yz.join(' '), guven: gn ? gt / gn : 0, x0: bx(s[0].x0), x1: bx(s[s.length - 1].x1), y: by(s[0].y), h: s[0].h / K, serbest });
   }
   const a = suz(satirlar, duzelten); return { ...a, supheli: a.supheli || eksik, satirlar, tuval: c, hepsi };
 }
