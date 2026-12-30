@@ -33,6 +33,39 @@
 body:not([data-sekme=kod]) header,body:not([data-sekme=kod]) main,body:not([data-sekme=kod]) #mik{display:none!important}
 .sayfa{display:none}
 body[data-sekme=ayar] #ayar,body[data-sekme=hak] #hak,body[data-sekme=bil] #bil,body[data-sekme=har] #har,body[data-sekme=mey] #mey{display:block}
+/* Gelmeyeni bul */
+#gelac{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:8px 14px;margin-bottom:12px;border-radius:16px;background:var(--kart);text-align:left}
+#gelac:active{opacity:.7}
+#gelac svg{flex:none;width:28px;height:28px;color:var(--kirmizi)}#gelac svg:last-child{width:18px;height:18px;color:var(--soluk)}
+#gelac span{flex:1}#gelac b{display:block;font-size:16.5px}#gelac small{color:var(--soluk);font-size:13px}
+dialog.tamek{height:100vh;height:100dvh;max-height:none;border-radius:0;margin:0 auto}
+.gelic{flex:1;min-height:0;display:flex;flex-direction:column}
+.gelic .bas{padding-top:calc(env(safe-area-inset-top) + 10px);gap:8px}.gelic .bas>div{flex:1;min-width:0}
+.gelic .bas>div span{color:var(--soluk);font-size:14.5px;font-variant-numeric:tabular-nums}
+#gelsif{height:36px;padding:0 12px;border-radius:10px;background:var(--alan);font-size:13.5px;font-weight:600}#gelsif[hidden]{display:none}
+#gelyol{flex:none;height:5px;background:var(--alan)}#gelcub{display:block;height:100%;width:0;background:#34c759;transition:width .3s}
+#gelkam{position:relative;flex:1;min-height:0;background:#0b0b0d;overflow:hidden;color:#fff}
+#gelvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#gelcer{position:absolute;left:50%;top:50%;width:min(64vw,250px);aspect-ratio:1;transform:translate(-50%,-50%);border:3px solid rgba(255,255,255,.85);border-radius:22px;box-shadow:0 0 0 2000px rgba(0,0,0,.35);transition:border-color .15s}
+#gelcer.ariyor{border-color:#ffd60a}
+#gelizin{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:24px;text-align:center;background:#0b0b0d}#gelizin[hidden]{display:none}
+#gelizin b{font-size:19px}#gelizin button{margin-top:12px;height:46px;padding:0 22px;border-radius:12px;background:#fff;color:#17171a;font-weight:700}
+#gelhal{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:24px;text-align:center;opacity:0;transition:opacity .25s;pointer-events:none}
+#gelhal.on{opacity:1;transition:none}#gelhal b{font-size:46px;line-height:1.1;font-weight:800}#gelhal span{font-size:19px;font-weight:600;overflow-wrap:anywhere}
+#gelhal.geldi{background:rgba(18,128,52,.94)}#gelhal.tekrar{background:rgba(28,78,150,.94)}#gelhal.yok{background:rgba(150,60,0,.94)}
+#gelhal:not(.geldi) b{font-size:29px}
+.gelalt{flex:none;display:flex;flex-direction:column;gap:10px;padding:12px 16px calc(env(safe-area-inset-bottom) + 14px)}
+.gelalt button{min-height:52px;border-radius:14px;font-weight:700;background:var(--alan)}
+.gelalt button[hidden]{display:none}.gelalt button:disabled{opacity:.45}.gelalt button:active{opacity:.75}
+#gelok{display:flex;align-items:center;justify-content:center;gap:12px;min-height:76px;font-size:23px;background:#1b8a3c;color:#fff}#gelok svg{width:32px;height:32px}
+#gelok.ariyor{background:#8a6400}
+.gelalt.yan{flex-direction:row}.gelalt.yan button{flex:1}#gelpay{flex:2!important;background:var(--kirmizi)!important;color:var(--ustu)}
+#gelnot{margin:2px 0 10px;color:var(--soluk);font-size:14.5px}
+#gellis{list-style:none;margin:0;padding:0}
+#gellis li{display:flex;align-items:center;gap:12px;padding:8px 0;border-top:1px solid var(--cizgi)}#gellis li:first-child{border-top:0}
+#gellis .r{flex:0 0 58px;height:58px;border-radius:8px;overflow:hidden;background:#fff}#gellis img{width:100%;height:100%;object-fit:contain;display:block}
+#gellis .y{flex:1;min-width:0}#gellis .y b{display:block;font-size:15.5px;font-weight:600;line-height:1.25;overflow-wrap:anywhere}#gellis strong{font-size:21px;font-variant-numeric:tabular-nums}
+.gelx{flex:none;width:46px;height:46px;display:grid;place-items:center;border-radius:50%;background:var(--alan);color:var(--kirmizi)}.gelx svg{width:17px;height:17px}
 /* Meyve sebze kodları */
 #mey{max-width:640px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 14px) 16px calc(var(--alt) + 24px)}
 #mey h1{font-size:22px;margin:0 2px 10px}
@@ -326,7 +359,7 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
 </div>
 <div class="serit"><button class="g" id="tsec" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 2.8V7M16 2.8V7"/></svg>Tarih</button><div id="gunler" role="group" aria-label="Afiş tarihi"></div></div>
 </div></header>
-<main><div id="bilgi" role="status">Kodlar yükleniyor…</div><div id="liste"><div class="y0"></div><div class="y0"></div><div class="y0"></div><div class="y0"></div></div><div id="dip"></div></main>
+<main><button id="gelac" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.500 8V5a1.500 1.500 0 0 1 1.500-1.500h3M16 3.500h3A1.500 1.500 0 0 1 20.500 5v3M20.500 16v3a1.500 1.500 0 0 1-1.500 1.500h-3M8 20.500H5A1.500 1.500 0 0 1 3.500 19v-3"/><path d="M8 8h3v3H8zM13.500 8H16v3M8 13.500h3V16M14 14v2h2"/></svg><span><b>Gelmeyeni bul</b><small>Etiketleri okut, sepete gelmeyeni çıkarsın</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button><div id="bilgi" role="status">Kodlar yükleniyor…</div><div id="liste"><div class="y0"></div><div class="y0"></div><div class="y0"></div><div class="y0"></div></div><div id="dip"></div></main>
 <dialog id="tarihler" aria-labelledby="tb"><div class="bas"><h2 id="tb">Afiş tarihi seç</h2><button class="kapat" type="button" aria-label="Kapat"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></span></button></div><div class="ici" id="aylar"></div></dialog>
 <dialog id="urun" aria-labelledby="ba"><div class="bas"><div class="kod" id="bk"></div><div class="sag"><button id="fav" type="button" aria-pressed="false" aria-label="Favorilere ekle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"/></svg></button><button class="kapat" type="button" aria-label="Kapat"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></span></button></div></div><div class="ici"><div class="ad" id="ba"></div><div class="s" id="bs"></div><button id="bb" type="button"><img id="bi" alt="Ürünün afişteki yeri"><span id="bh"></span></button><p id="bt"></p></div></dialog>
 <dialog id="buyuk" aria-label="Afişin tamamı"><div class="bas"><div id="yk"><b></b><span></span></div><button class="kapat" type="button" aria-label="Kapat"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></span></button></div><div id="sahne"><div id="kagit"><img alt="" draggable="false"><div id="cer" hidden></div></div><div id="sy"></div></div></dialog>
@@ -335,6 +368,13 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
 <ol id="kurios" hidden><li><span>Safari'de <b>Paylaş</b> tuşuna dokun. Göremezsen önce <b>···</b> tuşuna dokun.</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2"/></svg></li><li><span><b>Ana Ekrana Ekle</b> yazısına dokun.</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M12 8v8M8 12h8"/></svg></li></ol>
 <div class="kurtus"><button id="kursonra" type="button">Şimdi değil</button><button id="kurtamam" type="button">Yükle</button></div></div></dialog>
 <dialog id="kodgir" aria-labelledby="skb"><div class="bas"><h2 id="skb">Sahip kodu</h2><button class="kapat" type="button" aria-label="Kapat"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></span></button></div><form class="ici" id="skf"><input id="sk" type="text" inputmode="numeric" autocomplete="off" maxlength="6" aria-labelledby="skb" aria-describedby="skh"><p id="skh" role="alert"></p><button type="submit">Sayacı aç</button></form></dialog>
+<dialog id="gel1" aria-labelledby="gel1b"><div class="bas"><h2 id="gel1b">Hangi günün ürünleri?</h2><button class="kapat" type="button" aria-label="Kapat"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></span></button></div><div class="ici" id="gelgun"></div></dialog>
+<dialog id="gel2" class="tamek" aria-labelledby="gel2b"><div class="gelic"><div class="bas"><div><h2 id="gel2b"></h2><span id="gelsay" role="status"></span></div><button id="gelsif" type="button" hidden>Baştan başla</button><button class="kapat" type="button" aria-label="Kapat"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></span></button></div><div id="gelyol"><i id="gelcub"></i></div>
+<div id="gelkam"><video id="gelvid" playsinline muted autoplay></video><div id="gelcer"></div><div id="gelizin" hidden><b>Kamera açılamadı</b><span>Etiketi okumak için kameraya izin ver.</span><button id="gelizinb" type="button">Yeniden dene</button></div><div id="gelhal" role="status"><b></b><span></span></div></div>
+<div class="gelalt"><button id="gelok" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.500 8V5a1.500 1.500 0 0 1 1.500-1.500h3M16 3.500h3A1.500 1.500 0 0 1 20.500 5v3M20.500 16v3a1.500 1.500 0 0 1-1.500 1.500h-3M8 20.500H5A1.500 1.500 0 0 1 3.500 19v-3"/><path d="M8 8h3v3H8zM13.500 8H16v3M8 13.500h3V16M14 14v2h2"/></svg><b>Okut</b></button><button id="gelbit" type="button">Gelmeyenleri çıkar</button></div></div></dialog>
+<dialog id="gel3" class="tamek" aria-labelledby="gel3b"><div class="gelic"><div class="bas"><div><h2 id="gel3b">Gelmeyenler</h2><span id="gel3s" role="status"></span></div><button class="kapat" type="button" aria-label="Kapat"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></span></button></div>
+<div class="ici"><p id="gelnot">Gelmiş ama sepete konmamış ürünü çarpıya basıp sil.</p><ul id="gellis"></ul><div class="bos" id="gelbos" hidden><b>Gelmeyen yok</b>Listedeki ürünlerin hepsi tamam.</div></div>
+<div class="gelalt yan"><button id="gelgeri" type="button" hidden>Geri al</button><button id="gelpay" type="button">Resim olarak paylaş</button></div></div></dialog>
 <button id="mik" type="button" aria-label="Sesle ara" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="2.5" width="7" height="12" rx="3.5"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5"/></svg></button>
 <section class="sayfa" id="ayar" aria-labelledby="ab1"><h1 id="ab1">Ayarlar</h1>
 <div class="grup"><h2>Görünüm</h2><div class="sat2"><span>Tema</span><div class="secim" id="tema"><button type="button" data-t="acik">Açık</button><button type="button" data-t="koyu">Koyu</button></div></div></div>
@@ -732,5 +772,6 @@ let son=Date.now();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-son>6e5){son=Date.now();yukle()}});
 </script>
 <!-- <script src="bilanco.js?v=6"></script> -->
+<script src="gelmeyen.js?v=1"></script>
 </body>
 </html>
