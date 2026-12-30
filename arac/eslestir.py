@@ -76,7 +76,7 @@ def ad_olur(p, H):
     if harf < 2 or harf < len(p.t.replace(" ", "")) * .4:
         return False
     s = sade(p.t)
-    if s.startswith("taks") or any(benzer(s, q) > .55 for q in ("pesin fiyatina 6 taksit", "pesin fiyatina")) \
+    if re.match(r"stok( adedi)?( \d|$)", s) or s.startswith("taks") or any(benzer(s, q) > .55 for q in ("pesin fiyatina 6 taksit", "pesin fiyatina")) \
             or any(benzer(s, q) > .75 for q in ("farkli cesitlerde", "farkli renklerde", "piller dahildir", "taksit")):
         return False
     return s.replace("'", "") not in ATLA and not any(i in s for i in ICINDE) and not KOD.search(rakamla(p.t))
