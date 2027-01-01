@@ -654,15 +654,16 @@ for(const o of ['pointerup','pointercancel','lostpointercapture'])M.addEventList
 addEventListener('resize',()=>mikKoy(mx,my));
 // iPhone'da ana ekrana eklenen uygulamada tarayıcının ses tanıması çalışmıyor; orada klavyenin mikrofonu kullanılır
 const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-// Telefona yükleme penceresi: her açılışta sorar, yüklenince bir daha çıkmaz
-const KUR=$('kur'),kuruluMu=()=>navigator.standalone===true||matchMedia('(display-mode:standalone)').matches||localStorage.getItem('kb_kur')==='1';
+// Telefona yükleme penceresi: her açılışta sorar, yüklenince bir daha çıkmaz.
+// iPhone eklenip eklenmediğini söylemez; orada yalnız ana ekrandan açılınca susar
+const KUR=$('kur'),kuruluMu=()=>navigator.standalone===true||matchMedia('(display-mode:standalone)').matches||(!IOS&&localStorage.getItem('kb_kur')==='1');
 let kurOlay=null,kurSoruldu=false;
 const kurBitti=()=>{try{localStorage.setItem('kb_kur','1')}catch(e){}if(KUR.open)KUR.close()};
 function kurAc(ios){
   if(kurSoruldu||kuruluMu())return;
   // Biri yazı yazarken ya da başka pencere açıkken araya girmesin
   if(document.querySelector('dialog[open]')||/INPUT|TEXTAREA/.test(document.activeElement.tagName))return setTimeout(kurAc,3000,ios);
-  kurSoruldu=true;$('kurios').hidden=!ios;$('kurtamam').textContent=ios?'Ekledim':'Yükle';KUR.showModal();
+  kurSoruldu=true;$('kurios').hidden=!ios;$('kursonra').hidden=ios;$('kurtamam').textContent=ios?'Tamam':'Yükle';KUR.showModal();
 }
 addEventListener('beforeinstallprompt',e=>{if(!/Android/.test(navigator.userAgent)||kuruluMu())return;e.preventDefault();kurOlay=e;setTimeout(kurAc,1200,false)});
 addEventListener('appinstalled',kurBitti);
@@ -670,11 +671,19 @@ KUR.addEventListener('cancel',()=>KUR.close());
 KUR.addEventListener('click',e=>{if(e.target===KUR)KUR.close()});
 $('kursonra').onclick=()=>KUR.close();
 $('kurtamam').onclick=async()=>{
-  const o=kurOlay;kurOlay=null;if(!o)return kurBitti();
+  const o=kurOlay;kurOlay=null;if(!o)return IOS?KUR.close():kurBitti();
   KUR.close();
   try{o.prompt();if((await o.userChoice).outcome==='accepted'){kurBitti();bildir('Yükleniyor, birazdan ana ekranında')}}catch(e){}
 };
-if(IOS)setTimeout(kurAc,1200,true);
+if(IOS){
+  setTimeout(kurAc,1200,true);
+  // iPhone sayfayı arkada açık tutar; 10 dakikadan sonra dönmek yeni açılış sayılır
+  let gitti=0;
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden)gitti=Date.now();
+    else if(gitti&&Date.now()-gitti>6e5){gitti=0;kurSoruldu=false;setTimeout(kurAc,1200,true)}
+  });
+}
 let klavyeSes=!SR||(IOS&&navigator.standalone)||localStorage.getItem('kb_ses')==='klavye';
 function klavyeyleSoyle(){$('ara').value='';$('ara').focus();bildir('Klavyedeki mikrofon tuşuna bas, ürünün adını söyle')}
 M.hidden=localStorage.getItem('kb_mikgizle')==='1';mikBaslat();
