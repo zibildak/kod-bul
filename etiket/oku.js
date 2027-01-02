@@ -3,7 +3,7 @@
 // Bu yüzden görüntü QR'a göre düzeltilir, yalnız o bölge okunur, kalanı eski KampanyaBim filtreleriyle elenir.
 const ORT = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/';
 const K = 84, W = 768, H = 416, X0 = -.8, Y0 = -4.9;  // düzeltilmiş görüntü: QR kenarı K piksel, QR'ın sol üstü (0,0)
-const W0 = W, H0 = H, DW = 576, DH = 320;  // yazı arama bu boyda yapılır (telefonda hız için)
+const W0 = W, H0 = H, DW = 704, DH = 384;  // yazı arama bu boyda yapılır (telefonda hız için)
 let hazir = null, bilgi = null;
 
 const betik = s => new Promise((ok, no) => { const e = document.createElement('script'); e.src = s; e.crossOrigin = 'anonymous'; e.onload = ok; e.onerror = () => { e.remove(); no(new Error(s)); }; document.head.append(e); });
@@ -14,16 +14,16 @@ export function hazirla(b) {
     ort.env.wasm.wasmPaths = ORT; ort.env.wasm.numThreads = self.crossOriginIsolated ? Math.max(1, Math.min(4, (navigator.hardwareConcurrency || 2) >> 1)) : 1; ort.env.wasm.proxy = true;  // okurken ekran ve kamera donmasın
     ort.env.logLevel = 'error';
     const al = async a => { const r = await fetch(new URL(a, import.meta.url)); if (!r.ok) throw new Error(a); return r; };
-    const inen = [0, 0], BOY = 8.75e6, govde = async (a, i) => {  // inerken yüzde bildirir
+    const inen = [0, 0], BOY = 7.08e6, govde = async (a, i) => {  // inerken yüzde bildirir
       const x = await al(a); if (!x.body) return x.arrayBuffer();
       const o = x.body.getReader(), l = []; let n = 0; for (;;) { const { done, value } = await o.read(); if (done) break; l.push(value); n += value.length; inen[i] = n; if (bilgi) bilgi(Math.min(99, Math.round((inen[0] + inen[1]) / BOY * 100))); }
       const t = new Uint8Array(n); let k = 0; for (const p of l) { t.set(p, k); k += p.length; } return t.buffer;
     };
-    const [d, r, h] = await Promise.all([govde('det.onnx', 0), govde('rec.onnx', 1), al('harf.txt').then(x => x.text())]);
+    const [r, e, h] = await Promise.all([govde('rec2.onnx', 0), govde('ara.onnx', 1), al('harf2.txt').then(x => x.text())]);
     const o = { executionProviders: ['wasm'], graphOptimizationLevel: 'all' };
-    const det = await ort.InferenceSession.create(d, o), rec = await ort.InferenceSession.create(r, o);
+    const rec = await ort.InferenceSession.create(r, o), ara = await ort.InferenceSession.create(e, o);
     const harf = ['', ...h.replace(/\r/g, '').split('\n').filter((x, i, a) => i < a.length - 1 || x), ' '].map(turkce);
-    return { det, rec, harf };
+    return { rec, ara, harf };
   })().catch(e => { hazir = null; throw e; }));
 }
 
@@ -48,11 +48,12 @@ export function duzelt(kaynak, q) {  // q: QR köşeleri (sol üst, sağ üst, s
   g.drawImage(kaynak, 0, 0); g.setTransform(1, 0, 0, 1, 0, 0);
   return c;
 }
-function tensor(c, x, y, w, h, tw, th) {
+function tensor(c, x, y, w, h, tw, th, renk) {
   const t = document.createElement('canvas'); t.width = tw; t.height = th;
   const g = t.getContext('2d', { willReadFrequently: true }); g.imageSmoothingQuality = 'high'; g.drawImage(c, x, y, w, h, 0, 0, tw, th);
   const p = g.getImageData(0, 0, tw, th).data, n = tw * th, f = new Float32Array(3 * n);
-  for (let i = 0; i < n; i++) { f[i] = p[i * 4 + 2] / 127.5 - 1; f[n + i] = p[i * 4 + 1] / 127.5 - 1; f[2 * n + i] = p[i * 4] / 127.5 - 1; }
+  if (renk) for (let i = 0; i < n; i++) { f[i] = (p[i * 4 + 2] / 255 - .485) / .229; f[n + i] = (p[i * 4 + 1] / 255 - .456) / .224; f[2 * n + i] = (p[i * 4] / 255 - .406) / .225; }
+  else for (let i = 0; i < n; i++) { f[i] = p[i * 4 + 2] / 127.5 - 1; f[n + i] = p[i * 4 + 1] / 127.5 - 1; f[2 * n + i] = p[i * 4] / 127.5 - 1; }
   return new ort.Tensor('float32', f, [1, 3, th, tw]);
 }
 function kutular(m) {  // yazı olan yerler
@@ -149,26 +150,30 @@ function isaretle(g, k, harfler, yer) {
     return h;
   });
 }
+// Model noktalı harfi düz okuduğunda bile noktalıya küçük bir pay bırakır; düz harflerde bu pay yok denecek kadar azdır.
+const ES = { I: ['İ', 'Iı', 'İi', .012], S: ['Ş', 'Ss', 'Şş', .03], C: ['Ç', 'Cc', 'Çç', .03], G: ['Ğ', 'Gg', 'Ğğ', .03], O: ['Ö', 'Oo', 'Öö', .12], U: ['Ü', 'Uu', 'Üü', .12] };
 async function satirOku(c, rec, harf, k, en) {
   const RW = Math.min(1200, Math.max(32, Math.ceil(48 * en * k.w / k.h / 8) * 8)), r = await rec.run({ [rec.inputNames[0]]: tensor(c, k.x0, k.y0, k.w, k.h, RW, 48) }), t = r[rec.outputNames[0]], [, T, C] = t.dims, v = t.data;
   const h = [], yer = []; let top = 0, onc = '';
   for (let i = 0; i < T; i++) {
     let e = 0, ev = -1; for (let j = 0; j < C; j++) if (v[i * C + j] > ev && harf[j] !== null) { ev = v[i * C + j]; e = j; }
-    const a = harf[e] || ''; if (a && a !== onc) { h.push(a === 'i' ? 'İ' : a === 'ı' ? 'I' : a); yer.push((i + .5) / T); top += ev; }
+    const a = harf[e] || ''; if (a && a !== onc) { let b = a === 'i' ? 'İ' : a === 'ı' || a === 'l' || a === '|' || a === '!' ? 'I' : a; const z = ES[b.toUpperCase()];
+      if (z) { const top = l => { let t = 0; for (const x of l) { const j = harf.indexOf(x); let e = 0; for (let q = Math.max(0, i - 1); q < Math.min(T, i + 2); q++) e = Math.max(e, v[q * C + j]); t += e; } return t; }, m = top(z[2]), n = top(z[1]); if (m / (m + n + 1e-9) > z[3]) b = z[0]; }
+      h.push(b); yer.push((i + .5) / T); top += ev; }
     onc = a;
   }
   return { harf: h, yer, guven: h.length ? top / h.length : 0 };
 }
 // serbest: bu karede QR yok, son görülen QR'ın yalnız boyu ve eğimi kullanılır; ad, soldan hizalı en iri satır kümesidir
 export async function adOku(kaynak, q, duzelten, serbest) {
-  const { det, rec, harf } = await hazirla(), bos = { ad: '', guven: 0, supheli: true, satirlar: [] };
+  const { ara, rec, harf } = await hazirla(), bos = { ad: '', guven: 0, supheli: true, satirlar: [] };
   if (serbest) {  // karenin ortası tuvalin ortasına, kare geniş ise sığacak kadar küçült
     const boy = (a, b) => Math.hypot(a.x - b.x, a.y - b.y), kat = Math.min(1.5, Math.max(1, kaynak.width / boy(q[1], q[0]) / (W / K), kaynak.height / boy(q[3], q[0]) / (H / K))); q = q.map(p => ({ x: q[0].x + (p.x - q[0].x) * kat, y: q[0].y + (p.y - q[0].y) * kat }));
     const X = W / 2 / K + X0, Y = H / 2 / K + Y0, u = { x: q[1].x - q[0].x, y: q[1].y - q[0].y }, v = { x: q[3].x - q[0].x, y: q[3].y - q[0].y };
     const dx = kaynak.width / 2 - q[0].x - u.x * X - v.x * Y, dy = kaynak.height / 2 - q[0].y - u.y * X - v.y * Y; q = q.map(p => ({ x: p.x + dx, y: p.y + dy }));
   }
   const c = duzelt(kaynak, q); if (!c) return bos;
-  const g = c.getContext('2d'), dr = await det.run({ [det.inputNames[0]]: tensor(c, 0, 0, W, H, DW, DH) }), hepsi = kutular(dr[det.outputNames[0]].data);
+  const g = c.getContext('2d'), dr = await ara.run({ [ara.inputNames[0]]: tensor(c, 0, 0, W, H, DW, DH, 1) }), hepsi = kutular(dr[ara.outputNames[0]].data);
   let bx = x => x / K + X0, by = y => y / K + Y0, ref;
   if (serbest) {
     const l = hepsi.filter(k => k.h <= K * 1.1 && k.h >= K * .2 && k.w >= k.h * 1.3 && k.x0 > 4); let en = null, ep = 0;
@@ -195,9 +200,82 @@ export async function adOku(kaynak, q, duzelten, serbest) {
       const kisa = r => r.harf.length < k.w / k.h;  // kutunun genişliğine göre az harf çıktıysa bir şey kaçmıştır
       if (!bosa) for (const en of [1.25, .85]) if (r.guven < .93 || kisa(r)) { const y = await satirOku(c, rec, harf, k, en); if (kisa(r) ? y.harf.length > r.harf.length : y.guven > r.guven && y.harf.length >= r.harf.length) r = y; }
       if (!bosa && kisa(r)) eksik = true;
-      yz.push(isaretle(g, k, r.harf, r.yer).join('').trim()); gt += r.guven * r.harf.length; gn += r.harf.length;
+      { const p = isaretle(g, k, r.harf, r.yer), b = r.harf.map((h, i) => /[İĞŞÇÖÜ]/.test(h) ? h : p[i]); yz.push((self.ISR ? self.ISR(r.harf, p) : b).join('').trim()); } gt += r.guven * r.harf.length; gn += r.harf.length;
     }
     satirlar.push({ yazi: yz.join(' '), guven: gn ? gt / gn : 0, x0: bx(s[0].x0), x1: bx(s[s.length - 1].x1), y: by(s[0].y), h: s[0].h / K, serbest });
   }
   const a = suz(satirlar, duzelten); return { ...a, supheli: a.supheli || eksik, satirlar, tuval: c, hepsi };
 }
+
+// QR okunamayınca: etiketteki bütün yazılar eğimiyle bulunur, QR'ın hemen altındaki ürün kodu (1100509- 03) ve en iri yazı olan fiyat okunur.
+// Kodun yeri QR'ın yerini de verir; ad yine adOku ile okunur.
+function egikKutular(m, W, H) {
+  const n = W * H, gor = new Uint8Array(n), o = [], sr = new Int32Array(n);
+  for (let s = 0; s < n; s++) {
+    if (m[s] <= .25 || gor[s]) continue;
+    let a = 0, u = 0, top = 0, sx = 0, sy = 0, xx = 0, yy = 0, xy = 0; sr[u++] = s; gor[s] = 1;
+    while (a < u) {
+      const i = sr[a++], x = i % W, y = (i - x) / W; top += m[i]; sx += x; sy += y; xx += x * x; yy += y * y; xy += x * y;
+      for (const j of [x > 0 ? i - 1 : -1, x < W - 1 ? i + 1 : -1, y > 0 ? i - W : -1, y < H - 1 ? i + W : -1]) if (j >= 0 && m[j] > .25 && !gor[j]) { gor[j] = 1; sr[u++] = j; }
+    }
+    if (u < 24 || top / u < .45) continue;
+    const mx = sx / u, my = sy / u, A = xx / u - mx * mx, B = yy / u - my * my, C = xy / u - mx * my;
+    let t = .5 * Math.atan2(2 * C, A - B); if (Math.abs(t) > .8 || A < B * 2.5) t = 0;  // kısa kutuda eğim güvenilmez
+    const c = Math.cos(t), z = Math.sin(t); let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+    for (let k = 0; k < u; k++) { const x = sr[k] % W, y = (sr[k] - x) / W, p = x * c + y * z, q = y * c - x * z; if (p < x0) x0 = p; if (p > x1) x1 = p; if (q < y0) y0 = q; if (q > y1) y1 = q; }
+    const w = x1 - x0 + 1, h = y1 - y0 + 1, d = w * h * 1.5 / (2 * (w + h)), p = (x0 + x1 + 1) / 2, q = (y0 + y1 + 1) / 2;
+    o.push({ x: p * c - q * z, y: p * z + q * c, w: w + 2 * d, h: h + 2 * d, a: t, duz: t !== 0 });
+  }
+  return o;
+}
+export function egikKes(kaynak, k, en) {
+  const t = document.createElement('canvas'), o = 48 / k.h; t.height = 48; t.width = Math.min(640, Math.max(32, Math.ceil(k.w * o * en / 8) * 8));
+  const g = t.getContext('2d', { willReadFrequently: true }), ox = t.width / k.w, c = Math.cos(k.a), z = Math.sin(k.a); g.imageSmoothingQuality = 'high';
+  g.setTransform(c * ox, -z * o, z * ox, c * o, t.width / 2 - (k.x * c + k.y * z) * ox, 24 - (k.y * c - k.x * z) * o); g.drawImage(kaynak, 0, 0); return t;
+}
+export async function egikOku(kaynak, k, rec, harf, en = 1) { const t = egikKes(kaynak, k, en), r = await satirOku(t, rec, harf, { x0: 0, y0: 0, w: t.width, h: 48 }, 1); return { s: r.harf.join(''), g: r.guven }; }
+const KODY = /^[^0-9]{0,1}(\d{7,8})(?:\s*[-.,:~]\s*[\dOB]{1,2})?[^0-9]{0,1}$/, rakam = s => s.replace(/[OoQD]/g, '0').replace(/[Il|!]/g, '1').replace(/S/g, '5').replace(/B/g, '8');
+// kaynağın bir parçasındaki yazı kutuları, kaynak pikselinde
+async function bolge(kaynak, x, y, w, h, en, ara) {
+  const o = en / Math.max(w, h), W = Math.max(32, Math.round(w * o / 32) * 32), H = Math.max(32, Math.round(h * o / 32) * 32), r = await ara.run({ [ara.inputNames[0]]: tensor(kaynak, x, y, w, h, W, H, 1) });
+  return egikKutular(r[ara.outputNames[0]].data, W, H).map(k => ({ ...k, x: x + k.x * w / W, y: y + k.y * h / H, w: k.w * w / W, h: k.h * h / H }));
+}
+export async function yazidanOku(kaynak, fiyatli = true, boy = 736) {
+  const { ara, rec, harf } = await hazirla(), l = await bolge(kaynak, 0, 0, kaynak.width, kaynak.height, Math.min(boy, Math.max(kaynak.width, kaynak.height)), ara); if (!l.length) return null;
+  const eg = l.filter(k => k.duz && k.w > k.h * 3).map(k => k.a), a = eg.length ? median(eg) : 0, c = Math.cos(a), z = Math.sin(a);
+  const yer = k => { if (!k.duz || Math.abs(k.a - a) > .12) k.a = a; k.X = k.x * c + k.y * z; k.Y = k.y * c - k.x * z; k.L = k.X - k.w / 2; return k; }; l.forEach(yer);
+  let kod = null; const gun = [], bak = async l => {  // kod solda ve altta durur
+    const iri = Math.max(...l.map(k => k.h));
+    for (const k of l.filter(k => k.w / k.h > 2.6 && k.w / k.h < 9.5 && k.h < iri * .75).sort((p, q) => q.Y - q.X * .5 - p.Y + p.X * .5).slice(0, 10)) {
+      const y = await egikOku(kaynak, k, rec, harf), m = KODY.exec(rakam(y.s.replace(/\s+/g, ' ').trim())); gun.push(y.s);
+      if (!m || !/\d{4}/.test(y.s) || /[₺%\/]|,\d{2}$/.test(y.s) || y.g < .6) continue;
+      kod = { k: m[1].replace(/^0+/, ''), g: y.g, yazi: y.s, kutu: k, hane: y.s.replace(/\s/g, '').length }; return;
+    }
+  };
+  await bak(l);
+  if (!kod) {  // kod yazısı küçük: soldan hizalı satırların altına yakından bak
+    let en = null, ep = 0; const n = l.filter(k => k.w > k.h * 1.3);
+    for (const b of n) { const m = n.filter(k => Math.abs(k.L - b.L - (k.Y - b.Y) * .0) < b.h * 1.2 && Math.abs(k.Y - b.Y) < b.h * 9), p = m.length > 1 ? m.reduce((t, k) => t + Math.min(k.w, k.h * 8) / k.h, 0) : 0; if (p > ep) { ep = p; en = m; } }
+    if (en) {
+      const h = median(en.map(k => k.h)), L = median(en.map(k => k.L)), Y = Math.max(...en.map(k => k.Y)), P = (x, y) => [x * c - y * z, x * z + y * c], ks = [[L - h, Y], [L + h * 5, Y], [L + h * 5, Y + h * 6], [L - h, Y + h * 6]].map(p => P(...p));
+      const x0 = Math.max(0, Math.min(...ks.map(p => p[0]))), y0 = Math.max(0, Math.min(...ks.map(p => p[1]))), x1 = Math.min(kaynak.width, Math.max(...ks.map(p => p[0]))), y1 = Math.min(kaynak.height, Math.max(...ks.map(p => p[1])));
+      if (x1 - x0 > 40 && y1 - y0 > 40) { const y = (await bolge(kaynak, x0, y0, x1 - x0, y1 - y0, 448, ara)).map(yer); if (y.length) await bak([...y, { w: 1, h: 1e4, X: 0, Y: 0 }]); }
+    }
+  }
+  if (!kod) return { kod: null, kutular: l, gun };
+  const K0 = kod.kutu; let f = 0, fg = 0, fy = '';
+  if (fiyatli) {  // fiyat: kodun sağında en iri yazı, kuruşu hemen sağında küçük
+    const s = l.filter(k => k.X > K0.X && k.h > K0.h * 1.8 && k.w < k.h * 5 && Math.abs(k.Y - K0.Y) < K0.h * 7).sort((p, q) => q.h - p.h)[0];
+    if (s) {
+      const y = await egikOku(kaynak, s, rec, harf); fy = y.s; fg = y.g; let m = /^\D?(\d{1,2}[.]\d{3}|\d{1,5})\s*[,.']?\s*(\d{2})?\D{0,3}$/.exec(rakam(y.s.trim()));
+      if (m && !m[2]) { const e = l.filter(k => k !== s && k.X > s.X + s.w * .4 && k.X - k.w / 2 < s.X + s.w / 2 + s.h && Math.abs(k.Y - s.Y) < s.h * .6 && k.h < s.h * .85 && k.h > s.h * .35).sort((p, q) => p.X - q.X)[0];
+        if (e) { const t = await egikOku(kaynak, e, rec, harf), n = /^\D?(\d{2})\D{0,2}$/.exec(t.s.replace(/\s/g, '')); fy += '|' + t.s; fg = Math.min(fg, t.g); if (n) m[2] = n[1]; } }
+      if (m && m[2]) f = +(m[1].replace('.', '') + '.' + m[2]);
+    }
+  }
+  // Kod yazısından QR'ın köşeleri; yandan bakılan etikette sol kenar eğik durur, yatıklık üstteki satırların başlarından ölçülür
+  let m = 0; const N = []; for (const k of l.filter(k => k.Y < K0.Y - K0.h && k.w > k.h * 1.3 && k.Y > K0.Y - K0.h * 24).sort((p, q) => q.Y - p.Y)) { if (Math.abs(k.L - K0.L - m * (k.Y - K0.Y)) > K0.h * 1.3) continue; N.push(k); m = N.reduce((t, k) => t + (k.L - K0.L) * (k.Y - K0.Y), 0) / N.reduce((t, k) => t + (k.Y - K0.Y) ** 2, 0); m = Math.max(-.4, Math.min(.4, m)); }
+  const B = K0.w * (kod.hane > 8 ? .65 : .77), X = K0.L + K0.h * QRX, Y = K0.Y - K0.h / 2 + K0.h * QRY, P = (x, y) => ({ x: x * c - y * z, y: x * z + y * c });
+  return { kod: kod.k, guven: kod.g, yazi: kod.yazi, f, fg, fy, q: [P(X - m * B, Y - B), P(X + B - m * B, Y - B), P(X + B, Y), P(X, Y)], kutu: K0, kutular: l };
+}
+const QRX = -.2, QRY = -.1;

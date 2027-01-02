@@ -1,9 +1,9 @@
 // İnternetsiz çalışma: sayfa ve kod listesi telefonda saklanır, bakılan resimler de.
-const AD = 'kb-v1', TEMEL = ['./', 'index.html', 'logo.svg', 'manifest.json', 'simge-180.png', 'simge-192.png', 'hakkinda.webp', 'gelmeyen.js', 'kampanya.js', 'jsqr.js'];
+const AD = 'kb-v1', TEMEL = ['./', 'index.html', 'logo.svg', 'manifest.json', 'simge-180.png', 'simge-192.png', 'hakkinda.webp', 'gelmeyen.js', 'kampanya.js'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(AD).then(c => c.addAll(TEMEL))); self.skipWaiting(); });
 self.addEventListener('activate', e => e.waitUntil(caches.keys()
   .then(l => Promise.all(l.filter(k => k !== AD).map(k => caches.delete(k))))
-  .then(() => caches.open(AD)).then(c => c.keys().then(l => Promise.all(l.filter(r => /\/ocr\/|\/resim\//.test(r.url)).map(r => c.delete(r)))))  // kaldırılan fotoğraf aracı ve eski bulanık resimler
+  .then(() => caches.open(AD)).then(c => c.keys().then(l => Promise.all(l.filter(r => /\/ocr\/|\/resim\/|jsqr|etiket\/(det\.onnx|rec\.onnx|harf\.txt)/.test(r.url)).map(r => c.delete(r)))))  // kaldırılan fotoğraf aracı, eski bulanık resimler, eski okuyucu
   .then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
   const q = e.request, u = new URL(q.url);

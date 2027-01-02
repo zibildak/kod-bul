@@ -11,7 +11,7 @@ const glGun=t=>gun(t)+' '+haftagun(t);
 // 1. Gün seçimi
 function glAc(){
   if(!veri)return;
-  glCozucu();glGunCiz();ac($('gel1'));$('gelgun').scrollTop=0;
+  glCozucu();kmQrHaz();kmOku().catch(()=>{});glGunCiz();ac($('gel1'));$('gelgun').scrollTop=0;
 }
 function glGunCiz(){
   const h=glHepsi(),c=$('gelgun'),k=el('div','tk');
@@ -37,7 +37,7 @@ async function glKamera(){
   glDur();const s=++glSira;$('gelizin').hidden=true;$('gelok').disabled=true;
   try{
     if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw 0;
-    const y=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}}});
+    const y=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:2560},height:{ideal:1440}}}).then(y=>kmMercek(y,2560,1440));
     if(s!==glSira||!$('gel2').open)return y.getTracks().forEach(t=>t.stop());
     glYayin=y;const v=$('gelvid');v.srcObject=y;await v.play().catch(()=>{});
     const z=y.getVideoTracks()[0];try{if((z.getCapabilities().focusMode||[]).includes('continuous'))await z.applyConstraints({advanced:[{focusMode:'continuous'}]})}catch(e){}
@@ -45,43 +45,25 @@ async function glKamera(){
   }catch(e){if(s!==glSira)return;$('gelizin').hidden=false}
 }
 function glDur(){glSira++;glAra(false);if(glYayin){glYayin.getTracks().forEach(t=>t.stop());glYayin=null}$('gelvid').srcObject=null}
-// Telefonun kendi okuyucusu varsa o, yoksa (iPhone) jsQR
+// Telefonun kendi QR okuyucusu varsa o da kullanılır
 async function glCozucu(){
   if(glDed)return;
   try{if('BarcodeDetector' in window&&(await BarcodeDetector.getSupportedFormats()).includes('qr_code'))return glDed=new BarcodeDetector({formats:['qr_code']})}catch(e){}
-  glJs();
 }
-let glJsY=null;
-const glJs=()=>glJsY=glJsY||new Promise((t,r)=>{const s=document.createElement('script');s.src='jsqr.js';s.onload=t;s.onerror=()=>{glJsY=null;s.remove();r()};document.head.append(s)}).catch(()=>{});
-const glTuval=document.createElement('canvas'),glC=glTuval.getContext('2d',{willReadFrequently:true});
-async function glBak(n){
-  const v=$('gelvid'),w=v.videoWidth,h=v.videoHeight;if(!w)return'';
-  // Önce ortadaki çerçeve, arada bir görüntünün tamamı
-  const m=Math.min(w,h),tam=n%4===3,a=tam?w:m*(n%4===2?.45:.75),b=tam?h:a,o=Math.min(1,(tam?1100:720)/Math.max(a,b));
-  glTuval.width=Math.round(a*o);glTuval.height=Math.round(b*o);glC.drawImage(v,(w-a)/2,(h-b)/2,a,b,0,0,glTuval.width,glTuval.height);
-  if(glDed)try{
-    const X=glTuval.width/2,Y=glTuval.height/2,u=r=>Math.hypot(r.boundingBox.x+r.boundingBox.width/2-X,r.boundingBox.y+r.boundingBox.height/2-Y);
-    const l=(await glDed.detect(glTuval)).filter(r=>r.rawValue).sort((p,q)=>u(p)-u(q));return l.length?l[0].rawValue:'';
-  }catch(e){glDed=null}
-  if(!window.jsQR){await glJs();if(!window.jsQR)return''}
-  const r=jsQR(glC.getImageData(0,0,glTuval.width,glTuval.height).data,glTuval.width,glTuval.height,{inversionAttempts:'dontInvert'});
-  return r?r.data:'';
-}
+// Okuma kampanya.js'deki güçlü okuyucuyla: QR, olmazsa etiketteki kod yazısı
+const GLK2={v:$('gelvid'),k:$('gelkam'),uygun:s=>/\d{2}/.test(s),orta:true};
 function glAra(a){glAriyor=a?glAriyor+1||1:0;$('gelok').classList.toggle('ariyor',!!a);$('gelok').querySelector('b').textContent=a?'Okunuyor…':'Okut';$('gelcer').classList.toggle('ariyor',!!a)}
 let glNo=0;
 async function glOkut(){
   if(glAriyor){glNo++;return glAra(false)}
   const no=++glNo;$('gelhal').className='';glAra(true);
-  const bit=performance.now()+7000;
-  for(let n=0;no===glNo&&glAriyor&&performance.now()<bit;n++){
-    const s=await glBak(n);if(no!==glNo||!glAriyor)return;
-    if(s){glAra(false);return glSonuc(s)}
-    await new Promise(r=>setTimeout(r,30));
-  }
+  const bit=performance.now()+10000,r=await kmBul(()=>no===glNo&&glAriyor&&performance.now()<bit,GLK2,k=>GL.has(k),false);
+  if(no!==glNo||!glAriyor)return;if(r){glAra(false);return glSonuc(r.s)}
   if(no===glNo&&glAriyor){glAra(false);glHal('yok','Okunamadı','Etikete yaklaş, tekrar bas');glSes('yok')}
 }
 // Etiketten çıkan yazıdaki ürün kodu
 function glKod(s){
+  const q=kmQr(s);if(q&&q.k.length>4)return q.k;  // kod-fiyat: fiyatın kuruşu koda karışmasın
   const l=(s.match(/\d+/g)||[]).map(x=>x.replace(/^0+/,''));
   return l.find(x=>GL.has(x))||[...GL.keys()].find(k=>k.length>5&&l.some(x=>x.includes(k)))||l.find(x=>UK.has(x))||'';
 }

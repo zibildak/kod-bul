@@ -4,7 +4,7 @@ const kmO={ad:'',mk:'',spot:false,ham:false,l:[]};try{Object.assign(kmO,JSON.par
 const kmYaz=()=>sakla('kb_kam',kmO),kmOran=()=>kmO.spot?.7:.8,kmPara=x=>x.toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2});
 const kmZarar=u=>(u.f-u.f*kmOran())*u.n,kmBuyuk=s=>s.toLocaleUpperCase('tr').replace(/\s+/g,' ').trim();
 let kmYayin=null,kmSira=0,kmNo=0,kmModul=null,kmInen=0;
-const kmOku=()=>kmModul||(kmModul=import('./etiket/oku.js?v=3').then(m=>m.hazirla(y=>{kmInen=y;kmDurumYaz()}).then(()=>{kmInen=100;return m})).catch(e=>{kmModul=null;throw e}));
+const kmOku=()=>kmModul||(kmModul=import('./etiket/oku.js?v=4').then(m=>m.hazirla(y=>{kmInen=y;kmDurumYaz()}).then(()=>{kmInen=100;return m})).catch(e=>{kmModul=null;throw e}));
 
 // "1.249,00" ya da "119.00"
 function kmSayi(s){s=String(s).replace(/[^\d.,]/g,'');if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');else if(/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');const x=parseFloat(s);return x>0?Math.round(x*100)/100:0}
@@ -40,6 +40,7 @@ async function kmKamera(){
   try{
     const M=navigator.mediaDevices;if(!M||!M.getUserMedia)throw 0;const iste=(w,h)=>M.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:w},height:{ideal:h}}});
     let y;try{y=await iste(2560,1440)}catch(e){if(e&&e.name==='NotAllowedError')throw e;y=await iste(1280,720)}
+    y=await kmMercek(y,2560,1440);
     // Çok mercekli Android'de geniş açılı ya da netlemeyen mercek gelebiliyor: ana mercek 0 numaradır
     try{const ad=y.getVideoTracks()[0].label,m=/camera2?\s*(\d+).*back/i.exec(ad);if(m&&m[1]!=='0'){const d=(await M.enumerateDevices()).find(d=>d.kind==='videoinput'&&/camera2?\s*0\b.*back/i.test(d.label));
       if(d){y.getTracks().forEach(t=>t.stop());try{y=await M.getUserMedia({audio:false,video:{deviceId:{exact:d.deviceId},width:{ideal:2560},height:{ideal:1440}}})}catch(e){y=await iste(1280,720)}}}}catch(e){}
@@ -50,6 +51,17 @@ async function kmKamera(){
     if(s!==kmSira)return;
     z.onended=()=>{if(s===kmSira)kmDur(),$('kamizin').hidden=false};
   }catch(e){if(s===kmSira&&acik())$('kamizin').hidden=false}
+}
+// iPhone Pro'nun ana merceği 20 cm'den yakını netleyemez; birleşik kamera yakında kendisi yakın çekim merceğine geçer
+async function kmMercek(y,w,h){
+  if(!IOS)return y;
+  try{
+    const M=navigator.mediaDevices,ad=y.getVideoTracks()[0].label;if(/triple|üçlü|dual wide|çift geniş/i.test(ad))return y;
+    const l=(await M.enumerateDevices()).filter(d=>d.kind==='videoinput'&&/back|arka/i.test(d.label)),d=l.find(d=>/triple|üçlü/i.test(d.label))||l.find(d=>/dual wide|çift geniş/i.test(d.label));if(!d)return y;
+    y.getTracks().forEach(t=>t.stop());
+    try{y=await M.getUserMedia({audio:false,video:{deviceId:{exact:d.deviceId},width:{ideal:w},height:{ideal:h}}});const z=y.getVideoTracks()[0],g=z.getSettings().zoom;if(g&&g<1)await z.applyConstraints({advanced:[{zoom:1}]}).catch(()=>{});return y}
+    catch(e){return await M.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:w},height:{ideal:h}}})}
+  }catch(e){return y}
 }
 function kmDur(){kmSira++;kmNo++;kmHal('');if(kmYayin){kmYayin.getTracks().forEach(t=>t.stop());kmYayin=null}$('kamvid').srcObject=null}
 // Çerçevenin hâli: '' bekliyor, 'ara' QR arıyor, 'ad' ad okunuyor, 'tamam'
@@ -68,19 +80,65 @@ async function kmCoz(y,d,v,egik){  // arka plan açılamazsa sayfada
 }
 // [bant, genişlik, keskinleştirme]: bant, ekranda görünen yüksekliğin katı
 const KMV=[[1.8,0],[1.15,1080,[1,3,6,16]],[1.15,1620,[1,4,8,24]],[1.15,1620,[0,4,4,20]],[1.15,2160],[1.15,2160,[2,5,8,30]]];
-async function kmBak(y,n){  // y yuvasıyla bir kare al ve QR ara
-  const v=$('kamvid'),w=v.videoWidth,h=v.videoHeight,k=$('kamkam');if(!w||!k.clientWidth){await new Promise(t=>setTimeout(t,60));return null}
-  const o=Math.max(k.clientWidth/w,k.clientHeight/h),a=Math.round(Math.min(w,k.clientWidth/o)),b=Math.round(Math.min(h,k.clientHeight/o*1.8)),c=y.t,uy=l=>l.map(r=>({...r,q:kmKose(r.q)})).map(r=>({...r,b:Math.hypot(r.q[1].x-r.q[0].x,r.q[1].y-r.q[0].y)})).filter(r=>kmQr(r.s)).sort((a,b)=>b.b-a.b)[0]||null;
-  c.width=a;c.height=b;c.getContext('2d',{willReadFrequently:true}).drawImage(v,(w-a)/2,(h-b)/2,a,b,0,0,a,b);
+const KMK={v:$('kamvid'),k:$('kamkam'),uygun:kmQr};  // hangi kamera görüntüsü; gelmeyen.js kendi ekranını verir
+// El titrerken karelerin çoğu bulanıktır: son karelerin netliği ölçülür, her okuyucu en net ve daha bakmadığı kareyi alır
+const kmOrn=document.createElement('canvas'),kmHav=[0,1,2,3].map(()=>({c:document.createElement('canvas'),net:0,t:-1e9,no:0}));let kmOrT=0,kmEnNet=0,kmKNo=0,kmOrK=null;
+function kmOrnek(K){
+  const{v,k}=K,w=v.videoWidth,h=v.videoHeight,z=performance.now();if(!w||!k.clientWidth)return;
+  if(kmOrK!==K||z-kmOrT>1500){kmOrK=K;kmEnNet=0;for(const e of kmHav)e.t=-1e9}
+  if(z-kmOrT<40||(v.currentTime===kmOrn.an&&z-kmOrT<150))return;kmOrT=z;kmOrn.an=v.currentTime;
+  const o=Math.max(k.clientWidth/w,k.clientHeight/h),a=Math.round(Math.min(w,k.clientWidth/o)),b=Math.round(Math.min(h,k.clientHeight/o*1.8,a*1.15)),x=(w-a)/2,y=(h-b)/2;
+  const W=kmOrn.width=400,H=kmOrn.height=Math.round(Math.min(b,k.clientHeight/o)*400/a),g=kmOrn.getContext('2d',{willReadFrequently:true});g.drawImage(v,x,(h-H*a/400)/2,a,H*a/400,0,0,W,H);
+  const p=g.getImageData(0,0,W,H).data;let t=0;for(let r=1;r<H;r+=2)for(let c=1;c<W;c+=2){const i=(r*W+c)*4,m=p[i+1],e=p[i-3]-m,f=p[i+1-W*4]-m;t+=e*e+f*f}
+  kmEnNet=Math.max(t,kmEnNet*.96);if(t<kmEnNet*.72)return;
+  const e=kmHav.reduce((a,b)=>z-a.t>900?a:z-b.t>900||b.net<a.net?b:a);if(z-e.t<900&&e.net>t&&kmHav.some(x=>x.t>z-200))return;
+  e.c.width=a;e.c.height=b;e.c.getContext('2d',{willReadFrequently:true}).drawImage(v,x,y,a,b,0,0,a,b);e.net=t;e.t=z;e.no=++kmKNo;
+}
+async function kmKare(c,K){  // c: okuyucunun kendi tuvali
+  const son=performance.now()+260;c.gor=c.gor||new Set();
+  for(;;){
+    kmOrnek(K);const z=performance.now(),e=kmHav.filter(e=>z-e.t<900&&!c.gor.has(e.no)).sort((a,b)=>b.net-a.net)[0];
+    if(e){c.gor.add(e.no);if(c.gor.size>40)c.gor=new Set([...c.gor].slice(-10));c.width=e.c.width;c.height=e.c.height;c.getContext('2d',{willReadFrequently:true}).drawImage(e.c,0,0);return 1}
+    if(z>son)return 0;await new Promise(t=>setTimeout(t,20));
+  }
+}
+async function kmBak(y,n,K){  // y yuvasıyla bir kare al ve QR ara
+  const{v,k}=K,w=v.videoWidth,h=v.videoHeight;if(!w||!k.clientWidth){await new Promise(t=>setTimeout(t,60));return null}
+  const o=Math.max(k.clientWidth/w,k.clientHeight/h),a=Math.round(Math.min(w,k.clientWidth/o)),c=y.t;if(!await kmKare(c,K))return null;const b=c.height,uy=l=>l.map(r=>({...r,q:kmKose(r.q)})).map(r=>({...r,b:Math.hypot(r.q[1].x-r.q[0].x,r.q[1].y-r.q[0].y)})).filter(r=>K.uygun(r.s)).sort(K.orta?(p,q)=>Math.hypot(p.q[0].x-a/2,p.q[0].y-b/2)-Math.hypot(q.q[0].x-a/2,q.q[0].y-b/2):(a,b)=>b.b-a.b)[0]||null;
   if(glDed&&y===kmYuva[0])try{const r=uy((await glDed.detect(c)).map(r=>({s:r.rawValue,q:r.cornerPoints.map(p=>({x:p.x,y:p.y}))})));if(r)return r}catch(e){glDed=null}
-  const[bant,W,ks]=KMV[n%KMV.length],H=Math.min(b,Math.round(k.clientHeight/o*bant)),x=W||a,z=x/a,t=y.b,ust=(b-H)/2;t.width=x;t.height=Math.round(H*z);const g=t.getContext('2d',{willReadFrequently:true});g.imageSmoothingQuality='high';g.drawImage(c,0,ust,a,H,0,0,t.width,t.height);
+  const[bant,W,ks]=KMV[n%KMV.length],H=Math.min(b,Math.round(k.clientHeight/o*bant)),x=Math.round(Math.min(W||a,Math.sqrt(3.6e6*a/H))),z=x/a,t=y.b,ust=(b-H)/2;t.width=x;t.height=Math.round(H*z);const g=t.getContext('2d',{willReadFrequently:true});g.imageSmoothingQuality='high';g.drawImage(c,0,ust,a,H,0,0,t.width,t.height);
   return uy((await kmCoz(y,g.getImageData(0,0,t.width,t.height),ks||null,n%7===6)).map(r=>({s:r.s,q:r.q.map(p=>({x:p.x/z,y:p.y/z+ust}))})));
 }
 // Bütün yuvalar birden: ilk bulan kazanır. surekli değilse her yuva bir kez bakar.
-function kmAra(n,devam,surekli){
+function kmAra(n,devam,surekli,K=KMK){
   return new Promise(t=>{let kal=kmYuva.length,bit=false;kmYuva.forEach(async(y,i)=>{
-    for(let j=n;!bit&&devam();j++){let r=null;try{r=await kmBak(y,j*kmYuva.length+i)}catch(e){}if(r&&!bit){bit=true;return t({...r,c:y.t})}if(!surekli)break;await new Promise(c=>setTimeout(c,r===null&&y.yok?30:4))}
+    for(let j=n;!bit&&devam();j++){let r=null;try{r=await kmBak(y,j*kmYuva.length+i,K)}catch(e){}if(r&&!bit){bit=true;return t({...r,c:y.t})}if(!surekli)break;await new Promise(c=>setTimeout(c,r===null&&y.yok?30:4))}
     if(!--kal&&!bit)t(null)})});
+}
+// QR okunamıyorsa: etiketin altında yazıyla duran kod ve fiyat okunur. Listemizdeki kod hemen, bilinmeyen kod birkaç kare aynı okununca kabul edilir.
+const kmYazT=document.createElement('canvas');let kmYazN=0;
+async function kmYaziBak(M,K,fiyatli){if(!await kmKare(kmYazT,K))return null;const r=await M.yazidanOku(kmYazT,fiyatli,kmYazN++%3===2?1056:736);return r&&r.kod?r:null}
+async function kmYazidan(devam,K=KMK,bilinen=k=>UK.has(k)||UK.has('0'+k),fiyatli=true){
+  let M;try{M=await kmOku()}catch(e){return null}
+  const O={},F={},G={};let son=null,ek=0;
+  while(devam()){
+    let r=null;try{r=await kmYaziBak(M,K,fiyatli)}catch(e){}if(!devam())return null;
+    if(!r){await new Promise(c=>setTimeout(c,40));continue}
+    O[r.kod]=(O[r.kod]||0)+1;G[r.kod]=Math.min(G[r.kod]||1,r.guven);if(r.f)F[r.kod+'-'+r.f]=(F[r.kod+'-'+r.f]||0)+1;
+    const rakip=Math.max(0,...Object.keys(O).filter(k=>k!==r.kod).map(k=>O[k])),emin=bilinen(r.kod);
+    if(!emin&&(O[r.kod]-rakip<2||(O[r.kod]-rakip<4&&G[r.kod]<.97)))continue;  // tek rakam yanlış okunabilir: net iki kare ya da fazladan dört kare
+    const f=Object.keys(F).filter(x=>x.startsWith(r.kod+'-')).sort((a,b)=>F[b]-F[a])[0];
+    if(fiyatli&&(!f||F[f]<2)&&++ek<4)continue;  // kod tamam, fiyat için birkaç kare daha
+    return{s:r.kod,emin,f:f?+f.slice(r.kod.length+1):0,fk:!!f&&F[f]>1,q:r.q,b:Math.hypot(r.q[1].x-r.q[0].x,r.q[1].y-r.q[0].y),c:kmYazT,yazi:true};
+  }
+  return null;
+}
+// İkisi birlikte: QR hemen aranır, 0,2 saniyede bulunmazsa yazıdan okuma da başlar. Titrek görüntüde yazı QR'dan çok daha sık okunuyor.
+async function kmBul(devam,K=KMK,bilinen,fiyatli){
+  let bit=false;const d=()=>!bit&&devam();
+  const r=await new Promise(t=>{let kal=2;const s=r=>{if(r&&!bit){bit=true;t(r)}else if(!--kal)t(null)};
+    kmAra(0,d,true,K).then(s,()=>s(null));setTimeout(()=>d()?kmYazidan(d,K,bilinen,fiyatli).then(s,()=>s(null)):s(null),200)});
+  bit=true;return r;
 }
 // Köşeleri sol üstten başlat (raf etiketi hep düz durur)
 function kmKose(q){let e=0;q.forEach((p,i)=>{if(p.x+p.y<q[e].x+q[e].y)e=i});return[0,1,2,3].map(i=>q[(e+i)%4])}
@@ -93,7 +151,8 @@ function kmDuzelt(k){
   if(k.length<4)return k;
   if(kmSozV!==veri){kmSozV=veri;kmSoz=new Map();for(const u of U)for(const w of u.ad.toLocaleUpperCase('tr').split(/[^A-ZÇĞİÖŞÜ]+/))if(w.length>2){const a=kmKat(w);let m=kmSoz.get(a);if(!m)kmSoz.set(a,m=new Map());m.set(w,(m.get(w)||0)+1)}}
   const m=kmSoz.get(kmKat(k));if(!m)return kmYakin(k);const[e,n]=[...m].sort((a,b)=>b[1]-a[1])[0];
-  if(e===k||n<2*(m.get(k)||0)||[...k].some((c,i)=>c!==e[i]&&!/[IGSC]/.test(c)))return k;
+  if(e===k||n<2*(m.get(k)||0)||[...k].some((c,i)=>c!==e[i]&&!/[IGSC]/.test(c))&&(n<5||m.has(k)))return k;  // O/Ö, U/Ü yalnız kelime hep öteki türlü yazılıyorsa
+  if([...k].some((c,i)=>/[ÖÜOU]/.test(c)&&c!==e[i]))return e;
   const I=[...k].some((c,i)=>c==='I'&&e[i]==='İ');if(!I)return e;
   return(/[ÇĞİÖŞÜ]/.test(k)&&(/[Eİ]/.test(k)||!/[AOU]/.test(k)))||(n>=15&&!m.has(k))?e:k;  // yabancı markaya (NIVEA) nokta koymamak için: kelimede başka Türkçe harf olmalı ya da PEYNİR gibi çok bilinmeli
 }
@@ -111,17 +170,17 @@ async function kmOkut(){
   if(!kmYayin)return kmKamera();
   document.activeElement&&document.activeElement.blur();glCozucu();
   kmIz={};const bas=performance.now(),no=++kmNo,var_=()=>no===kmNo&&kmYayin;kmBosalt();kmHal('ara');$('kam').scrollIntoView();
-  const r=await kmAra(0,var_,true);if(!r||!var_())return;
+  const r=await kmBul(var_);if(!r||!var_())return;
   kmIz.qr=Math.round(performance.now()-bas);kmIz.px=Math.round(r.b);
-  const u=kmQr(r.s),e=kmO.l.find(x=>x.k===u.k),d=UK.get(u.k)||UK.get('0'+u.k);
+  const u=r.yazi?{k:r.s,f:r.f}:kmQr(r.s),e=kmO.l.find(x=>x.k===u.k),d=UK.get(u.k)||UK.get('0'+u.k);
   $('kfk').value=u.k;$('kff').value=u.f?kmPara(u.f).replace(/\./g,''):'';glSes('geldi');
   if(e){$('kfa').value=e.a;$('kfn').value=e.n;kmHal('tamam');return bildir('Bu ürün listede var')}
-  kmHal('ad');const a=await kmAdBul(r,u.k,var_);if(!var_())return;kmOlcu(performance.now()-bas);
+  kmIz.y=r.yazi?'yazı':'QR';kmHal('ad');const a=await kmAdBul(r,u.k,var_);if(!var_())return;kmOlcu(performance.now()-bas);
   if(!a.ad&&d&&!$('kfa').value)$('kfa').value=kmBuyuk(d.ad);
-  kmHal('tamam');if(!$('kfa').value){kmHal('');bildir('Ad okunamadı, elle yaz')}else if(!a.kesin)bildir('Adı kontrol et');
+  kmHal('tamam');if(!$('kfa').value){kmHal('');bildir('Ad okunamadı, elle yaz')}else if(r.yazi&&!r.emin)bildir('Kodu kontrol et');else if(r.yazi&&!r.fk)bildir(u.f?'Fiyatı kontrol et':'Fiyat okunamadı, elle yaz');else if(!a.kesin)bildir('Adı kontrol et');
 }
 // Yalnız sahibinin telefonunda: ne kadar sürede, hangi görüntüyle okunduğu
-function kmOlcu(t){if(localStorage.getItem('kb_sahip')!==SAHIP)return;const v=$('kamvid'),i=x=>(x/1000).toFixed(1);document.querySelector('.kmg').textContent=`${v.videoWidth}x${v.videoHeight} · QR ${kmIz.px} px ${i(kmIz.qr)} sn · toplam ${i(t)} sn · ${glDed?'G':'-'}${self.crossOriginIsolated?4:1}`}
+function kmOlcu(t){if(localStorage.getItem('kb_sahip')!==SAHIP)return;const v=$('kamvid'),i=x=>(x/1000).toFixed(1);document.querySelector('.kmg').textContent=`${v.videoWidth}x${v.videoHeight} · ${kmIz.y} ${kmIz.px} px ${i(kmIz.qr)} sn · toplam ${i(t)} sn · ${glDed?'G':'-'}${self.crossOriginIsolated?4:1}`}
 // Okunan kelimeler listemizdeki adda da geçiyorsa ikinci kareye gerek yok
 function kmUyar(ad,k){const d=UK.get(k)||UK.get('0'+k);if(!d)return false;const H=kmBuyuk(d.ad).split(/[^A-ZÇĞİÖŞÜ0-9%]+/),L=H.map(kmKat),w=kmKat(ad).split(' ').filter(x=>x.length>2);return w.length>1&&w.every(x=>L.includes(x))&&L.filter(x=>x.length>2).every(x=>w.includes(x))&&ad.split(' ').map(x=>{const i=L.indexOf(kmKat(x));return i<0?x:H[i]}).join(' ')}
 // Okumaların çoğunluğu: harfleri aynı çıkanlar bir oydur, satır atlamış okuma da tam olana oy verir.
@@ -131,7 +190,7 @@ function kmOyla(L,benzer){
   const l=L.map(s=>{const y=L.filter(x=>K(x)===K(s)),z=s.guven>.85&&!s.serbest?L.filter(x=>K(x)!==K(s)&&K(s).includes(K(x))):[];return{...s,y,oy:y.length+z.length,yakin:L.filter(x=>benzer(x.ad,s.ad)>.85).length,qr:[...y,...z].some(x=>!x.serbest)}}).sort((a,b)=>b.qr-a.qr||b.oy-a.oy||b.yakin-a.yakin||p(b)-p(a));
   const e=l[0];return{...e,ad:[...e.ad].map((c,i)=>{const m={},n={};for(const x of e.y){const h=x.ad[i];m[h]=(m[h]||0)+1;if(x.guven>.93)n[h]=1}const t=Object.keys(m).find(k=>/[ÇĞİÖŞÜ]/.test(k)&&(m[k]*2>e.y.length||(n[k]&&m[k]*3>=e.y.length)));return t||kmKat(c)}).join('')};
 }
-async function kmAdBul(r,k,var_){  // QR kadrajdan çıksa da ad okunur; aynı ad iki kez okununca biter. Hiç okunamadıysa vazgeçilene kadar arar.
+async function kmAdBul(r,k,var_){const yazi=r.yazi;  // QR kadrajdan çıksa da ad okunur; aynı ad iki kez okununca biter. Hiç okunamadıysa vazgeçilene kadar arar.
   const kop=c=>{const k=document.createElement('canvas');k.width=c.width;k.height=c.height;k.getContext('2d',{willReadFrequently:true}).drawImage(c,0,0);return k};let kay=kop(r.c);  // okuyucu iniyorsa bile bu kare elde
   let M;try{M=await kmOku()}catch(e){return{ad:''}}
   let en={ad:'',guven:0},elle=false,q=r.q,serbest=false,hata=0,yok=0;const f=$('kfa'),bas=performance.now(),L=[];
@@ -148,9 +207,10 @@ async function kmAdBul(r,k,var_){  // QR kadrajdan çıksa da ad okunur; aynı a
       kmIz.n=n+1;kmIz.ad=Math.round(performance.now()-bas);
     }
     if(en.ad&&performance.now()-bas>8000)break;
-    r=await kmAra(n,var_);if(!var_())break;if(r&&kmQr(r.s).k!==k){kay=null;await new Promise(c=>setTimeout(c,60));continue}  // başka etikete kaydı
+    if(yazi){let y=null;try{y=await kmYaziBak(M,KMK,false)}catch(e){}r=y?{s:M.benzer(y.kod,k)>.7?k:y.kod,q:y.q,c:kmYazT}:null}else r=await kmAra(n,var_);
+    if(!var_())break;if(r&&kmQr(r.s).k!==k){kay=null;await new Promise(c=>setTimeout(c,60));continue}  // başka etikete kaydı
     if(r){yok=0;q=r.q}else if(++yok<3){kay=null;continue}  // bir iki karede kaçan QR titremedendir, bulanık kareyi okuma
-    serbest=!r;kay=kop(r?r.c:kmYuva[0].t);
+    serbest=!r;kay=kop(r?r.c:yazi?kmYazT:kmYuva[0].t);
   }
   return en;
 }
